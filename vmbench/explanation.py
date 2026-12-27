@@ -107,6 +107,8 @@ if __name__=="__main__":
     parser.add_argument("--out",type=Path)
     args=parser.parse_args()
     requests=plan(args.repos)
+    if plan_id(requests)!="69274aa465bded43ab0fb65b817013ed074282e14af19015729595d66356aec4":
+        raise ValueError("Question set, source file or prompt changed")
     print(len(requests),plan_id(requests),flush=True)
     if args.action=="run":
         if not args.mlx or not args.run:

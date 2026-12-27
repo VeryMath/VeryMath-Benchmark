@@ -25,10 +25,26 @@ class ReleaseTests(unittest.TestCase):
             new=passes[pair["new"]]
             self.assertEqual((len(new-old),len(old-new)),(pair["gain"],pair["loss"]))
 
+    def test_identical_questions_in_explanation_sensitivity(self):
+        short=load_json(PUBLIC/"short.json")["rows"]
+        full=load_json(PUBLIC/"explanation.json")["rows"]
+        for arm in ("none","target"):
+            metadata=lambda r:(r["case"],r["track"],r["fields"])
+            self.assertEqual({metadata(r) for r in short if r["arm"]==arm},
+                             {metadata(r) for r in full if r["arm"]==arm})
+        report=load_json(PUBLIC/"explanation-summary.json")
+        for name in ("none","target"):
+            self.assertEqual(report["all"]["totals"][name]["correct"],
+                             sum(r["correct"] for r in full if r["arm"]==name))
+        self.assertEqual(sum(g["difference"]["gain"]-g["difference"]["loss"]
+                             for g in report["tracks"].values()),
+                         report["all"]["difference"]["gain"]-report["all"]["difference"]["loss"])
+
     def test_all_conditions_present(self):
         for group,arms,keys in (
             ("primary",MAIN,read_suite().keys()),
             ("programs",EXTRA,[r["id"] for r in load_json(ROOT/"extensions/programs.json")]),
+            ("explanation",("none","target"),[r[0] for r in load_json(ROOT/"extensions/short.json")]),
         ):
             records=load_json(PUBLIC/(group+".json"))["rows"]
             self.assertCountEqual([(r["case"],r["arm"]) for r in records],list(product(keys,arms)))
@@ -63,7 +79,7 @@ class ReleaseTests(unittest.TestCase):
     def test_no_raw_text_or_paths_in_score_records(self):
         forbidden={"reason","text","messages","response","answer","provider_key","api_key",
                    "endpoint_id","workspace","runner_home"}
-        for name in ("primary","programs","short"):
+        for name in ("primary","programs","short","explanation"):
             content=load_json(PUBLIC/(name+".json"))
             self.assertTrue(all(not forbidden.intersection(row) for row in content["rows"]))
             self.assertNotIn("http",json.dumps(content))

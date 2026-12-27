@@ -14,6 +14,7 @@ def overview(root):
     adjusted=load_json(root/"primary-quoted-booleans.json")
     programs=load_json(root/"programs.json")["rows"]
     short=load_json(root/"short.json")["rows"]
+    explained=load_json(root/"explanation.json")["rows"]
     changed={row["receipt"] for row in adjusted}
     if set(methods)!={r["skill"] for r in primary} or set(methods)!={r["skill"] for r in short}:
         raise ValueError("Methods are missing")
@@ -21,6 +22,7 @@ def overview(root):
         plain=Counter()
         adjusted=Counter()
         short_pass=Counter()
+        explanation_pass=Counter()
         tool_pass=Counter()
         flags=Counter()
         for item in primary:
@@ -36,6 +38,9 @@ def overview(root):
         for item in programs:
             if item["skill"]==skill:
                 tool_pass[item["arm"]]+=item["correct"]
+        for item in explained:
+            if item["skill"]==skill:
+                explanation_pass[item["arm"]]+=item["correct"]
         row={"Skill":skill,"名称":info["中文名称"],"仓库":info["repository"],
              "类别":{"math":"数学","evidence":"证据","workflow":"流程"}[info["track"]],
              "版本":info["version"],"自动首选命中数_共3题":info["auto52_top1"],
@@ -47,7 +52,9 @@ def overview(root):
              "布尔统一后净增":adjusted["target"]-adjusted["none"],
              "短答无手册_共1题":short_pass["none"],"短答指定手册_共1题":short_pass["target"],
              "短答新版自动_共1题":short_pass["auto52"],
-             "短答省版本说明_共1题":short_pass["without_version_section"]}
+             "短答省版本说明_共1题":short_pass["without_version_section"],
+             "同题需说明无手册_共1题":explanation_pass["none"],
+             "同题需说明指定手册_共1题":explanation_pass["target"]}
         for arm,name in (("none","无辅助"),("target","只给手册"),("tool","只给程序"),("bundle","手册和程序")):
             row["程序对照"+name+"_共3题"]=tool_pass[arm] if arm in tool_pass else "未纳入"
         row["固定源码"]=info["source"]
@@ -64,7 +71,7 @@ if __name__=="__main__":
         raise ValueError("Expected 52 rows")
     path=args.out/"overview.zh-CN.csv"
     if not args.verify:
-        with path.open("x",encoding="utf-8-sig",newline="") as stream:
+        with path.open("w",encoding="utf-8-sig",newline="") as stream:
             writer=csv.DictWriter(stream,fieldnames=list(records[0]),lineterminator="\n")
             writer.writeheader()
             writer.writerows(records)

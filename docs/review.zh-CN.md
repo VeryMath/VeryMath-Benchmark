@@ -34,6 +34,7 @@ python -m vmbench.blind --plan .work/v1 --run local-runs/qwen4b --out private/re
 python -m vmbench.publication verify --plan .work/v1 --out results/qwen3-4b-v1
 python -m vmbench.boolean_check verify --public results/qwen3-4b-v1
 python -m vmbench.short verify --repos .work/repos --out results/qwen3-4b-v1
+python -m vmbench.explanation verify --repos .work/repos --out results/qwen3-4b-v1
 python -m vmbench.overview --verify --out results/qwen3-4b-v1
 ```
 
@@ -45,6 +46,7 @@ python -m vmbench.publication export --plan .work/v1 --run local-runs/qwen4b \
 python -m vmbench.boolean_check export --public results/qwen3-4b-v1 \
   --primary-summary local-runs/qwen4b-summary --program-summary local-runs/programs-summary
 python -m vmbench.short export --repos .work/repos --run local-runs/short --out results/qwen3-4b-v1
+python -m vmbench.explanation export --repos .work/repos --run local-runs/explanation --out results/qwen3-4b-v1
 python -m vmbench.overview --out results/qwen3-4b-v1
 ```
 

@@ -38,4 +38,5 @@ jobs:
           python -m vmbench.publication verify --plan .work/v1 --out results/qwen3-4b-v1
           python -m vmbench.boolean_check verify --public results/qwen3-4b-v1
           python -m vmbench.short verify --repos .work/repos --out results/qwen3-4b-v1
+          python -m vmbench.explanation verify --repos .work/repos --out results/qwen3-4b-v1
           python -m vmbench.overview --verify --out results/qwen3-4b-v1

@@ -29,6 +29,17 @@ model passed 2/52 without documentation and 11/52 with the intended guide.
 Six of the nine net additional passes came from workflow tasks. This is an
 exploratory test with a low baseline and a different response format.
 
+Given that low baseline, a further two-condition check used **the same 52 questions**
+with the primary explanation format and output cap. The model passed 21 without
+documentation and 29 with the intended guide. Seven of the eight net additional
+passes came from workflow tasks. The 24 mathematics questions went from 8 to 9
+passes, while evidence assessment stayed at 11/17. This is an exploratory paired
+observation on repeated questions.
+
+Across all studies there are 229 distinct questions, 1,020 final responses and
+42 action-selection calls. The studies use different conditions. Do not pool their
+denominators or interpret structured field matches as independent proof review.
+
 [Primary comparison](results/qwen3-4b-v1/main.zh-CN.md) · [Program comparison](results/qwen3-4b-v1/programs.zh-CN.md) · [Per-method scores](results/qwen3-4b-v1/primary-skills.csv) · [Short-answer comparison](results/qwen3-4b-v1/short.zh-CN.md) · [Exploratory analysis](docs/short.zh-CN.md)
 
 ## Scope

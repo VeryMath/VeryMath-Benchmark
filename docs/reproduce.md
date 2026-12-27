@@ -14,6 +14,7 @@ VERYMATH_REPOS=.work/repos python -m unittest discover -s tests -v
 python -m vmbench.publication verify --plan .work/v1 --out results/qwen3-4b-v1
 python -m vmbench.boolean_check verify --public results/qwen3-4b-v1
 python -m vmbench.short verify --repos .work/repos --out results/qwen3-4b-v1
+python -m vmbench.explanation verify --repos .work/repos --out results/qwen3-4b-v1
 python -m vmbench.overview --verify --out results/qwen3-4b-v1
 ```
 
@@ -35,7 +36,7 @@ when upstream branches subsequently change. A local run may require a different
 runtime on other hardware.
 
 After [running the primary comparison](../README.md#run-locally), use the following
-commands for the two separate experiments. The program track invokes the
+commands for the additional experiments. The program track invokes the
 listed mathematical tools on predetermined public inputs, with no arbitrary commands
 or filenames accepted from the model. The short track uses only document context.
 
@@ -45,6 +46,8 @@ python -m vmbench.programs run --repos .work/repos --mlx .work/qwen4b --run loca
 python -m vmbench.programs score --repos .work/repos --run local-runs/programs --out local-runs/programs-summary
 python -m vmbench.short run --repos .work/repos --mlx .work/qwen4b --run local-runs/short
 python -m vmbench.short export --repos .work/repos --run local-runs/short --out local-runs/new-summary
+python -m vmbench.explanation run --repos .work/repos --mlx .work/qwen4b --run local-runs/explanation
+python -m vmbench.explanation export --repos .work/repos --run local-runs/explanation --out local-runs/new-summary
 python -m vmbench.publication export --plan .work/v1 --run local-runs/qwen4b \
   --program-summary local-runs/programs-summary --out local-runs/new-summary
 python -m vmbench.boolean_check export --public local-runs/new-summary \
@@ -60,6 +63,11 @@ boolean answers. The same 52 method names are used, with one new Chinese
 question per method and a 128-token reply cap. A fourth short-task condition
 removes the version-check section only from an in-memory prompt after validating
 the exact source revision.
+
+After seeing the low answer-only baseline, an additional matched sensitivity check
+used the same 52 questions and same reference fields. The two groups, with and
+without the intended guide, reverted to the primary JSON object with an explanation
+and a 384-token cap. These are repeat observations on the same questions.
 
 ## Comparisons and scope
 
