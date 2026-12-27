@@ -1,6 +1,6 @@
 # VeryMath Benchmark
 
-[全部方法与固定源码](results/routing/methods.csv) · [逐题检索结果](results/routing/README.zh-CN.md)
+[52 个方法的成绩总表](results/qwen3-4b-v1/overview.zh-CN.csv) · [全部方法与固定源码](results/routing/methods.csv) · [逐题检索结果](results/routing/README.zh-CN.md) · [复查命令](docs/reproduce.md)
 
 ## 主要结果
 
@@ -17,7 +17,9 @@
 
 七个新方法另有 21 道工具试验题。无辅助通过 6 题，只给手册 4 题，只给程序 12 题，同时提供手册与程序 12 题。程序组采用受限操作菜单并实际运行配套程序。两组总分相同，但各自有 4 道对方没有答对的题。
 
-[主试验分析](results/qwen3-4b-v1/main.zh-CN.md) · [工具对照分析](results/qwen3-4b-v1/programs.zh-CN.md) · [52 项原始成绩](results/qwen3-4b-v1/primary-skills.csv) · [敏感性检查与短答规程](docs/short.zh-CN.md)
+每个方法还用一道额外的短答题检查只输出数值和短标识时的效果。无手册通过 2/52，指定入口通过 11/52。净增的九题中有六题来自工具流程。短答的基线很低，请结合回答格式和题目类别阅读。
+
+[主试验分析](results/qwen3-4b-v1/main.zh-CN.md) · [工具对照分析](results/qwen3-4b-v1/programs.zh-CN.md) · [短答复测](results/qwen3-4b-v1/short.zh-CN.md) · [52 项原始成绩](results/qwen3-4b-v1/primary-skills.csv) · [敏感性检查与短答规程](docs/short.zh-CN.md)
 
 ## 评测范围
 

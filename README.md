@@ -1,6 +1,6 @@
 # VeryMath Benchmark
 
-[52-method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)
+[52-method score table](results/qwen3-4b-v1/overview.zh-CN.csv) · [Reproduction instructions](docs/reproduce.md) · [Method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)
 
 [中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.zh-CN.md) · [Source revisions](locks/sources.json)
 
@@ -24,7 +24,12 @@ program-enabled groups shared eight passes and each passed four others. The
 model could select one bounded operation on the given inputs. This test measures
 a limited kind of program use.
 
-[Primary comparison](results/qwen3-4b-v1/main.zh-CN.md) · [Program comparison](results/qwen3-4b-v1/programs.zh-CN.md) · [Per-method scores](results/qwen3-4b-v1/primary-skills.csv) · [Exploratory analysis](docs/short.zh-CN.md)
+One new **answer-only** question per Skill removed all boolean fields. The same
+model passed 2/52 without documentation and 11/52 with the intended guide.
+Six of the nine net additional passes came from workflow tasks. This is an
+exploratory test with a low baseline and a different response format.
+
+[Primary comparison](results/qwen3-4b-v1/main.zh-CN.md) · [Program comparison](results/qwen3-4b-v1/programs.zh-CN.md) · [Per-method scores](results/qwen3-4b-v1/primary-skills.csv) · [Short-answer comparison](results/qwen3-4b-v1/short.zh-CN.md) · [Exploratory analysis](docs/short.zh-CN.md)
 
 ## Scope
 

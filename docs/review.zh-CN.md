@@ -32,6 +32,9 @@ python -m vmbench.blind --plan .work/v1 --run local-runs/qwen4b --out private/re
 
 ```bash
 python -m vmbench.publication verify --plan .work/v1 --out results/qwen3-4b-v1
+python -m vmbench.boolean_check verify --public results/qwen3-4b-v1
+python -m vmbench.short verify --repos .work/repos --out results/qwen3-4b-v1
+python -m vmbench.overview --verify --out results/qwen3-4b-v1
 ```
 
 发布命令对提交、模型、任务顺序、分母、程序调用记录和摘要进行检查。只有完整做完两项对照后才可生成该批公开数据。
@@ -39,4 +42,10 @@ python -m vmbench.publication verify --plan .work/v1 --out results/qwen3-4b-v1
 ```bash
 python -m vmbench.publication export --plan .work/v1 --run local-runs/qwen4b \
   --program-summary local-runs/programs-summary --out results/qwen3-4b-v1
+python -m vmbench.boolean_check export --public results/qwen3-4b-v1 \
+  --primary-summary local-runs/qwen4b-summary --program-summary local-runs/programs-summary
+python -m vmbench.short export --repos .work/repos --run local-runs/short --out results/qwen3-4b-v1
+python -m vmbench.overview --out results/qwen3-4b-v1
 ```
+
+上面的导出命令由维护者用于生成首版公开记录。复跑时使用新的空目录替代已收录的 `results/qwen3-4b-v1`，不要覆盖先前的试验。

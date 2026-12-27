@@ -3,6 +3,7 @@ import json
 import unittest
 
 from vmbench.publication import MAIN, EXTRA
+from vmbench.short import ARMS
 from vmbench.suite import ROOT, load_json, read_suite
 
 
@@ -10,6 +11,20 @@ PUBLIC=ROOT/"results/qwen3-4b-v1"
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_short_answer_release(self):
+        items=load_json(PUBLIC/"short.json")["rows"]
+        targets={case.skill for case in read_suite().values()}
+        self.assertCountEqual([(r["case"],r["arm"]) for r in items],list(product(targets,ARMS)))
+        summary=load_json(PUBLIC/"short-summary.json")
+        passes={arm:{r["case"] for r in items if r["arm"]==arm and r["correct"]} for arm in ARMS}
+        for arm in ARMS:
+            self.assertEqual(len(passes[arm]),summary["arms"][arm]["correct"])
+            self.assertEqual(119,summary["arms"][arm]["total_fields"])
+        for pair in summary["comparisons"].values():
+            old=passes[pair["old"]]
+            new=passes[pair["new"]]
+            self.assertEqual((len(new-old),len(old-new)),(pair["gain"],pair["loss"]))
+
     def test_all_conditions_present(self):
         for group,arms,keys in (
             ("primary",MAIN,read_suite().keys()),
@@ -48,11 +63,11 @@ class ReleaseTests(unittest.TestCase):
     def test_no_raw_text_or_paths_in_score_records(self):
         forbidden={"reason","text","messages","response","answer","provider_key","api_key",
                    "endpoint_id","workspace","runner_home"}
-        for name in ("primary","programs"):
+        for name in ("primary","programs","short"):
             content=load_json(PUBLIC/(name+".json"))
             self.assertTrue(all(not forbidden.intersection(row) for row in content["rows"]))
             self.assertNotIn("http",json.dumps(content))
-            self.assertIn(content["rows"][0]["arm"],MAIN+EXTRA)
+            self.assertIn(content["rows"][0]["arm"],MAIN+EXTRA+ARMS)
 
     def test_paired_totals(self):
         strict=load_json(PUBLIC/"primary-summary.json")
