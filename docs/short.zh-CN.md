@@ -33,3 +33,13 @@ python -m vmbench.short run --repos .work/repos --mlx .work/qwen4b --run local-r
 python -m vmbench.short export --repos .work/repos --run local-runs/short --out results/qwen3-4b-v1
 python -m vmbench.short verify --repos .work/repos --out results/qwen3-4b-v1
 ```
+
+## 保持题目不变的回答方式检查
+
+短答复测中，无手册组仅通过 2/52，指定入口组通过 11/52。这个结果促使我们追加同题检查。它是在观察到短答结果后提出的探索性对照。仍使用同一模型、同一来源和完全相同的 52 道题与答案字段，保留无手册和指定入口两组。恢复主试验的回答方式，要求提供简短的核查说明和一个结果数组。输出上限也恢复到主试验的 384 个 token。短答中没有一次触及原 128 token 上限。这两个条件的变化应共同解释。新的试验使用任务组随机种子 45343，104 个请求在本轮运行前固定为摘要 `69274aa465bded43ab0fb65b817013ed074282e14af19015729595d66356aec4`。两次使用同一套题，不增加独立题目数。
+
+```bash
+python -m vmbench.explanation run --repos .work/repos --mlx .work/qwen4b --run local-runs/explanation
+python -m vmbench.explanation export --repos .work/repos --run local-runs/explanation --out local-runs/new-summary
+python -m vmbench.explanation verify --repos .work/repos --out results/qwen3-4b-v1
+```
