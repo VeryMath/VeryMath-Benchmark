@@ -1,0 +1,52 @@
+[
+  {"skill":"example-lab","track":"math","cases":[
+    ["用完全二部图 K₃,₄ 构造数学例子。计算顶点数、边数、割点数、无向 Hamilton 圈数，区分没有割点与存在 Hamilton 圈。","顶点数，边数，割点数，Hamilton 圈数",[7,12,0,0],"两部都至少有两个顶点，无割点。圈交替使用两部顶点，两部大小不同。"],
+    ["Two copies of the complete graph K₄ share exactly one vertex and no edges. How many vertices, edges and cut vertices does the resulting graph have? Does it have a Hamiltonian cycle?","vertices, edges, cut vertices, Hamiltonian (boolean)",[7,12,1,false],"共用顶点删掉后留下两个分量，因此没有经过全部顶点的圈。"],
+    ["请对立方体图做小规模枚举。把顶点编码成长度为 3 的二进制串，恰有一个位置不同的两串相连。求边数、最短圈长度、不同的无向 Hamilton 圈数，圈忽略起点和方向。","边数，最短圈长度，无向 Hamilton 圈数",[12,4,6],"三维立方体有十二条边且为二部图，面是四圈。固定起点后逐一枚举并按逆序去重。"]
+  ]},
+  {"skill":"model-formulation","track":"math","cases":[
+    ["物质沿两条通道损失，x′=−(a+rb)x，初值为正。r 分别为 1 和 4 时测得衰减率 5 和 11。假设参数在两次实验中相同，求观测矩阵的秩与两个速率参数。","秩，a，b",[2,3,2],"联立 a+b=5 和 a+4b=11 得唯一正解。"],
+    ["Two experiments both measure a+2b=8 for positive a and b. Determine the observation rank. Are a and b jointly identifiable? Would an exact measurement of a alone resolve the ambiguity?","rank, identifiable now, identifiable after measuring a (booleans for the last two)",[1,false,true],"两次观测是同一行，加入 (1,0) 后矩阵满秩。"],
+    ["温度变化率满足 k(r)=a+rb。r=1 和 r=1.01 时各有一个测得的 k，每个 k 的绝对误差至多为 0.02，误差符号未知。求线性反演 a 和 b 的最坏绝对误差，两个界都要能达到。","a 的最坏绝对误差，b 的最坏绝对误差",[4.02,4],"b 的误差为两个测量误差之差除以 0.01。a 是 101 倍首项减去 100 倍次项。"]
+  ]},
+  {"skill":"statistical-inference","track":"math","cases":[
+    ["已有六组调参算例，迭代次数越少越好。基线依次为 20,27,45,28,24,54，候选为 14,22,47,35,24,30。计算候选减基线的中位数、非平局数、去掉最后一组后的均差。能否仅凭此表声称在新总体上有效？","中位数，非平局数，删去末组后的均差，能否推广(布尔值)",[-2.5,5,-0.4,false],"差为 −6、−5、2、7、0、−24。调参数据不能单独证明泛化。"],
+    ["A paired sign test has six independent units. Five show an improvement and one is tied. Discard ties and use a two-sided exact binomial test with null probability 1/2. Find the effective sample size and p-value. Is p below 0.05?","effective n, p-value, below 0.05 (boolean)",[5,0.0625,false],"五个有效单位全部改善。双侧概率为 2/32。"],
+    ["用骰子独立做 3 次试验。每次投掷分别由 4 台相机同时记录相同点数。把 12 条记录相加再取平均来估计公平骰子点数的均值。计算真正独立的样本量、估计量的方差和错误地假设 12 条独立会把标准误缩小的倍数。","独立样本量，正确方差，正确标准误除以错误标准误",[3,"35/36",2],"一次点数的方差为 35/12。重复记录不增加独立信息，方差除以 3。"]
+  ]},
+  {"skill":"certified-computation","track":"math","cases":[
+    ["对多项式 f(x)=x³−x−2，用 [3/2,8/5] 的有理端点和导数单调性核查唯一根。计算左右端点函数值、区间导数最小值和中点误差上限。","左端点值，右端点值，导数最小值，区间半宽",["-1/8","62/125","23/4","1/20"],"端点异号，3x²−1 在正区间递增，最小值位于左端点。"],
+    ["The specified equation is x²=5 with x in [2,3]. A proposed interval certificate uses [−3,−2]. Does it have opposite signs for x²−5? Does it certify the requested root? How many roots are in the requested interval?","opposite signs (boolean), acceptable certificate (boolean), number of requested roots",[true,false,1],"给出的是负根区间。正区间内连续且严格递增，端点异号。"],
+    ["用导数区间严格远离零这一充分条件检验 f(x)=(x−1)³ 在 [0,2] 的唯一根。给出导数最小值，该条件是否通过，实际不同实根数和根的重数。","导数最小值，充分条件通过(布尔值)，不同实根数，重数",[0,false,1,3],"导数为 3(x−1)²，含零。原式分解直接给出一个三重根。"]
+  ]},
+  {"skill":"scientific-computing-reproduction","track":"evidence","cases":[
+    ["复核一次迭代实验。验收要求原始和对偶残差均严格小于 0.1。第 10、11、12 步的残差对分别为 (0.08,0.11)、(0.10,0.09)、(0.09,0.09)。程序报告第 11 步完成。确定首次合格步和满足条件的记录总数。","首次合格步，合格记录数，第 11 步是否合格(布尔值)",[12,1,false],"第 11 步原始残差等于门槛，严格检查只能接受第 12 步。"],
+    ["A reproduction target has objective 20. A candidate gives 20.06. Acceptance requires |error|≤0.01+0.002|target|. Both runs exited normally. What is the tolerance and the absolute error? Does this meet the criterion?","allowed error, absolute error, meets criterion (boolean)",[0.05,0.06,false],"允许误差为 0.01+0.04，实际误差为 0.06。"],
+    ["原实验记录的是 ||Ax−b||²/2，复算文件记录的是 ||Ax−b||。两次分别报告 8 和 4。按原目标统一后复算值是多少？数值是否一致？仅凭两个标量能否证明输入矩阵相同？","统一后的复算值，数值一致、输入相同已证(两个布尔值)",[8,true,false],"4 的平方除以二等于 8。目标相同无法确定输入。"]
+  ]},
+  {"skill":"algorithm-to-code","track":"math","cases":[
+    ["将交替迭代翻译成程序。每步先更新 x←(x+y)/2，再用新 x 更新 y←y−x。初值 (6,2)。请给出两步后的完整状态，并核对第一步的 y。","第一步 y，第二步 x，第二步 y",[-2,1,-3],"第一步得到 (4,−2)，第二步得到 (1,−3)。"],
+    ["For x₀=8 use x_(k+1)=x_k/2. Stop only after an update when |x_(k+1)−x_k|<1. Return the number of updates and the returned point. Would using ≤ instead produce the same point?","updates, point, same point (boolean)",[4,0.5,false],"步间距离为 4、2、1、0.5，严格不等式在第四步才满足。"],
+    ["对目标 0.5(x−5)²+2|x| 写出 ISTA 的一次更新。步长为 1/4，初值 x=1。用相同步长做两次，核对阈值和每步输出。","软阈值的数值，第一次更新，第二次更新",[0.5,1.5,1.875],"阈值为 2/4。两次梯度步给 2 和 2.375，再分别减 0.5。"]
+  ]},
+  {"skill":"numerical-linear-algebra","track":"math","cases":[
+    ["检查线性系统 A=diag(1,0.0001)，b=(1,0)。把第二个分量改为 0.0002，保持矩阵不变。求 A 的二范数条件数、解的第二个分量的变化量和新解相对新方程的精确残差范数。","条件数，第二分量变化量，精确残差范数",[10000,2,0],"奇异值之比为 10000。新解为 (1,2)，代入新方程残差为零。"],
+    ["A matrix has singular values 5, 0.05, 0.005 and 0. The rank rule keeps only values strictly larger than 0.01 times the largest singular value. Give the cutoff, numerical rank and exact rank.","cutoff, numerical rank, exact rank",[0.05,1,3],"等于阈值的奇异值不能保留，正奇异值一共有三个。"],
+    ["矩阵 A=[[1,2],[2,4]]，b=(3,6)。求 Ax=b 的最小二范数解及矩阵的秩。只返回经过代回检查的结果。","x₁，x₂，秩",[0.6,1.2,1],"最小范数解在行空间内，等于 3/5 乘以 (1,2)。"]
+  ]},
+  {"skill":"pde-solver","track":"math","cases":[
+    ["用中心差分求解 −u''=2，区间 [0,1]，两端为 0，步长 1/4。求靠左第一个内点和中点的离散解，再与解析解比较，给出全部网格点上的最大绝对误差。","u(1/4)，u(1/2)，最大误差",["3/16","1/4",0],"解析解 x(1−x) 是二次多项式，标准三点差分在此精确。"],
+    ["Grid error is E(h,dt)=4h²+dt. Both h and dt are halved together from h=1/4 and dt=1/4. Determine both errors and their ratio E_old/E_new. Does this ratio alone establish fourth-order spatial convergence?","old error, new error, ratio, fourth order established (boolean)",[0.5,0.1875,"8/3",false],"两种误差同时变化，旧值 1/2，新值 3/16。"],
+    ["一维热方程 u_t=2u_xx 使用前向 Euler 和中心差分，网格 h=1/10。按无限均匀网格 Fourier 稳定条件求步长上界。若取 dt=1/200，最高频交替模式的放大因子是多少？是否稳定？","dt 上界，带符号放大因子，稳定(布尔值)",["1/400",-3,false],"令 r=2dt/h²。最高频因子为 1−4r，要求 r≤1/2。"]
+  ]},
+  {"skill":"least-squares","track":"math","cases":[
+    ["拟合带截距直线 y=a+bx，数据为 (0,1)、(1,2)、(2,6)。求未加权最小二乘的截距、斜率与残差平方和。","截距，斜率，残差平方和",[0.5,2.5,1.5],"正规方程给出 (1/2,5/2)，残差分别为 1/2、−1、1/2。"],
+    ["For the regression model y=a+bx, both observations have x=2 and the observed y values are 3 and 7. Give the design rank, the least-squares fitted value at 2, and whether the two coefficients are uniquely identifiable.","rank, fitted value, identifiable (boolean)",[1,5,false],"设计矩阵两行相同，只能识别 a+2b，取观测均值。"],
+    ["一元无截距加权回归用目标 (1−b)²+3(5−b)²。另有约束 0≤b≤3。分别计算无约束估计、约束估计与约束解处的原加权目标。","无约束估计，约束估计，约束目标值",[4,3,16],"无约束加权均值为 4，约束极小为右端点，目标为 4+12。"]
+  ]},
+  {"skill":"invariant-computation","track":"math","cases":[
+    ["把长方形四条边和一条对角线当作一维单纯复形，不填入任何三角形。在实系数下求欧拉示性数和前两个 Betti 数。","欧拉示性数，β₀，β₁",[-1,1,2],"四顶点五边，连通且没有二维面，环空间维数为 5−4+1。"],
+    ["Compare the boundary of a tetrahedron with a solid tetrahedron. Compute their Euler characteristics and decide whether they have the same second Betti number over the reals.","boundary Euler characteristic, solid Euler characteristic, same β₂ (boolean)",[2,1,false],"边界有 4−6+4=2，实心再减一个三维单形，二阶同调不同。"],
+    ["比较六点环与两张互不相交的三角形，均只看简单图。两个图的度数多重集是否相同？各有几个连通分量？它们是否同构？","度数多重集相同(布尔值)，前者分量数，后者分量数，同构(布尔值)",[true,1,2,false],"六个顶点的度数均为二，但连通分量数区分了这两个图。"]
+  ]}
+]

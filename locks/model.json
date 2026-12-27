@@ -1,0 +1,9 @@
+{
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+  "max_tokens": 384,
+  "temperature": 0,
+  "task_order_seed": 20261227,
+  "arm_order_seed": 104729
+}

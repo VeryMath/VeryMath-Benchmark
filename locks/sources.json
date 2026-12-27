@@ -1,0 +1,16 @@
+{
+  "organization": "VeryMath",
+  "branch": "feature/research-workflows",
+  "sources": {
+    "AI4Math-Paper-Reading": ["54aa032b4ce78f827e35153428a49b3bb54d3f2d", "b6014d16b8eba719550ce151e5216a998ccb13dd"],
+    "AI4Math-Optimization": ["be096f4235f3fdaba008d64e16b62dd92018cb1c", "0238cfe153bed4aa277b463d18ac128b06513da0"],
+    "AI4Math-Computational-Mathematics": ["d7142d5c8b47c6305430f04023c503169c0db54c", "2b170384c37f5661ffa9176e3b14fc084919f170"],
+    "AI4Math-Lean-Agents": ["2e63ce9355a804d6f4f2f7bdf35ccfc9ae5929ef", "7afe028e40ad1025f82e7f614c295cc8536386cc"],
+    "AI4Math-Auto-Research": ["5cb0a4a4cbf3b6746fea6a50bb7eb76b3869e543", "a3dcf42119ce35ca5716a96b68c5ea236801c42f"],
+    "AI4Math-Evolving": ["c0712dfe1197084c2ae3629a7cea0232308755f3", "28cd64b34d525d36d8e032ab9b6920227908c79c"],
+    "AI4Math-Writing": ["8d18c48bd96fd00b5730f7664bda72cb0343b286", "37784c467cb8d108cfe8a7aa20669c79bbc17872"],
+    "AI4Math-MathTool": ["1aad2bdb076c81229f8dff124e1eb6b3b5c6680b", "f77f5b099e5f7a89ae6882f97537e885390b829b"],
+    "AI4Math-Sagemath-skill": ["e9c71b9be073b62fe5dacf0a5a929934c83ca1b8", "1ce2c48bbf7431d72c36268e737c0a5b6a1bbad9"],
+    "co-mathematician": ["fae0442732b3707989696cb00492db0ead9a1ee1", "64244d4cb298f85bf324c0784606a9e7abf24716"]
+  }
+}

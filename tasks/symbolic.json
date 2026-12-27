@@ -1,0 +1,7 @@
+[
+  {"skill":"sagemath-skill","track":"math","cases":[
+    ["精确枚举正整数 6 的无序整数划分，以及将 6 写成正整数之和的有序组成。写出对应数量，并计算无序划分中恰有两部分的数量。","无序划分数，有序组成数，恰有两部分的无序划分数",[11,32,3],"无序划分有 11 个，五个间隔可自由选断点。两部分为 5+1、4+2、3+3。"],
+    ["Over the rational polynomial ring compare (x³−8)/(x−2) with x²+2x+4. Give the degree of the quotient and the remainder on division, then state whether the original rational expression can be evaluated at x=2 without extension.","degree, remainder as an integer, defined at 2 (boolean)",[2,0,false],"立方差整除后商为二次多项式，原有理表达式仍在 2 处无定义。"],
+    ["在有理系数多项式中展开 (1+x+x²)^4。用精确组合计数核查 x³ 的系数、x⁴ 的系数和所有系数之和。","三次项系数，四次项系数，系数和",[16,19,81],"三次项分布为 2+1 或 1+1+1。四次项为 2+2、2+1+1、1+1+1+1，代入 1 得系数和。"]
+  ]}
+]

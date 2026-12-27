@@ -1,0 +1,12 @@
+[
+  {"skill":"lean-setup","track":"workflow","cases":[
+    ["Lean 与 Lake 的版本命令均成功，纯 Lean 加法定理已编译。项目里的 import Mathlib 报缺少 Mathlib.olean。分别判断核心工具、Mathlib 可用性，以及是否仍可继续检查不依赖 Mathlib 的文件。","核心可用、Mathlib 已就绪、可继续纯 Lean 检查(三个布尔值)",[true,false,true],"纯 Lean 已有运行证据，库导入失败时应明确区分两个环境。"],
+    ["A colleague sees lean --version succeed outside the project. They have not run Lake or any compiler test in the required workspace. Is the workspace proven ready? Name the standard project file that selects the Lean toolchain and the build tool's executable name.","ready (boolean), file name, executable name",[false,"lean-toolchain","lake"],"工具版本输出不能覆盖项目工具链、构建和导入检查。"],
+    ["现有 Lean 项目已固定依赖，要求只诊断构建环境。恢复 Mathlib 的官方构建缓存通常用哪个 Lake 命令？未经同意是否应更换项目工具链？是否必须先提供研究定理？","完整缓存命令(字符串)，应更换、必须提供(布尔值)",["lake exe cache get",false,false],"项目固定版本应保留，准备环境无需研究目标。"]
+  ]},
+  {"skill":"lean-formalization","track":"evidence","cases":[
+    ["审阅 Lean 代码。原命题是对所有自然数 n 有 n+0=n。候选写成 theorem t (n : Nat) : n+0=n := by sorry。命题是否保持？存在几个显式证明占位符？能否把它登记为已完成的证明？","命题保持(布尔值)，占位符数，可认定完成(布尔值)",[true,1,false],"类型未改变，但证明体仍有一个 sorry。"],
+    ["A Lean patch replaces the goal ∀ n : Nat, n+0=n with ∀ n : Nat, n=n. The new file builds and has no holes. Has the literal target been preserved? Which Lean command inspects the axioms of a declaration named t?","literal target preserved (boolean), full inspection command (string)",[false,"#print axioms t"],"即使两个命题均真，文字陈述也已改变。该命令用于核对依赖公理。"],
+    ["自然语言目标为所有实数 x 满足 x²≥0。两个 Lean 候选分别为 A『∀ x : ℝ, 0 < x^2』与 B『∀ x : ℝ, 0 ≤ x^2』。给出准确对应的候选字母、使另一候选失败的实数，以及仅编译通过能否排除新引入公理。","字母、反例数值、可排除(布尔值)",["B",0,false],"零点排除了严格正性，编译不保证没有新增公理。"]
+  ]}
+]

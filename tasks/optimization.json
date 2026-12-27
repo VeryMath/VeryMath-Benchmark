@@ -1,0 +1,42 @@
+[
+  {"skill":"optskills","track":"math","cases":[
+    ["三项任务分别指派给三台不同服务器。行是任务，列是服务器，费用矩阵为 [[6,2,9],[3,7,5],[4,8,1]]。以最小费用为目标，按任务顺序给出服务器编号，编号从 1 开始。","任务 1 的编号，任务 2 的编号，任务 3 的编号，最小总费用",[2,1,3,6],"三行最小值在不同列，2+3+1 达到逐行下界。"],
+    ["An assignment template requires each of 5 jobs to be assigned exactly once and each of 4 machines to handle at most one job. All pairs are allowed. Is it feasible? By how much must total capacity increase? Can a solver's feasible result after dropping a job certify the original problem?","feasible (boolean), minimum capacity increase, certifies original (boolean)",[false,1,false],"五个任务占用五个位置，四台机器只有四个位置。删掉一个任务改变了问题。"],
+    ["设施覆盖模型中站点 A、B、C 成本分别为 3、4、2，覆盖集合为 {1,2,4}、{2,3,5}、{4,5}。预算为 5。每个需求点只计一次。最优选择应开哪些站？","是否开 A、B、C(三个布尔值)，最多覆盖点数",[true,false,true,4],"只允许 A 与 C 同开，它们覆盖 1、2、4、5。"]
+  ]},
+  {"skill":"optimization-derivation","track":"math","cases":[
+    ["推导 min (x−3)²/2 + (y−1)²/2，约束 x+y=2。采用 L=f+λ(x+y−2) 的符号约定。求原最优解和乘子。","x，y，λ，最小目标值",[2,0,1,1],"一阶条件为 x=3−λ、y=1−λ，代入等式得 λ=1。"],
+    ["For min x subject to x²≤0 on the real line, the Lagrangian is x+λx². Give the primal optimum. Does strict feasibility hold? Is there any finite KKT multiplier at the optimum?","optimal value, strict feasibility, finite multiplier (last two booleans)",[0,false,false],"唯一可行点为零，约束梯度在零点为零，平稳方程左侧恒为 1。"],
+    ["推导近端映射 argmin_x |x| + (x−v)²/(2t)，取 t=3/2。分别对 v=−4、1、3/2 返回最优解，注意阈值处的取值。","按三个 v 的顺序给三个数",[-2.5,0,0],"绝对值近端是符号乘以绝对值减去阈值后的正部。"]
+  ]},
+  {"skill":"convergence-analysis","track":"math","cases":[
+    ["迭代 x_(k+1)=(1−6h)x_k 为一维二次函数的梯度法。对任意初值收敛到零的正步长上界是多少？上界能否取到？h=1/8 的收缩因子是多少？","上界(可写分数)，能否取到(布尔值)，收缩因子",["1/3",false,0.25],"由 |1−6h|<1 得开区间，端点因子绝对值为 1。"],
+    ["A two-step state is updated by (x,y)↦(y,−x) from (2,1). Determine the least positive return time of the full state, whether its Euclidean norm decreases strictly, and whether the state converges.","period, strictly decreasing (boolean), converges (boolean)",[4,false,false],"前四步为 (1,−2)、(−2,−1)、(−1,2)、(2,1)，范数不变。"],
+    ["对称正定二次型的 Hessian 为 diag(2,10)。固定步长梯度下降的最优常步长使两个端点的因子绝对值相同。求该步长、最坏收缩因子和步长 1/5 时能否从所有初值收敛到最优点。","最优步长，最坏收缩因子，最后判断(布尔值)",["1/6","2/3",false],"令 1−2h=10h−1 得 h=1/6。步长 1/5 时第二个方向翻转。"]
+  ]},
+  {"skill":"mip-solver","track":"math","cases":[
+    ["二元背包最大化 8x+7y+6z，约束 5x+4y+3z≤7。构造并核查最优解。","最优 x，y，z，目标值",[0,1,1,13],"含 x 时只能单独选择。y 和 z 同时取 1 可达到 13。"],
+    ["An integer model maximizes x+y with x,y binary and 2x+2y≤3. A relaxation returns (1,0.5). Does that point satisfy the linear inequalities, is it integer feasible, and what is the integer optimum?","linear feasible, integer feasible (booleans), integer objective",[true,false,1],"松弛点在线性边界上，y 非整数，整数目标最大为 1。"],
+    ["最小化整数规划已有可行目标值 83，全局有效下界为 79，求解因时间限制结束。按 |incumbent−bound|/|incumbent| 定义相对间隙。能否宣称已证最优？","绝对间隙，相对间隙，已证最优(布尔值)",[4,"4/83",false],"差为 4。下界和可行值尚未闭合，未证明精确最优。"]
+  ]},
+  {"skill":"socp-solver","track":"math","cases":[
+    ["建立二阶锥模型 min t，约束 ||(3,4)||₂≤t 且 t≥2。给出最优 t，并判断 t=4 的锥约束违反量 max(0,||(3,4)||₂−t)。","最优 t，违反量",[5,1],"欧氏范数为 5，取 4 时违反量为 1。"],
+    ["For the conic constraint ||(x,y)||₂≤t, audit (3,4,−5). Does the squared inequality x²+y²≤t² hold? Is the point in the cone? What is max(0,||(x,y)||₂−t)?","squared test, conic feasibility (booleans), violation",[true,false,10],"平方丢失 t 的符号，5−(−5)=10。"],
+    ["在 x+y=6 的直线上最小化 t，要求 (t,x,y) 属于二阶锥，即 x²+y²≤t² 且 t≥0。求最优点的 x、y 与 t²。","x，y，t 的平方",[3,3,18],"固定和时平方和在两数相等时最小。"]
+  ]},
+  {"skill":"osqp-solver","track":"math","cases":[
+    ["按 OSQP 的目标 0.5 xᵀPx+qᵀx，给定 P=diag(2,4)，q=(−6,−4)，约束 0≤x₁≤2、0≤x₂≤3。独立核对最优向量和原目标。","x₁，x₂，原目标值",[2,1,-10],"无约束极小为 (3,1)，投影后为 (2,1)，原目标 4+2−12−4=−10。"],
+    ["Check a primal infeasibility certificate for A=(1,1)ᵀ, upper bounds (+∞,1), lower bounds (3,−∞), and v=(−1,1). Evaluate Aᵀv and the upper/lower support sum (ignore zero components). Is v valid?","Aᵀv, support sum, certificate valid (boolean)",[0,-2,true],"Aᵀv=0，支持和为 1−3，严格小于零。"],
+    ["连续凸二次规划 min x²−4x，约束 x≤1。候选 x=1，对偶乘子 λ=2，约定 L=f+λ(x−1)。给出平稳残差绝对值、互补残差绝对值和原目标。","平稳残差绝对值，互补残差绝对值，原目标",[0,0,-3],"平稳项为 2−4+2=0，活跃约束的互补项为零。"]
+  ]},
+  {"skill":"cdopt-solver","track":"math","cases":[
+    ["单位圆流形上最小化 f(x,y)=x²+4y²。候选 (0,1) 满足约束。其投影到切空间的梯度范数为多少？它是全局最小点吗？最小值是多少？","投影梯度范数，是否全局最小(布尔值)，全局最小值",[0,false,1],"梯度 (0,8) 沿法线。目标可化为 1+3y²。"],
+    ["A Stiefel constraint requires XᵀX=I₂. The columns are (1,0,0) and (1,0,0). Are both columns unit vectors? Are they feasible? Give the squared Frobenius norm of XᵀX−I₂.","unit lengths, feasible (booleans), squared error",[true,false,2],"Gram 矩阵全为 1，减去单位阵后有两个非零元素。"],
+    ["在欧氏单位球面 xᵀx=1 上，x=(3/5,4/5)，欧氏梯度 g=(5,0)。计算 xᵀg 和切向投影 g−x(xᵀg) 的两个分量。","内积，第一个投影分量，第二个投影分量",[3,3.2,-2.4],"内积为 3，移除法向分量得 (16/5,−12/5)。"]
+  ]},
+  {"skill":"solver-setup","track":"workflow","cases":[
+    ["项目用 Python 的独立环境运行。请给出只检测当前解释器是否能导入 osqp 的 Python 模块名，以及把 pip 绑定到该解释器时 python 与 pip 之间的选项。运行前不允许安装新包。","导入的模块名、解释器选项(两个字符串)，本次应否安装(布尔值)",["osqp","-m",false],"使用当前解释器检查 osqp，python -m pip 绑定其安装环境。"],
+    ["A deployment log shows a successful solver import in the system Python. The notebook runs another interpreter, and no example has been solved. Has import in the notebook been established? Has a valid solution been verified? Should the actual kernel executable be checked?","kernel import established, solution verified, inspect kernel (booleans)",[false,false,true],"一个解释器的导入证据不能推及另一个解释器，也没有实际求解证据。"],
+    ["某优化工具能读入模型，求解时只报告许可证过期。判断模型是否因此被证明不可行，能否标记环境已完成求解验证，续期后是否还需复算最小算例。","不可行已证、求解环境已验证、需要复算(三个布尔值)",[false,false,true],"许可证错误属于运行条件问题，不能据此判断数学模型是否可行。"]
+  ]}
+]

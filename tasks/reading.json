@@ -1,0 +1,37 @@
+[
+  {"skill":"research-primer","track":"math","cases":[
+    ["我刚学数列，想用 f_n(x)=xⁿ 理解一致收敛。n 从 1 开始，在 [0,2/3] 上，所有后续项的最大绝对误差都严格小于 1/8 的最早起点是几？把右端点换成 1 后对逐点极限仍一致收敛吗？","最小整数 N，是否仍一致收敛(布尔值)",[6,false],"32/243 大于 1/8，64/729 小于 1/8。包含 1 时逐点极限不连续。"],
+    ["A beginner tests f_n(x)=x^n on [0,1) against zero. For n=8, determine the supremum error and whether a point attains it. Does the sequence converge to zero uniformly?","supremum, attained (boolean), uniform (boolean)",[1,false,false],"越接近 1，误差越接近 1，但没有达到 1。"],
+    ["用手算例子说明为什么每个固定 x 上 g_n(x)=n*x/(1+n²*x²) 趋于 0 仍不保证在 [0,1] 一致收敛。取 n=5 和点 x=1/n，并给出 x=0 处的值。","g_5(1/5)，g_5(0)，是否在整个区间一致收敛(布尔值)",[0.5,0,false],"沿 x=1/n 函数值恒为 1/2，在零点为零。"]
+  ]},
+  {"skill":"math-paper-reading","track":"evidence","cases":[
+    ["精读证明笔记。第 12 行引理 A 给出一致界。第 19 行引理 B 的证明使用 A。第 27 行引理 C 另证紧性。第 38 行定理 D 的证明仅引用 B、C。直接前提和只经中间步骤使用的前提各有几个？只改变 A 的适用范围，含 D 在内有哪些其他结果需复查？","直接前提数，纯间接前提数，需复查的其他结果数",[2,1,2],"D 直接依赖 B 和 C。A 通过 B 影响 D，需复查 B、D。"],
+    ["A paper's introduction announces theorem T without proof. A later paragraph says the case p=2 follows from lemma L. The provided extract contains no other cases. For the claim 'T holds for all p>1', is the claim announced, is a route for p=2 stated, and is the full proof present?","announced, special route stated, complete proof present (three booleans)",[true,true,false],"引言陈述与特例线索均有，全部参数的证明没有提供。"],
+    ["整理文献依赖。笔记给出 A 依赖 B，B 依赖 A，C 依赖 B，D 有独立证明。仅凭这些线索可以按无环顺序证明全部结果吗？有多少个结果位于环内，多少个在环外但依赖该环？","能否无环排序(布尔值)，环内个数，环外受影响个数",[false,2,1],"A 和 B 互相依赖。C 在环外受影响，D 独立。"]
+  ]},
+  {"skill":"theorem-retrieval","track":"evidence","cases":[
+    ["检索给定的两个结果。第 8 行定理 U 要求闭区间上的连续性，结论为取得最大值。第 21 行定理 V 要求开区间上的可微性，结论为连续。目标是证明 f(x)=|x| 在 [−2,1] 上取得最大值。应引用哪一行？最大值是多少？","行号，最大值",[8,2],"绝对值在闭区间上连续，最大值在左端点取到。"],
+    ["A cited result states: for each a>0 there exists C(a)<∞ such that g(a,t)≤C(a) for all t. Take g(a,t)=1/a on 0<a≤1. Is the cited bound true? Can one use it to obtain a finite bound independent of a?","pointwise bound, uniform bound (two booleans)",[true,false],"每个正参数可取倒数为界，参数趋于零时无统一有限界。"],
+    ["现有检索条目只有摘要和定理编号。拟使用的版本明确要求严格凸性与可微性，目标函数为实轴上的 f(x)=2x+3。哪些条件满足？仅凭摘要能否标记已核对定理原文？","严格凸、可微、已核对原文(三个布尔值)",[false,true,false],"仿射函数可微且凸但不严格凸。摘要没有提供定理全文。"]
+  ]},
+  {"skill":"result-comparison","track":"math","cases":[
+    ["两条绝对连续轨迹同起点，速度差 v 在 [0,9] 恒为 1/3。比较终点距离 D 与 E=(∫|v|²)^(1/2)。对该区间的一切速度差，D≤C E 的最小常数是什么？","D，E，最小 C",[3,1,3],"积分给出距离 3 和范数 1。Cauchy 不等式给出常数 3 并达到等号。"],
+    ["Two paths start together. Their velocity difference is 3 for the first two time units and −2 for the next three. Is zero endpoint distance equivalent to zero integrated squared velocity difference? Compute both quantities.","endpoint distance, integrated square, equivalent (boolean)",[0,30,false],"位移相消，能量为 2×9+3×4=30。"],
+    ["区间长度 T=1/4，速度差恒为 6。把终点误差的锐界 D≤C E 改写为 D≤K R，其中 E 为积分二范数，R 为均方根。比较任意同起点轨迹对应的最佳常数。","C，K，此例的 D",[0.5,0.25,1.5],"积分范数前乘根号 T，均方根前乘 T，常速度取等号。"]
+  ]},
+  {"skill":"paper-to-skill","track":"evidence","cases":[
+    ["提取一条证明方法。原文只给出对所有 z 的不等式 F(z)≤G(z)，迁移步骤要在 z=argmin G 代入。新问题 G(z)=e^z，定义域为实数。G 的下确界是多少？是否取到？原来的代入步骤能否直接照搬？","下确界，是否取到，能否直接代入(后两项为布尔值)",[0,false,false],"指数严格为正，趋向负无穷时函数趋于零，无最小点。"],
+    ["Extract a reusable step from a proof. The source exchanges limit and integral under an integrable common majorant. On (0,1), set f_n=n on (0,1/n) and zero elsewhere. Compute the integral of the limit and the limit of the integrals. Is the source step justified?","integral of limit, limit of integrals, step justified (boolean)",[0,1,false],"逐点极限为零，每项积分为 1，不存在满足条件的可积控制函数。"],
+    ["原论文的递推模板为 e_(k+1)≤q e_k+b，要求 0≤q<1。移植到 q=1/2，b=3，e_0=4 时，按原式算两步上界和稳态上界。如果把 q 改为 1，能否继续套用同一稳态公式？","两步上界，稳态上界，q=1 时能否套用(布尔值)",[5.5,6,false],"依次得到 5 与 5.5，稳态界为 3/(1−1/2)=6。"]
+  ]},
+  {"skill":"after-ocr","track":"evidence","cases":[
+    ["校对公式 OCR。可读的原文是 S=∑_{j=0}^{3}(j+1)^2，识别稿是 S=∑_{j=1}^{3}(j+1)^2。只修正求和起点，给出正确总和及相对识别稿增加的值。","正确起点，总和，增加值",[0,30,1],"原文四项为 1、4、9、16，漏掉首项。"],
+    ["An OCR transcript has x_i with either exponent 2 or exponent z. The scan is unreadable there. Neither symbol is constrained elsewhere. Should an editor silently select 2? Can the location remain explicitly uncertain? Has the exponent been verified?","silently select 2, mark uncertain, verified (three booleans)",[false,true,false],"原件和上下文都不能唯一决定上标，应保留疑点。"],
+    ["通篇审校 2400 行公式。日志记录已读区间 [1,800]、[790,1500]、[1502,2400]，端点均包含。求重复阅读行数、漏读行号和去重后的覆盖行数。","重复行数，漏读行号，实际覆盖行数",[11,1501,2399],"790 到 800 共 11 行重叠，只有第 1501 行没有记录。"]
+  ]},
+  {"skill":"graph-theory-paper-reading","track":"math","cases":[
+    ["图论论文定义独立支配集为既独立又支配全部顶点的集合。文中对五点路径 1−2−3−4−5 提出候选 {2,4}。核查独立性、支配性以及该图最小独立支配集大小。","独立、支配(布尔值)，最小大小",[true,true,2],"两点不相邻且闭邻域覆盖全图，单个顶点最多覆盖三点。"],
+    ["In a graph paper the neighborhood N(v) is open. For a triangle on a,b,c the proof says a belongs to N(a) and uses |N(a)|=3. Under this definition what are |N(a)| and |N[a]|? Is the membership assertion valid?","open size, closed size, valid (boolean)",[2,3,false],"开邻域包含另两个顶点，闭邻域另含顶点本身。"],
+    ["论文中第 4 行定义诱导子图保留所选顶点间全部原边。第 10 行称从 K₄ 选三个点所得诱导子图有两条边。第 12 行据此称它是树。找出首个有误行号并计算所选子图的边数与三角形数。","首个有误行号，边数，三角形数",[10,3,1],"三个点诱导 K₃，共三条边，含一个三角形。"]
+  ]}
+]

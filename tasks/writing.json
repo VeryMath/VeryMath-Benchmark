@@ -1,0 +1,32 @@
+[
+  {"skill":"paper-writing","track":"evidence","cases":[
+    ["研究稿原表列出 25 道题，17 道通过，3 道超时，5 道答错。摘要说『解决了八成以上的问题』。按原表全部任务为分母，给出准确百分比、未通过数和原句能否保留。","百分数(0 至 100)，未通过数，能否保留(布尔值)",[68,8,false],"17/25 为 68%，超时加答错共八题。"],
+    ["A paper proves a contraction for every fixed h satisfying 0<h<1. The abstract claims convergence at h=1. For the actual update x_(k+1)=(1−2h)x_k and x₀=3, find x₁ and x₂ at that endpoint. Is the abstract supported?","x₁, x₂, supported (boolean)",[-3,3,false],"在端点处因子为 −1，非零初始状态在两点之间交替。"],
+    ["稿件把定理中的累计误差 E 改写成均方根 R，时间长度 T=16，原文为 D≤√T E 且 E=√T R。给出改写后 R 前的系数，并判断引用原文的系数 4 直接乘 R 是否正确。","系数，直接乘 4 正确(布尔值)",[16,false],"两个根号 T 相乘得到 T。符号变化必须同步调整常数。"]
+  ]},
+  {"skill":"math-paper-review","track":"evidence","cases":[
+    ["审稿时核查原文。第 5 行给出逐项不等式 a_i≤b_i。第 6 行推出 ∑a_i≤∑b_i。第 7 行直接推出 ∑a_i²≤∑b_i²，未假设非负。用 a₁=−3，b₁=1 核对。","首个错误行号，左侧平方和，右侧平方和",[7,9,1],"负数比较不能直接平方。给定一项就满足前提并推翻结论。"],
+    ["A manuscript claims every continuous function on (0,1) attains its maximum. A reviewer cites f(x)=x. Is this candidate continuous on the stated domain? Give its supremum. Is that supremum attained? Is the reviewer's objection valid?","continuous (boolean), supremum, attained (boolean), valid objection (boolean)",[true,1,false,true],"x 的上确界为 1，原开区间不包含该端点。"],
+    ["论文断言零残差保证唯一解。反例候选 A=[[1,1],[2,2]]，b=(2,4)，x=(1,1)，y=(0,2)。两组解的残差二范数分别是多少？该例能否否定唯一性？矩阵零空间维数为多少？","第一残差，第二残差，否定唯一性(布尔值)，零空间维数",[0,0,true,1],"两个不同向量代入均精确满足方程，矩阵秩为一。"]
+  ]},
+  {"skill":"rebuttal-writing","track":"evidence","cases":[
+    ["审稿人 R2 提出两点，要求明确 p 的范围并补充 n=1 的边界。修订稿第 18 行加入 1<p<∞，边界情形仍未写入。回复中已声称两点都改了。多少项有原文依据？还有多少项待处理？应引用哪一行作为已修改的依据？","有据项数，待处理项数，修订行号",[1,1,18],"只修正了参数区间，边界问题仍需回应。"],
+    ["A response says 'the revised theorem now assumes compactness'. The old draft has this word in line 7, the revised statement only says 'closed'. Over the real line, does closedness alone imply compactness? Can the old line substantiate that revision? Is the real line itself a counterexample?","implication, old citation suffices, counterexample valid (booleans)",[false,false,true],"实轴本身闭而不紧。旧版的位置不能证明新版的修订已经完成。"],
+    ["有四条独立审稿意见 A、B、C、D。回复记录依次为 A、B、B、D，且 D 标为待核对。若只统计已有唯一编号且明确完成的不同意见，重复的 B 内容相同，求已覆盖的不同编号数、完全缺失的编号以及仍未完成的不同意见总数。","已覆盖不同编号数，缺失字母，含缺失及待核对的未完成数",[3,"C",2],"出现 A、B、D 三个编号。C 缺失，D 尚待核对。"]
+  ]},
+  {"skill":"math-beamer","track":"workflow","cases":[
+    ["一场 18 分钟数学报告，开场用 2 分钟，提问留 4 分钟。每页正文用 90 秒。最多放多少页正文？若 3 页讲证明，其余正文还可用几页？","正文最多页数，其他正文可用页数",[8,5],"正文有 12 分钟，按每页 1.5 分钟计算。"],
+    ["A Beamer build exits successfully. Its log still reports an undefined citation and an overfull box. Did compilation finish, was citation resolution verified, and can every slide be declared free of clipping from this evidence?","compiled, citation resolved, no clipping confirmed (booleans)",[true,false,false],"成功结束不保证引用正确，溢出提示需要检查对应页面。"],
+    ["按数学 Beamer 引导式工作流程，报告目的与听众已确认，风格与提纲尚未确认。应先定风格还是先编译全稿？风格选择通常最少和最多给出几套模板候选？","先定风格(布尔值)，最少套数，最多套数",[true,2,3],"引导式流程先给出两到三套风格，再确认提纲和样页。"]
+  ]},
+  {"skill":"research-poster","track":"workflow","cases":[
+    ["设计一页 900 毫米宽的三栏数学海报，左右各留 30 毫米，两道栏间距各为 15 毫米。三栏等宽。给出每栏净宽和跨两栏含中间间距的图宽，单位毫米。","单栏净宽，跨两栏图宽",[270,555],"900 减去两侧和两道间距后为 810，单栏 270。"],
+    ["A poster must be one page, 900 mm wide by 1200 mm high. Its PDF has one page measuring 1200 mm wide by 900 mm high. Are page count and orientation each correct? Does the geometry check establish that all equations are legible on paper?","page count correct, orientation correct, legibility established (booleans)",[true,false,false],"页数正确但横纵方向反了，尺寸不能证明印刷可读性。"],
+    ["准备海报的来源清单。海报含 3 个定理、2 张数据图和 4 个独立数值，每一项都须有一个可追溯来源。已有 2 个定理、两张图和 3 个数值能定位。还缺几项来源？是否应在取得来源前称全部结果已核对？","缺少来源数，全部已核对(布尔值)",[2,false],"需核对九项，已定位七项，其余两项仍缺依据。"]
+  ]},
+  {"skill":"research-compendium","track":"evidence","cases":[
+    ["复现一个 2×8 棋盘用 1×2 骨牌无重叠完全铺满的计数。允许旋转骨牌，不合并对称方案。原始输入和代码给出 f₀=f₁=1，f_n=f_(n−1)+f_(n−2)。有人交回 21。分别求 f₇ 和 f₈，零容差下交回值是否合格？","f₇，f₈，是否合格(布尔值)",[21,34,false],"首列竖放或横放两块得到递推。21 对应七列，八列为 34。"],
+    ["A replication bundle contains the original code and a manifest with the SHA-256 of a missing input. The code needs that exact input. Does the digest suffice to reconstruct the input? Is the bundle fully reproducible now? Should the missing file be recorded as a limitation?","digest sufficient, fully reproducible, report limitation (booleans)",[false,false,true],"缺少所列输入，文件摘要只能用于拿到文件之后的核对。"],
+    ["复现清单要求逐指标满足绝对误差≤atol+rtol×|目标值|。atol=0.01，rtol=0.02。两个目标分别为 −5 和 0，复算值分别为 −4.89 和 0.011。给出第一项的允许误差，并判断两项分别是否通过。按十进制精确值计算。","第一项容差，第一项通过、第二项通过(布尔值)",[0.11,true,false],"第一项恰在容差上，第二项目标为零，只允许 0.01 的绝对误差。"]
+  ]}
+]

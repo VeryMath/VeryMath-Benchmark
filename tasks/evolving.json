@@ -1,0 +1,17 @@
+[
+  {"skill":"openevolve-experiment-workflow","track":"evidence","cases":[
+    ["算法搜索预算为 6 次候选评估，失败也计费。按顺序的目标为 12、9、失败、11、8、10、7，越小越好。第 5 次违反可行性约束，其他成功项可行。应选第几次？预算内有多少个可行项？","选中次数编号(从 1 开始)，目标值，预算内可行项数",[2,9,4],"只取前六次，第三和第五次不能入选，可行值为 12、9、11、10。"],
+    ["An evolutionary search compares two methods under a total allowance of 40 evaluations per method. Baseline spends 8 initialization calls and 32 proposals. Candidate spends 12 initialization calls and 30 proposals. Retries are included in those totals. Is each method within budget? How many excess evaluations did the candidate use?","baseline fits, candidate fits (booleans), candidate excess",[true,false,2],"初始化也计入总预算，两个总数为 40 与 42。"],
+    ["候选规则在 A、B、C 三个开发问题上调参后，又根据 D、E 两道留出题反复修改。最后在 A 至 E 上全部成功。多少道题仍可充当从未参与选择的最终测试？本次结果能否作为独立泛化证据？","未参与选择的题数，可作独立证据(布尔值)",[0,false],"D、E 已参与选取规则，五题都已用于开发。"]
+  ]},
+  {"skill":"counterexample-search","track":"math","cases":[
+    ["检验猜想『正对角元的实对称矩阵都半正定』。候选矩阵 A=[[2,3],[3,2]]，v=(1,−1)。计算行列式与 vᵀAv，判断该例是否严格反驳了猜想。","行列式，二次型，是否有效反例(布尔值)",[-5,-2,true],"矩阵对称且对角为正。负二次型反驳半正定性。"],
+    ["A search tries to disprove 'every connected simple graph with four vertices and at least four edges has a Hamiltonian cycle'. Candidate edges are {12,23,34} on vertices 1,2,3,4. Is it connected? Does it meet the edge threshold? Is it an admissible counterexample?","connected, edge threshold met, admissible counterexample (booleans)",[true,false,false],"路径虽然连通且没有圈，边数只有三条，未满足全部前提。"],
+    ["迭代 T(x,y)=(−y,x−y)，从 (1,1) 开始。求第一步完整状态、首次返回初值的步数，以及这条轨道能否反驳所有初值都收敛的主张。","第一步 x，第一步 y，最小正周期，能否反驳(布尔值)",[-1,0,3,true],"轨道依次为 (−1,0)、(0,−1)、(1,1)，三个点不同。"]
+  ]},
+  {"skill":"skill-evolution","track":"evidence","cases":[
+    ["同一批八题中，旧方法通过 {1,2,4,6}，新方法通过 {1,3,4,5,6,7}。对比两个版本，求新增通过数、退步数和通过率的净提升，最后一项用百分点。","新增数，退步数，提升的百分点数",[3,1,25],"新增 3、5、7，退步 2。净增两题除以八。"],
+    ["An evaluation on 20 cases gives the previous rule 16 valid successes. The candidate reports 18 successes but 3 of those certificates violate the hypotheses. All other reports are valid. How many verified successes remain? Give the change in percentage points and number of false successes.","verified successes, signed change in percentage points, false successes",[15,-5,3],"无效证书从成功中扣除，真实通过率由 80% 变为 75%。"],
+    ["改进方法时在五个题族的每个题族上都查看了一道错题，再将每道题只换数字生成两个测试版本。若按题族隔离，新增多少个独立题族？能否把十个变体当作十个独立新题族？","新增独立题族数，能否作为十个独立题族(布尔值)",[0,false],"同一题的参数变体属于同族，原有五个题族都参与过修改。"]
+  ]}
+]

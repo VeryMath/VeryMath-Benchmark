@@ -1,0 +1,22 @@
+[
+  {"skill":"math-glossary","track":"workflow","cases":[
+    ["数学双语术语库采用 VeryMath 的可更新格式。给出每条术语的唯一标识字段、主存储文件格式、供人工审阅的电子表格扩展名。后两项写小写且不带点。","标识字段名，主格式，电子表格扩展名",["term_id","json","xlsx"],"术语以 term_id 标识，JSON 作为数据来源，Excel 用于审阅。"],
+    ["In a mathematical glossary, 'open set', 'open problem' and 'open map' need context-sensitive Chinese translations. Does 'open problem' necessarily denote a topologically open subset? Is an open map required to send each open set to an open set? Can all three entries be merged using only the word 'open'?","denotes open subset, open-map property, merge by one word (booleans)",[false,true,false],"未解问题与拓扑学中的开集不同，开映射的定义涉及开集的像。"],
+    ["按 VeryMath 数学术语库规则，给一个英文术语登记一个中文主译名和两个不同中文别名。展开后应有几行、几个不同的 en 值和几个不同的 term_id？","行数，不同英文值数，不同标识数",[3,1,3],"每个中文别名独立成行，保留英文并用后缀区分标识。"]
+  ]},
+  {"skill":"math-formula-converter","track":"math","cases":[
+    ["把 (2x−3)² 转成符号多项式并核对。按降幂给出三个系数，再在 x=2 处代入复算。","二次项系数，一次项系数，常数项，代入值",[4,-12,9,1],"完全平方公式展开后在 2 处等于 1。"],
+    ["A converter rewrites (x²−9)/(x−3) as x+3. At which real input is the source undefined? Is the rewrite equal everywhere on the original domain? Does the simplified expression alone preserve that domain?","excluded input, equal on original domain (boolean), domain preserved by expression alone (boolean)",[3,true,false],"因式分解后可约去 x−3，但仍要保存原式的排除点。"],
+    ["核查原式 −x²+2x 和转换后的 (−x)²+2x。取 x=3 比较原值与新值。两式是否在所有实数上等价？","原值，新值，恒等(布尔值)",[-3,15,false],"幂高于一元负号，增加括号改变二次项符号。"]
+  ]},
+  {"skill":"math-reference-manager","track":"evidence","cases":[
+    ["正文按顺序引用键 A、B、A、D，文献库只有 A、B、C 三个不同键。计算找不到的不同引用键数、未被使用的不同库键数，并指出缺失的键。","缺失键数，未使用键数，缺失键(字符串)",[1,1,"D"],"正文去重为 A、B、D。D 在库外，C 未用。"],
+    ["Two BibTeX files contain the same cite key but disagree on title and year. Does a matching key by itself establish that both records are identical? Should this conflict be reported before merging? Does key resolution establish support for a theorem?","identical established, report conflict, theorem support established (booleans)",[false,true,false],"引用键相同而元数据冲突，必须核对原始条目，文献存在也不能证明所引断言。"],
+    ["整理参考文献。三次会议论文引用都通过 crossref 依赖同一条会议记录。只导出了三条子记录，父记录未导出。若按唯一缺失键计，缺多少个父键？按受影响条目计，又是多少条？补全后至少几条记录？","缺失父键数，受影响条目数，完整记录数",[1,3,4],"一个被三条记录共同引用的父键缺失，补回一条即可。"]
+  ]},
+  {"skill":"matlab-runner","track":"workflow","cases":[
+    ["依照 VeryMath 的 MATLAB 执行记录规则，接收任务后向 MCP 发出了三次请求，第一次失败，第二次修正后运行成功，第三次完成数值核验。用户限定最多两次调用。给出实际调用数，是否满足次数要求，以及失败调用能否省略。","调用数，满足限制、可省略失败调用(布尔值)",[3,false,false],"每次已发出的请求都应统计，失败与修正也占用预算。"],
+    ["A user requests a MATLAB-verified solution to Ax=b. Only a Python calculation and an unexecuted .m file are available. Has MATLAB execution been established? Is a numerical result available from another tool? Can the request be marked fully completed?","MATLAB ran, other result available, fully completed (booleans)",[false,true,false],"Python 输出和生成的脚本都不足以证明 MATLAB 已执行。"],
+    ["数学用户只要求手算矩阵 [[2,1],[1,2]] 的两个特征值，没有要求 MATLAB、脚本或特定工具。给出从小到大的两个特征值，并判断按 MATLAB 入口的触发规则是否必须调用 MATLAB。","较小特征值，较大特征值，必须调用(布尔值)",[1,3,false],"特征方程为 (2−λ)²−1=0，纯手算无需触发 MATLAB。"]
+  ]}
+]

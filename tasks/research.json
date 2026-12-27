@@ -1,0 +1,57 @@
+[
+  {"skill":"discover-math-problems","track":"math","cases":[
+    ["把直觉『边多的连通图应有经过所有顶点的圈』改成可检验问题。有限简单连通图满足 n≥3、m≥n。求最小反例的顶点数、该阶反例能达到的最小边数，以及三角形外接一条悬挂边是否就是这样的例子。","顶点数，边数，该例是否合格(布尔值)",[4,4,true],"三顶点时只有三角形满足条件。四点带悬挂边的三角形有度一顶点。"],
+    ["A conjecture says every integer n≥2 satisfies n²+n+11 prime. Restrict the first check to n=2 through 10. Give the first composite index in that range, its value and its smallest prime factor.","first n, value, least prime factor",[10,121,11],"n=2 至 9 的值为 17、23、31、41、53、67、83、101，随后是 121。"],
+    ["准备研究猜想『每个收敛的实数序列都绝对可和』。用 a_n=1/n，n≥1，分别核查数列极限、绝对可和性和作为反例的有效性。若把题设改为 |a_n|≤1/n²，结论是否成立？","极限，绝对可和、反例有效、改题后成立(三个布尔值)",[0,false,true,true],"调和级数发散，数列仍趋于零。加强条件后用比较判别法。"]
+  ]},
+  {"skill":"proof-blueprint-review","track":"evidence","cases":[
+    ["审查证明。第 1 步设 f_n(x)=xⁿ 定义于 [0,1]。第 2 步指出每项连续。第 3 步指出逐点极限在 x<1 时为零，在 1 处为一。第 4 步仅凭逐点收敛推出极限连续。写出首个错误步骤。若改用一致收敛，是否能保持连续？此例是否一致收敛？","步骤编号，修正后的定理成立、此例一致收敛(布尔值)",[4,true,false],"逐点收敛不足以保持连续，一致极限定理本身成立，但本例不满足前提。"],
+    ["Audit a proof blueprint. Lemma A requires B. Lemma B requires C. Lemma C requires A. Theorem D requires A and a proved fact E. Count the lemmas on the directed cycle and all statements still blocked, including downstream statements. Is D independently justified?","cycle size, blocked count, D justified (boolean)",[3,4,false],"A、B、C 循环，D 依赖 A，只有 E 已获独立证明。"],
+    ["检查以下推理。1 设实数 x²=x。2 得 x(x−1)=0。3 两边除以 x 得 x=1。最早哪一步缺少前提？丢失的解是什么？保留原题时一共有几个实根？","步骤编号，丢失的解，根数",[3,0,2],"第三步只有在 x 非零时才能除以 x，需保留零解。"]
+  ]},
+  {"skill":"experiment-design","track":"evidence","cases":[
+    ["为同一批 12 个独立问题比较基线、完整方法和一个消融版本。每个问题每种方法用相同的 4 个配对种子。总计多少次运行？按问题先取均值后，用于完整方法和基线配对推断的独立问题数是多少？","总运行数，独立配对数",[144,12],"共有 12×3×4 次运行，四个种子始终属于同一个问题。"],
+    ["Two search methods have a cap of 60 model calls each. A counts 12 tuning and 48 evaluation calls. B counts 9 tuning, 48 evaluation and 5 retry calls. All calls count. Are both compliant? How many evaluation calls can B retain at most with its other costs unchanged?","A compliant, B compliant (booleans), B maximum evaluation calls",[true,false,46],"B 共 62 次。保留调参与重试后还剩 46 次。"],
+    ["研究两个独立开关 A、B 是否存在交互作用。四个配置 00、10、01、11 的平均损失为 12、9、10、4。按 L11−L10−L01+L00 定义交互项。若只跑 00 和 11 能否识别两个单独作用？","交互项，只跑两组能否识别(布尔值)",[-3,false],"四组对照给出 4−9−10+12=−3，两组无法分离两个因素。"]
+  ]},
+  {"skill":"research-evaluation","track":"evidence","cases":[
+    ["复核调参结果。基准目标值为 10。要求两个归一化残差都严格小于 1，绝对目标差至多 0.1。A 为 (0.6,0.8,10.12,8)，B 为 (0.8,0.9,9.90,11)，C 为 (1,0.1,10,9)。括号末项为迭代数。给出有效组数及按迭代数选出的最佳组。","有效组数，最佳字母，最佳迭代数",[1,"B",11],"A 超出目标容差，C 第一项恰好等于门槛，只有 B 可用。"],
+    ["A result table claims 90% success by excluding two timed-out runs from 12 assigned problems. Nine of the ten returned outputs are independently correct. Using all assignments as denominator, what percentage passed? How many assigned tasks did not pass? Is 90% the assigned-task pass rate?","percentage as number from 0 to 100, number not passed, claim valid (boolean)",[75,3,false],"原预分配分母是 12，9/12 为 75%，另有一个错误答案和两个超时。"],
+    ["一次评测在 40 道配对题上得到旧版通过 24 题，新版通过 26 题，两版都通过 20 题。求新增通过、退步和都未通过的题数。只凭总数增加能否判断没有退步？","新增通过数，退步数，均未通过数，可认定无退步(布尔值)",[6,4,10,false],"两版并集为 30 题。新版独有 6，旧版独有 4。"]
+  ]},
+  {"skill":"open-problem-research-pipeline","track":"evidence","cases":[
+    ["准备研究有限简单连通图中的猜想。已穷举 n=3 到 7，每个同构类仅选一个代表，均满足性质 P。尚无结构论证。哪些结论可以记录？给出已穷举的不同阶数、是否已排除本范围反例，以及是否已解决所有阶数。","阶数个数，范围内已排除、任意阶已证(布尔值)",[5,true,false],"穷举支持固定五种阶数，一般情形需要覆盖其他阶数的证明。"],
+    ["The open question depends on a published implication A ⇒ B. A is known only for even n. Your argument establishes B ⇒ C for all n. Is C established for even n? Does this chain alone prove C for odd n? Does lack of an odd proof refute C there?","even established, odd established, odd refuted (booleans)",[true,false,false],"偶数范围可以传递蕴含，奇数范围仍未决，缺口不等于反例。"],
+    ["对全称猜想『全部满足 H 的对象都满足 C』，已独立核对某个对象满足 H 且不满足 C。新增条件 K 后，该对象不满足 K。原猜想是否被反驳？同一对象能否反驳新猜想？加入 K 是否已经证明新猜想？","原题被反驳、同一对象反驳新题、新题已证(布尔值)",[true,false,false],"反例有效范围只及原命题。排除这一反例还不能证明新题。"]
+  ]},
+  {"skill":"graph-theory-researcher","track":"math","cases":[
+    ["研究简单图中无三角形的稠密构造。把 9 个顶点按 4 与 5 分成两部，部间边全部保留。该图有几条边、几个三角形？如果在含 4 个顶点的一部内加一条边，会新增多少三角形？","边数，原三角形数，新增加的三角形数",[20,0,5],"每条新三角形由新边和另一部的一个顶点构成。"],
+    ["Consider the graph on 6 vertices consisting of two disjoint triangles. Does every vertex have degree 2? Is there a spanning cycle? Does it refute the claim that every connected 2-regular simple graph has a spanning cycle?","all degree 2, spanning cycle, valid refutation (booleans)",[true,false,false],"两个分量各自成圈，候选图缺少连通性，不能反驳带连通前提的命题。"],
+    ["研究路径图的最小点覆盖。路径 P₇ 的顶点顺序为 1 至 7。给出最小覆盖大小、最大匹配大小，以及顶点集 {2,4,6} 是否覆盖每条边。","最小覆盖大小，最大匹配大小，给定点集有效(布尔值)",[3,3,true],"三条互异且不交的边给出下界，偶数顶点集达到该下界。"]
+  ]},
+  {"skill":"agent-laboratory-workflow","track":"workflow","cases":[
+    ["检查 Agent Laboratory 的部署证据。已经能加载仓库并完成 Python 编译，尚无模型调用日志。能否登记本地编译成功、模型冒烟检查成功和完整研究成功？","编译通过、模型调用已验证、研究已完成(布尔值)",[true,false,false],"仓库编译只能支持编译这一项，模型和研究仍需独立证据。"],
+    ["An Agent Laboratory experiment has a saved plan and partial code when the time limit expires. The user asks for a status audit only. Should you inspect stage logs and saved state? Should an automatic paid retry start? Is a saved plan evidence of finished experiments?","inspect, paid retry, finished (booleans)",[true,false,false],"应核对阶段状态，用户没有授权重试，计划不代表产生结果。"],
+    ["Agent Laboratory 的默认交互研究配置和生成的运行配置需要分开管理。写出默认交互模板相对技能包的路径、上游仓库下存放运行配置的隐藏目录名。是否应把真实密钥写进公开日志？","相对模板路径，隐藏目录名(不含末尾斜线)，是否公开密钥(布尔值)",["templates/interactive-auto-research.yaml",".ai4math_runs",false],"依据 Agent Laboratory 入口对模板和运行配置的路径说明，日志不能携带密钥。"]
+  ]},
+  {"skill":"rethlas-helper","track":"workflow","cases":[
+    ["在 OpenCode 中用 Rethlas 继续一个已有研究。先查看已记住的安装位置，再检查环境。填写 rethlas_helper.py 对应的两个子命令名，不带选项。","查询已保存位置的子命令，部署诊断子命令",["installation-show","doctor"],"Rethlas 操作说明先查持久化位置，再检查可用性。"],
+    ["Rethlas generated a proof blueprint. Its verifier has not returned a verdict. Is the blueprint available? Is independent mathematical verification complete? May the result be labeled verified solely because the generator stopped?","blueprint available, verification complete, label verified (booleans)",[true,false,false],"生成成果与验证意见分别记录。生成结束不能替代核查。"],
+    ["在 Rethlas 的 OpenCode 适配中，用户补充了论文参考资料。给出保存配套参考资料的目录后缀，并指出验证服务的默认端口。按既有流程，是先启动验证服务还是先运行生成器？","目录后缀(含点且不含末尾斜线)，端口号，先启动验证服务(布尔值)",[".refs",8091,true],"使用同名 .refs 目录保存论文，先启动 8091 端口的验证服务。"]
+  ]},
+  {"skill":"archon-helper","track":"workflow","cases":[
+    ["在 Archon 的 OpenCode 适配中核验项目是否初始化。写出初始化配置文件相对项目根目录的路径、预期的 project_harness 字符串和 project_multilane_enabled 布尔值。","文件路径，harness 字符串，多通道布尔值",[".archon/config.json","opencode",false],"项目诊断核对配置文件、OpenCode 名称和兼容补丁要求的单通道设置。"],
+    ["Archon is installed in its own directory. A different workspace contains the user's Lean problem. A successful installation check is the only evidence so far. Should the target workspace be inspected separately? Has project initialization been established? Has the theorem been verified?","inspect separately, initialized, theorem verified (booleans)",[true,false,false],"安装位置与待形式化项目是两个位置，需要分别核查。"],
+    ["恢复一个已初始化的 Archon 研究项目，不重新初始化。给出用于继续主循环的 CLI 子命令、恢复选项，以及只检查兼容补丁状态的 archon_helper.py 子命令。","主循环子命令，恢复选项，补丁状态子命令",["loop","--resume","patch-status"],"恢复流程使用 loop --resume，单独查看补丁状态使用 patch-status。"]
+  ]},
+  {"skill":"danus-helper","track":"workflow","cases":[
+    ["在 OpenCode 中重开对话后接续 Danus 研究。需列出现存项目，认领仍需监控的项目，并绑定下一次复查。给出列出项目的原始命令和负责唤醒的 Danus 工具名称。","命令(含 bin/ 前缀)，唤醒工具名",["bin/danus list","danus_schedule_wakeup"],"OpenCode 适配使用项目列表和会话对应的 Danus 唤醒工具。"],
+    ["A Danus OpenCode worker has produced a paper path. Neither the artifact nor validation results have been checked. Is the path alone sufficient to claim completion? Should the saved artifact be checked? Does a request for a status update permit publication?","sufficient, check artifact, publication permitted (booleans)",[false,true,false],"路径只能用来定位文件，仍需核查产物。进度查询没有发布授权。"],
+    ["在 OpenCode 的 Danus 部署流程中，从已配置且有效的 installation-show 结果读取安装根目录。写出 JSON 字段名和对应环境变量名。首次启动有模型参与的任务前是否要确认供应方和模型？","JSON 字段，环境变量名，需确认(布尔值)",["danus_home","DANUS_HOME",true],"有效配置将 danus_home 映射到 DANUS_HOME，首次模型任务先确认。"]
+  ]},
+  {"skill":"danus-helper-dsh","track":"workflow","cases":[
+    ["在 DeepSeek Harness 中使用 Danus。写出 DSH_HOME 下保存安装位置的文件名和面向人的主 Agent 启动入口，后者保留 bin/ 前缀。","文件名，启动路径",["danus-helper-dsh.toml","bin/danus-web"],"该适配单独记录 Harness 下的安装位置和启动入口。"],
+    ["A Danus deployment using DeepSeek Harness already has a registered rc.5 runtime. The checkout has unreviewed local edits and the requested action is inspection only. Is rc.5 reusable? Should the local patch be applied immediately? Is a new runtime download necessary solely because this is rc.5?","reusable, patch now, download required (booleans)",[true,false,false],"该版本允许复用 rc.5 或 rc.6。检查时保留工作目录和服务状态。"],
+    ["Danus 的 DeepSeek Harness 适配要求在没有已登记兼容运行时的情况下使用固定版本。给出该 npm 包含版本号的完整标识、补丁适配的上游标签，以及是否应使用 Harness 自带调度工具唤醒会话。","带版本的包标识，上游标签，使用官方调度(布尔值)",["@deepseek-ai/dsh@0.1.0-rc.6","v0.1.0-codex",true],"版本固定为 rc.6，补丁适用于 v0.1.0-codex，唤醒由 Harness 提供。"]
+  ]}
+]
