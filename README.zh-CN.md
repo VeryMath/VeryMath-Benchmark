@@ -1,5 +1,7 @@
 # VeryMath Benchmark
 
+[全部方法与固定源码](results/routing/methods.csv) · [逐题检索结果](results/routing/README.zh-CN.md)
+
 [English](README.md) · [评测规程](docs/protocol.zh-CN.md) · [固定源码版本](locks/sources.json)
 
 给同一模型同一道数学研究任务，比较不给方法、指定正确方法、由旧版自动选方法和由新版自动选方法四种条件。九个仓库的 52 个公开 Skill 各有三题，共 156 题。数学、证据判断和工具流程分别统计。每道题都注明可检查的字段和判断依据。
@@ -13,6 +15,8 @@
 ## 阅读结果
 
 [七个新增方法的程序对照](docs/programs.zh-CN.md)另用 21 道题，分别比较只给程序、只给手册、两者都给和两者都不给。
+
+[独立审阅说明](docs/review.zh-CN.md)介绍匿名审阅表、统计范围和结果复查。
 
 计分命令生成 `summary.json`、`skills.csv` 和 `items.json`。前三名命中衡量检索，回答正确率衡量给定字段的准确性。完整数学证明、真实工具执行和多人协作分别需要额外验证。每个 Skill 只有三道公开题，单项用于排查失败原因。
 

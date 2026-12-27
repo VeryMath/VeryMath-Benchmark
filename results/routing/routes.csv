@@ -1,0 +1,157 @@
+case,track,language,auto45_top3,auto45_rank,auto52_top3,auto52_rank
+after-ocr.apply,evidence,zh,after-ocr,1,after-ocr math-formula-converter theorem-retrieval,1
+after-ocr.boundary,evidence,en,open-problem-research-pipeline proof-blueprint-review discover-math-problems,,after-ocr least-squares graph-theory-researcher,1
+after-ocr.transfer,evidence,zh,after-ocr danus-helper graph-theory-paper-reading,1,after-ocr math-formula-converter math-reference-manager,1
+agent-laboratory-workflow.apply,workflow,zh,danus-helper agent-laboratory-workflow sagemath-skill,2,agent-laboratory-workflow research-compendium research-evaluation,1
+agent-laboratory-workflow.boundary,workflow,en,archon-helper discover-math-problems danus-helper,,agent-laboratory-workflow research-evaluation openevolve-experiment-workflow,1
+agent-laboratory-workflow.transfer,workflow,zh,danus-helper rethlas-helper agent-laboratory-workflow,3,agent-laboratory-workflow matlab-runner open-problem-research-pipeline,1
+algorithm-to-code.apply,math,zh,math-glossary,,math-glossary counterexample-search algorithm-to-code,3
+algorithm-to-code.boundary,math,en,osqp-solver sagemath-skill math-beamer,,after-ocr algorithm-to-code rebuttal-writing,2
+algorithm-to-code.transfer,math,zh,math-glossary,,algorithm-to-code numerical-linear-algebra convergence-analysis,1
+archon-helper.apply,workflow,zh,archon-helper rethlas-helper danus-helper,1,archon-helper lean-setup rethlas-helper,1
+archon-helper.boundary,workflow,en,archon-helper danus-helper discover-math-problems,1,archon-helper lean-setup research-evaluation,1
+archon-helper.transfer,workflow,zh,danus-helper archon-helper rethlas-helper,2,archon-helper danus-helper-dsh agent-laboratory-workflow,1
+cdopt-solver.apply,math,zh,cdopt-solver invariant-computation least-squares,1,cdopt-solver least-squares numerical-linear-algebra,1
+cdopt-solver.boundary,math,en,graph-theory-researcher osqp-solver archon-helper,,osqp-solver socp-solver cdopt-solver,3
+cdopt-solver.transfer,math,zh,after-ocr,,convergence-analysis cdopt-solver experiment-design,2
+certified-computation.apply,math,zh,after-ocr least-squares,,sagemath-skill certified-computation numerical-linear-algebra,2
+certified-computation.boundary,math,en,osqp-solver archon-helper least-squares,,certified-computation osqp-solver rethlas-helper,1
+certified-computation.transfer,math,zh,graph-theory-paper-reading least-squares,,certified-computation numerical-linear-algebra least-squares,1
+convergence-analysis.apply,math,zh,archon-helper rethlas-helper,,convergence-analysis osqp-solver counterexample-search,1
+convergence-analysis.boundary,math,en,archon-helper danus-helper rethlas-helper,,least-squares convergence-analysis paper-to-skill,2
+convergence-analysis.transfer,math,zh,cdopt-solver danus-helper danus-helper-dsh,,convergence-analysis osqp-solver socp-solver,1
+counterexample-search.apply,math,zh,after-ocr numerical-linear-algebra sagemath-skill,,counterexample-search open-problem-research-pipeline cdopt-solver,1
+counterexample-search.boundary,math,en,discover-math-problems counterexample-search graph-theory-researcher,2,counterexample-search graph-theory-researcher example-lab,1
+counterexample-search.transfer,math,zh,archon-helper danus-helper math-glossary,,counterexample-search convergence-analysis research-primer,1
+danus-helper.apply,workflow,zh,danus-helper archon-helper rethlas-helper,1,danus-helper danus-helper-dsh archon-helper,1
+danus-helper.boundary,workflow,en,danus-helper archon-helper danus-helper-dsh,1,danus-helper danus-helper-dsh rethlas-helper,1
+danus-helper.transfer,workflow,zh,danus-helper archon-helper rethlas-helper,1,solver-setup danus-helper lean-setup,2
+danus-helper-dsh.apply,workflow,zh,danus-helper-dsh danus-helper graph-theory-paper-reading,1,danus-helper-dsh agent-laboratory-workflow lean-setup,1
+danus-helper-dsh.boundary,workflow,en,danus-helper-dsh danus-helper lean-formalization,1,danus-helper-dsh danus-helper paper-to-skill,1
+danus-helper-dsh.transfer,workflow,zh,danus-helper danus-helper-dsh archon-helper,2,danus-helper-dsh danus-helper lean-setup,1
+discover-math-problems.apply,math,zh,archon-helper danus-helper rethlas-helper,,discover-math-problems graph-theory-researcher counterexample-search,1
+discover-math-problems.boundary,math,en,archon-helper danus-helper counterexample-search,,discover-math-problems mip-solver counterexample-search,1
+discover-math-problems.transfer,math,zh,danus-helper graph-theory-paper-reading graph-theory-researcher,,research-evaluation counterexample-search open-problem-research-pipeline,
+example-lab.apply,math,zh,after-ocr danus-helper math-glossary,,example-lab counterexample-search graph-theory-researcher,1
+example-lab.boundary,math,en,discover-math-problems graph-theory-researcher graph-theory-paper-reading,,graph-theory-researcher counterexample-search graph-theory-paper-reading,
+example-lab.transfer,math,zh,graph-theory-paper-reading math-glossary,,graph-theory-researcher counterexample-search example-lab,3
+experiment-design.apply,evidence,zh,after-ocr archon-helper danus-helper,,experiment-design research-primer skill-evolution,1
+experiment-design.boundary,evidence,en,open-problem-research-pipeline sagemath-skill algorithm-to-code,,paper-to-skill theorem-retrieval model-formulation,
+experiment-design.transfer,evidence,zh,danus-helper graph-theory-paper-reading graph-theory-researcher,,research-evaluation statistical-inference lean-setup,
+graph-theory-paper-reading.apply,math,zh,graph-theory-paper-reading archon-helper danus-helper,1,graph-theory-paper-reading graph-theory-researcher counterexample-search,1
+graph-theory-paper-reading.boundary,math,en,graph-theory-researcher paper-to-skill danus-helper-dsh,,graph-theory-paper-reading math-paper-reading graph-theory-researcher,1
+graph-theory-paper-reading.transfer,math,zh,after-ocr danus-helper graph-theory-paper-reading,3,graph-theory-researcher paper-to-skill scientific-computing-reproduction,
+graph-theory-researcher.apply,math,zh,danus-helper graph-theory-paper-reading graph-theory-researcher,3,counterexample-search example-lab discover-math-problems,
+graph-theory-researcher.boundary,math,en,discover-math-problems graph-theory-paper-reading graph-theory-researcher,3,graph-theory-paper-reading counterexample-search graph-theory-researcher,3
+graph-theory-researcher.transfer,math,zh,danus-helper archon-helper rethlas-helper,,least-squares numerical-linear-algebra graph-theory-researcher,3
+invariant-computation.apply,math,zh,invariant-computation,1,invariant-computation counterexample-search example-lab,1
+invariant-computation.boundary,math,en,invariant-computation sagemath-skill danus-helper,1,invariant-computation sagemath-skill socp-solver,1
+invariant-computation.transfer,math,zh,,,example-lab counterexample-search result-comparison,
+lean-formalization.apply,evidence,zh,lean-formalization rethlas-helper proof-blueprint-review,1,lean-formalization archon-helper math-paper-reading,1
+lean-formalization.boundary,evidence,en,theorem-retrieval archon-helper lean-formalization,3,lean-formalization lean-setup archon-helper,1
+lean-formalization.transfer,evidence,zh,rethlas-helper archon-helper lean-formalization,3,lean-formalization rethlas-helper archon-helper,1
+lean-setup.apply,workflow,zh,lean-setup after-ocr archon-helper,1,lean-setup research-compendium proof-blueprint-review,1
+lean-setup.boundary,workflow,en,archon-helper rethlas-helper lean-setup,3,lean-setup archon-helper lean-formalization,1
+lean-setup.transfer,workflow,zh,graph-theory-paper-reading lean-setup after-ocr,2,lean-setup research-compendium proof-blueprint-review,1
+least-squares.apply,math,zh,least-squares,1,least-squares numerical-linear-algebra scientific-computing-reproduction,1
+least-squares.boundary,math,en,least-squares osqp-solver skill-evolution,1,least-squares model-formulation statistical-inference,1
+least-squares.transfer,math,zh,after-ocr least-squares,2,least-squares research-primer optskills,1
+math-beamer.apply,workflow,zh,rethlas-helper graph-theory-paper-reading after-ocr,,math-beamer paper-writing graph-theory-paper-reading,1
+math-beamer.boundary,workflow,en,math-beamer open-problem-research-pipeline research-poster,1,research-evaluation math-beamer research-poster,2
+math-beamer.transfer,workflow,zh,danus-helper rethlas-helper math-beamer,3,math-beamer danus-helper-dsh invariant-computation,1
+math-formula-converter.apply,math,zh,after-ocr,,sagemath-skill math-formula-converter lean-formalization,2
+math-formula-converter.boundary,math,en,discover-math-problems optimization-derivation theorem-retrieval,,math-formula-converter discover-math-problems,1
+math-formula-converter.transfer,math,zh,graph-theory-paper-reading,,math-formula-converter result-comparison research-evaluation,1
+math-glossary.apply,workflow,zh,math-glossary after-ocr danus-helper,1,math-glossary math-paper-reading math-paper-review,1
+math-glossary.boundary,workflow,en,discover-math-problems open-problem-research-pipeline solver-setup,,math-glossary solver-setup open-problem-research-pipeline,1
+math-glossary.transfer,workflow,zh,math-glossary after-ocr danus-helper,1,math-glossary math-beamer research-poster,1
+math-paper-reading.apply,evidence,zh,graph-theory-paper-reading after-ocr rethlas-helper,,theorem-retrieval math-paper-reading result-comparison,2
+math-paper-reading.boundary,evidence,en,math-paper-reading graph-theory-researcher paper-to-skill,1,theorem-retrieval math-paper-reading proof-blueprint-review,2
+math-paper-reading.transfer,evidence,zh,graph-theory-paper-reading after-ocr math-glossary,,counterexample-search math-paper-reading research-compendium,2
+math-paper-review.apply,evidence,zh,after-ocr,,theorem-retrieval research-poster math-paper-review,3
+math-paper-review.boundary,evidence,en,discover-math-problems optskills archon-helper,,paper-writing research-evaluation math-paper-review,3
+math-paper-review.transfer,evidence,zh,danus-helper graph-theory-paper-reading numerical-linear-algebra,,numerical-linear-algebra counterexample-search graph-theory-researcher,
+math-reference-manager.apply,evidence,zh,after-ocr graph-theory-paper-reading math-glossary,,math-reference-manager math-paper-reading graph-theory-paper-reading,1
+math-reference-manager.boundary,evidence,en,discover-math-problems math-reference-manager proof-blueprint-review,2,math-reference-manager discover-math-problems matlab-runner,1
+math-reference-manager.transfer,evidence,zh,graph-theory-paper-reading math-glossary after-ocr,,math-reference-manager math-paper-reading research-poster,1
+matlab-runner.apply,workflow,zh,archon-helper danus-helper graph-theory-paper-reading,,matlab-runner agent-laboratory-workflow algorithm-to-code,1
+matlab-runner.boundary,workflow,en,matlab-runner danus-helper archon-helper,1,matlab-runner scientific-computing-reproduction algorithm-to-code,1
+matlab-runner.transfer,workflow,zh,graph-theory-paper-reading math-glossary matlab-runner,3,matlab-runner convergence-analysis algorithm-to-code,1
+mip-solver.apply,math,zh,,,mip-solver optskills counterexample-search,1
+mip-solver.boundary,math,en,mip-solver osqp-solver numerical-linear-algebra,1,mip-solver model-formulation osqp-solver,1
+mip-solver.transfer,math,zh,mip-solver socp-solver counterexample-search,1,mip-solver osqp-solver socp-solver,1
+model-formulation.apply,math,zh,numerical-linear-algebra sagemath-skill least-squares,,model-formulation numerical-linear-algebra cdopt-solver,1
+model-formulation.boundary,math,en,counterexample-search sagemath-skill math-reference-manager,,model-formulation numerical-linear-algebra openevolve-experiment-workflow,1
+model-formulation.transfer,math,zh,after-ocr math-glossary,,math-formula-converter convergence-analysis numerical-linear-algebra,
+numerical-linear-algebra.apply,math,zh,graph-theory-paper-reading danus-helper numerical-linear-algebra,3,numerical-linear-algebra cdopt-solver invariant-computation,1
+numerical-linear-algebra.boundary,math,en,numerical-linear-algebra algorithm-to-code counterexample-search,1,numerical-linear-algebra counterexample-search matlab-runner,1
+numerical-linear-algebra.transfer,math,zh,after-ocr danus-helper least-squares,,numerical-linear-algebra least-squares cdopt-solver,1
+open-problem-research-pipeline.apply,evidence,zh,danus-helper graph-theory-paper-reading graph-theory-researcher,,counterexample-search graph-theory-researcher open-problem-research-pipeline,3
+open-problem-research-pipeline.boundary,evidence,en,rethlas-helper discover-math-problems danus-helper-dsh,,result-comparison lean-formalization proof-blueprint-review,
+open-problem-research-pipeline.transfer,evidence,zh,graph-theory-paper-reading rethlas-helper proof-blueprint-review,,counterexample-search example-lab open-problem-research-pipeline,3
+openevolve-experiment-workflow.apply,evidence,zh,,,openevolve-experiment-workflow theorem-retrieval algorithm-to-code,1
+openevolve-experiment-workflow.boundary,evidence,en,open-problem-research-pipeline graph-theory-researcher openevolve-experiment-workflow,3,theorem-retrieval paper-to-skill open-problem-research-pipeline,
+openevolve-experiment-workflow.transfer,evidence,zh,after-ocr,,skill-evolution openevolve-experiment-workflow paper-writing,2
+optimization-derivation.apply,math,zh,after-ocr graph-theory-paper-reading least-squares,,math-formula-converter optimization-derivation result-comparison,2
+optimization-derivation.boundary,math,en,archon-helper optimization-derivation osqp-solver,2,optimization-derivation osqp-solver mip-solver,1
+optimization-derivation.transfer,math,zh,,,optimization-derivation osqp-solver mip-solver,1
+optskills.apply,math,zh,after-ocr numerical-linear-algebra sagemath-skill,,numerical-linear-algebra optskills cdopt-solver,2
+optskills.boundary,math,en,optimization-derivation osqp-solver solver-setup,,optskills after-ocr solver-setup,1
+optskills.transfer,math,zh,,,optskills mip-solver optimization-derivation,1
+osqp-solver.apply,math,zh,osqp-solver after-ocr cdopt-solver,1,osqp-solver optimization-derivation solver-setup,1
+osqp-solver.boundary,math,en,osqp-solver danus-helper danus-helper-dsh,1,certified-computation osqp-solver skill-evolution,2
+osqp-solver.transfer,math,zh,graph-theory-paper-reading least-squares mip-solver,,osqp-solver optimization-derivation convergence-analysis,1
+paper-to-skill.apply,evidence,zh,graph-theory-paper-reading rethlas-helper proof-blueprint-review,,paper-to-skill theorem-retrieval proof-blueprint-review,1
+paper-to-skill.boundary,evidence,en,paper-to-skill graph-theory-researcher math-paper-reading,1,paper-to-skill graph-theory-researcher invariant-computation,1
+paper-to-skill.transfer,evidence,zh,graph-theory-paper-reading after-ocr danus-helper,,math-formula-converter graph-theory-paper-reading theorem-retrieval,
+paper-writing.apply,evidence,zh,graph-theory-paper-reading danus-helper graph-theory-researcher,,matlab-runner theorem-retrieval math-glossary,
+paper-writing.boundary,evidence,en,danus-helper-dsh danus-helper counterexample-search,,research-primer convergence-analysis paper-writing,3
+paper-writing.transfer,evidence,zh,after-ocr graph-theory-paper-reading math-reference-manager,,theorem-retrieval proof-blueprint-review pde-solver,
+pde-solver.apply,math,zh,math-glossary mip-solver socp-solver,,pde-solver convergence-analysis research-primer,1
+pde-solver.boundary,math,en,optskills math-paper-reading convergence-analysis,,research-primer convergence-analysis pde-solver,3
+pde-solver.transfer,math,zh,graph-theory-paper-reading invariant-computation math-glossary,,pde-solver convergence-analysis numerical-linear-algebra,1
+proof-blueprint-review.apply,evidence,zh,proof-blueprint-review graph-theory-paper-reading rethlas-helper,1,proof-blueprint-review research-primer math-formula-converter,1
+proof-blueprint-review.boundary,evidence,en,proof-blueprint-review lean-formalization discover-math-problems,1,theorem-retrieval lean-formalization proof-blueprint-review,3
+proof-blueprint-review.transfer,evidence,zh,danus-helper,,proof-blueprint-review paper-to-skill discover-math-problems,1
+rebuttal-writing.apply,evidence,zh,after-ocr graph-theory-paper-reading math-reference-manager,,rebuttal-writing math-paper-review theorem-retrieval,1
+rebuttal-writing.boundary,evidence,en,discover-math-problems paper-writing theorem-retrieval,,rebuttal-writing counterexample-search paper-writing,1
+rebuttal-writing.transfer,evidence,zh,archon-helper danus-helper rethlas-helper,,rebuttal-writing statistical-inference proof-blueprint-review,1
+research-compendium.apply,evidence,zh,after-ocr math-glossary,,scientific-computing-reproduction research-compendium matlab-runner,2
+research-compendium.boundary,evidence,en,sagemath-skill discover-math-problems counterexample-search,,research-compendium statistical-inference math-reference-manager,1
+research-compendium.transfer,evidence,zh,graph-theory-paper-reading after-ocr math-glossary,,scientific-computing-reproduction certified-computation research-compendium,3
+research-evaluation.apply,evidence,zh,after-ocr graph-theory-paper-reading,,scientific-computing-reproduction openevolve-experiment-workflow sagemath-skill,
+research-evaluation.boundary,evidence,en,discover-math-problems math-paper-reading osqp-solver,,research-evaluation matlab-runner convergence-analysis,1
+research-evaluation.transfer,evidence,zh,after-ocr graph-theory-paper-reading,,skill-evolution experiment-design research-evaluation,3
+research-poster.apply,workflow,zh,after-ocr danus-helper math-glossary,,research-poster experiment-design model-formulation,1
+research-poster.boundary,workflow,en,sagemath-skill algorithm-to-code danus-helper,,research-poster math-paper-reading after-ocr,1
+research-poster.transfer,workflow,zh,after-ocr archon-helper danus-helper,,research-poster proof-blueprint-review theorem-retrieval,1
+research-primer.apply,math,zh,graph-theory-paper-reading,,research-primer certified-computation rethlas-helper,1
+research-primer.boundary,math,en,discover-math-problems solver-setup archon-helper,,rebuttal-writing cdopt-solver pde-solver,
+research-primer.transfer,math,zh,,,research-primer counterexample-search rethlas-helper,1
+result-comparison.apply,math,zh,least-squares,,result-comparison paper-writing least-squares,1
+result-comparison.boundary,math,en,lean-formalization math-paper-reading osqp-solver,,statistical-inference model-formulation invariant-computation,
+result-comparison.transfer,math,zh,archon-helper rethlas-helper,,paper-to-skill result-comparison math-paper-review,2
+rethlas-helper.apply,workflow,zh,danus-helper rethlas-helper archon-helper,2,rethlas-helper lean-setup solver-setup,1
+rethlas-helper.boundary,workflow,en,rethlas-helper discover-math-problems proof-blueprint-review,1,rethlas-helper proof-blueprint-review lean-formalization,1
+rethlas-helper.transfer,workflow,zh,rethlas-helper danus-helper archon-helper,1,rethlas-helper sagemath-skill paper-to-skill,1
+sagemath-skill.apply,math,zh,after-ocr archon-helper danus-helper,,sagemath-skill mip-solver certified-computation,1
+sagemath-skill.boundary,math,en,sagemath-skill theorem-retrieval danus-helper,1,counterexample-search result-comparison proof-blueprint-review,
+sagemath-skill.transfer,math,zh,,,sagemath-skill certified-computation research-evaluation,1
+scientific-computing-reproduction.apply,evidence,zh,after-ocr graph-theory-paper-reading,,scientific-computing-reproduction research-evaluation openevolve-experiment-workflow,1
+scientific-computing-reproduction.boundary,evidence,en,discover-math-problems proof-blueprint-review solver-setup,,scientific-computing-reproduction research-compendium research-evaluation,1
+scientific-computing-reproduction.transfer,evidence,zh,graph-theory-paper-reading rethlas-helper proof-blueprint-review,,math-formula-converter numerical-linear-algebra cdopt-solver,
+skill-evolution.apply,evidence,zh,after-ocr graph-theory-paper-reading,,skill-evolution result-comparison paper-to-skill,1
+skill-evolution.boundary,evidence,en,sagemath-skill open-problem-research-pipeline discover-math-problems,,theorem-retrieval skill-evolution research-evaluation,2
+skill-evolution.transfer,evidence,zh,after-ocr danus-helper rethlas-helper,,matlab-runner skill-evolution paper-to-skill,2
+socp-solver.apply,math,zh,socp-solver osqp-solver graph-theory-paper-reading,1,socp-solver cdopt-solver mip-solver,1
+socp-solver.boundary,math,en,osqp-solver socp-solver discover-math-problems,2,socp-solver math-reference-manager statistical-inference,1
+socp-solver.transfer,math,zh,socp-solver graph-theory-paper-reading osqp-solver,1,socp-solver least-squares numerical-linear-algebra,1
+solver-setup.apply,workflow,zh,archon-helper rethlas-helper danus-helper,,osqp-solver solver-setup lean-setup,2
+solver-setup.boundary,workflow,en,solver-setup osqp-solver sagemath-skill,1,solver-setup algorithm-to-code sagemath-skill,1
+solver-setup.transfer,workflow,zh,rethlas-helper graph-theory-paper-reading after-ocr,,osqp-solver lean-setup cdopt-solver,
+statistical-inference.apply,math,zh,after-ocr,,openevolve-experiment-workflow scientific-computing-reproduction result-comparison,
+statistical-inference.boundary,math,en,sagemath-skill open-problem-research-pipeline archon-helper,,statistical-inference counterexample-search experiment-design,1
+statistical-inference.transfer,math,zh,after-ocr least-squares,,statistical-inference theorem-retrieval solver-setup,1
+theorem-retrieval.apply,evidence,zh,graph-theory-paper-reading after-ocr rethlas-helper,,proof-blueprint-review lean-formalization certified-computation,
+theorem-retrieval.boundary,evidence,en,openevolve-experiment-workflow archon-helper osqp-solver,,counterexample-search open-problem-research-pipeline result-comparison,
+theorem-retrieval.transfer,evidence,zh,graph-theory-paper-reading after-ocr danus-helper,,theorem-retrieval optimization-derivation lean-formalization,1

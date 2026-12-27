@@ -31,3 +31,5 @@ jobs:
         run: |
           python -m vmbench fetch --repos .work/repos
           python -m unittest discover -s tests -v
+          python -m vmbench prepare --repos .work/repos --plan .work/v1
+          python -m vmbench.inventory --plan .work/v1 --repos .work/repos --out results/routing --verify

@@ -1,5 +1,7 @@
 # VeryMath Benchmark
 
+[52-method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)
+
 [中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.zh-CN.md) · [Source revisions](locks/sources.json)
 
 Paired evaluations of **52 mathematical research Skills** across nine VeryMath repositories.
@@ -39,5 +41,6 @@ That sends the question and selected document to the endpoint. Keep optional cre
 for 312 calls. Use separate directories for different configurations.
 
 Local response files, private questions, credentials and model weights are excluded from Git.
+The [review guide](docs/review.zh-CN.md) explains how to prepare blinded review packets locally.
 Record the task and model revisions alongside results. Third-party model and method materials
 remain in their original repositories under their respective terms.

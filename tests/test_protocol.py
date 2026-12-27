@@ -1,5 +1,4 @@
 from collections import Counter
-import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -46,16 +45,24 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(equal(1.000002,total))
         self.assertFalse(equal("1/0",total))
 
-    def test_lasso_input_against_local_measurements(self):
-        cases = read_suite()
-        case = cases["statistical-inference.apply"]
-        self.assertIn("20,27,45,28,24,54",case.task)
-        self.assertIn("14,22,47,35,24,30",case.task)
-        self.assertEqual(case.expected,[-2.5,5,-0.4,False])
-
-
 @unittest.skipUnless(os.environ.get("VERYMATH_REPOS"), "set VERYMATH_REPOS to the pinned repositories")
 class SourceIntegration(unittest.TestCase):
+    def test_admm_input_matches_committed_measurements(self):
+        import csv
+        from statistics import mean, median
+        from vmbench.sources import git
+        from vmbench.suite import source_lock
+        repo="AI4Math-Computational-Mathematics"
+        root=Path(os.environ["VERYMATH_REPOS"])/repo
+        ref=source_lock()["sources"][repo][1]
+        raw=git(root,"show",ref+":skills/statistical-inference/examples/admm.csv")
+        pairs=list(csv.DictReader(raw.decode().splitlines()))
+        case=read_suite()["statistical-inference.apply"]
+        for column in ("baseline","candidate"):
+            self.assertIn(",".join(row[column] for row in pairs),case.task)
+        changes=[int(row["candidate"])-int(row["baseline"]) for row in pairs]
+        self.assertEqual(case.expected[:3],[median(changes),sum(v!=0 for v in changes),mean(changes[:-1])])
+
     def test_pinned_inputs_and_comparison_order(self):
         root = Path(os.environ["VERYMATH_REPOS"]).resolve(strict=True)
         old, new = (load_guides(root, version) for version in (0,1))
