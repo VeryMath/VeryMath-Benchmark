@@ -40,6 +40,10 @@ That sends the question and selected document to the endpoint. Keep optional cre
 `VMBENCH_API_KEY`. Each full run is 624 calls. You can restrict a run to `--arms none target`
 for 312 calls. Use separate directories for different configurations.
 
+During a run, `python -m vmbench.progress --plan .work/v1 --run local-runs/qwen4b`
+verifies completed receipts and reports progress without grading. After an interruption
+confirm that the first worker has stopped, then repeat the original command to resume.
+
 Local response files, private questions, credentials and model weights are excluded from Git.
 The [review guide](docs/review.zh-CN.md) explains how to prepare blinded review packets locally.
 Record the task and model revisions alongside results. Third-party model and method materials
