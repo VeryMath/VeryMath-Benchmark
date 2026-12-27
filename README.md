@@ -4,6 +4,30 @@
 
 [中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.zh-CN.md) · [Source revisions](locks/sources.json)
 
+## Measured results
+
+The first run used **Qwen3-4B-Instruct-2507, 4-bit MLX**, with 156 questions per
+condition and one greedy decode per question. Under the original all-fields rule
+the model passed **72 without a guide, 61 with the intended guide, 60 with new
+automatic selection and 51 with old automatic selection**. For the intended
+guide the paired difference was −7.05 percentage points, with a 95% resampling
+interval of [−16.03, +1.92] by Skill.
+
+The answer type mattered. A post-hoc check accepting only exact lowercase
+quoted booleans for boolean targets gives 82, 91, 86 and 83 in the same order.
+The intended-guide difference becomes +5.77 points [−3.21, +15.39]. Both
+intervals include zero. Neither result establishes a reliable general gain.
+
+On a separate 21-question test of seven methods, **6 passed unaided, 4 with
+the guide alone, 12 with the program alone and 12 with both**. The two
+program-enabled groups shared eight passes and each passed four others. The
+model could select one bounded operation on the given inputs. This test measures
+a limited kind of program use.
+
+[Primary comparison](results/qwen3-4b-v1/main.zh-CN.md) · [Program comparison](results/qwen3-4b-v1/programs.zh-CN.md) · [Per-method scores](results/qwen3-4b-v1/primary-skills.csv) · [Exploratory analysis](docs/short.zh-CN.md)
+
+## Scope
+
 Paired evaluations of **52 mathematical research Skills** across nine VeryMath repositories.
 The public suite contains 156 short tasks in mathematics, evidence assessment and workflow decisions.
 Every condition uses the same problem statement, output budget and access to external tools.

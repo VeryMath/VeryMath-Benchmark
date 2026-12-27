@@ -1,0 +1,896 @@
+[
+  {
+    "case": "math-formula-converter.transfer",
+    "arm": "auto52",
+    "fields": [
+      2
+    ],
+    "receipt": "17981da55a349f8942b62db848a6306001a0eb5715b43bd74549327f370c5c98"
+  },
+  {
+    "case": "math-formula-converter.transfer",
+    "arm": "target",
+    "fields": [
+      2
+    ],
+    "receipt": "7d0bbc6e7a8af9e0b7ccea1218c9445c28e0ebf09cf2b6b4dd042ae9912ba838"
+  },
+  {
+    "case": "danus-helper-dsh.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "42eb4b0a3c40d95957bc9030d7fcc43d5af9b42d1c08cd2fc387dc276ecc00b9"
+  },
+  {
+    "case": "danus-helper-dsh.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "2a1cf9f3252a7df26744c0a456fe8c55e9fbd221bb958b14bd33bf51aa81f9a2"
+  },
+  {
+    "case": "danus-helper-dsh.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "ea726d76c25cb3be68942dfa75db341b75602687a634057006ed5de8b089949e"
+  },
+  {
+    "case": "skill-evolution.transfer",
+    "arm": "auto52",
+    "fields": [
+      1
+    ],
+    "receipt": "cf8a5bae8e00a58ca08743876c878c3dbf2d2671e771c0a7a59a059d673e0866"
+  },
+  {
+    "case": "skill-evolution.transfer",
+    "arm": "target",
+    "fields": [
+      1
+    ],
+    "receipt": "c8c6ed302a66c4e49c293c65f933a8f2f5c934d5ae5a6ad022e46d97d60910bc"
+  },
+  {
+    "case": "counterexample-search.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "9eb951439a99b41cca01d5f07b80793c9b25678bbe7467b8731372d1d3a31d1c"
+  },
+  {
+    "case": "research-poster.transfer",
+    "arm": "none",
+    "fields": [
+      1
+    ],
+    "receipt": "5adda0f34b1195722886aaf457f5f58b5ebfadd82c831adc38353d1ac97da95e"
+  },
+  {
+    "case": "research-poster.transfer",
+    "arm": "auto52",
+    "fields": [
+      1
+    ],
+    "receipt": "6f811ae934dfe07a1c9de4070f262786eba16ed39395cd7019d80f4237b7643a"
+  },
+  {
+    "case": "research-poster.transfer",
+    "arm": "target",
+    "fields": [
+      1
+    ],
+    "receipt": "e6415cc9abbf233b4c1455563651dd172af7447e4df81b4d57219adb828c449b"
+  },
+  {
+    "case": "research-poster.transfer",
+    "arm": "auto45",
+    "fields": [
+      1
+    ],
+    "receipt": "2cd46688b85222b58e3dfbf754f9c4e1922fe67b6d2a74f12ac32aa79f05094d"
+  },
+  {
+    "case": "danus-helper.transfer",
+    "arm": "target",
+    "fields": [
+      2
+    ],
+    "receipt": "52300f24c1281124c3c6a42c7915f85398241bcee7ed7454d32b199dc45d588e"
+  },
+  {
+    "case": "danus-helper.transfer",
+    "arm": "auto45",
+    "fields": [
+      2
+    ],
+    "receipt": "4830c692a8e1789d2a3e8ecaf1586f8ca3a6fd4bf0170e4a63baa85d1b16ce9c"
+  },
+  {
+    "case": "after-ocr.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "f440ba20dc227498a1f181f0f47937ac8eaae2dbcaf53c63f7eba540ac1e5869"
+  },
+  {
+    "case": "after-ocr.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "c1d6e46537a87d131801963f7452cb1cf3e2c7dda4003875fa60b09c122a4001"
+  },
+  {
+    "case": "research-primer.boundary",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "1de96d5fc279733332c7bd2ec4a214b4d54a9dfd9105ef7246533350139eb709"
+  },
+  {
+    "case": "research-primer.boundary",
+    "arm": "none",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "125cc69784c84c5d10badc9e6d423cd85f487b48aece8a93f19639d9df6ed59a"
+  },
+  {
+    "case": "research-primer.boundary",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "dbb5609afb403986d147d686fe0c18a17e0d69bb66d43eb7ff50375af0728b07"
+  },
+  {
+    "case": "research-primer.boundary",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "54b2dcaa12fcff0d60a7b7a08498a49090c9d1cbc9490d660313c1f53be2de4e"
+  },
+  {
+    "case": "open-problem-research-pipeline.apply",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "04a61f2c8c0e92dfd9cf98ea8ba3685e333124497b119f4e59ec68f5b5138628"
+  },
+  {
+    "case": "open-problem-research-pipeline.apply",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "e3bd9d5cd748b482852702ca338d113efdbcad359735430f4175ea05616c460a"
+  },
+  {
+    "case": "invariant-computation.transfer",
+    "arm": "auto52",
+    "fields": [
+      0,
+      3
+    ],
+    "receipt": "2aaf5bc94f3cc02adf2fc55599f437264529ca4b59bfc2dc8caba05c6dfe8ed2"
+  },
+  {
+    "case": "invariant-computation.transfer",
+    "arm": "target",
+    "fields": [
+      0,
+      3
+    ],
+    "receipt": "3a853aebce0ca13d21b88096b667f7a813d8923a610e61d3246b81cb3850a8ae"
+  },
+  {
+    "case": "math-formula-converter.boundary",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "389a4a91ef0c9cffebbbd6f843511b5dbd09439339526e1fce0d3be52b8d3315"
+  },
+  {
+    "case": "archon-helper.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "4140cbb9df9bc2491853f247e1bf84c9c49745791f9ec52e4bde883f956c3bb4"
+  },
+  {
+    "case": "archon-helper.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "671a69cc9e04ef7d5c9af8d52513e183058d74545e51f82bab8413279bba4c47"
+  },
+  {
+    "case": "archon-helper.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "2a132cff45f723708dad8beac093058bc4ed5195330605e2938c17736e6852a4"
+  },
+  {
+    "case": "research-compendium.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "f2254e5014d04e4dca437c6ea77902cb7c75074b95456abdfe9c5745f0fdc9a0"
+  },
+  {
+    "case": "research-compendium.boundary",
+    "arm": "none",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "dc524001c62f0ab5f8bfd0567844fbf79e9d13c97dcf3afe77b1660ebf936494"
+  },
+  {
+    "case": "scientific-computing-reproduction.transfer",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "5186c30b4f74b02d09feb05a7a957eba4bc051d70d6baf53e15eb4b8625d0fe3"
+  },
+  {
+    "case": "scientific-computing-reproduction.transfer",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "1e00bdb260b6b64b75ce7ce654d8caab6d6e20a9f5ec7ecdc79dadcc5c7900e8"
+  },
+  {
+    "case": "optskills.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      2
+    ],
+    "receipt": "77a76b8e4d42ce6e29eda070ebcee3dabb1f0b5a6364f98b95602a9dc0185ee8"
+  },
+  {
+    "case": "optskills.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      2
+    ],
+    "receipt": "5017818e73bdb45d2cbba42b361453d391b2fa4561d8b624cfb268bcb6ae8ccd"
+  },
+  {
+    "case": "agent-laboratory-workflow.apply",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "abe945c995339a88a897c94bb98bec7868e088d518477f3bcd51f9ed80ff1766"
+  },
+  {
+    "case": "matlab-runner.apply",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "444511a11ccad0b2a5fca8f1f5c1a8c0193a2e4d7b76abe957c6805840b8ce20"
+  },
+  {
+    "case": "matlab-runner.apply",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "4f95c499d5dba42b4b79eeb09667eef5d95510a90c8c029e41d7504afd98622b"
+  },
+  {
+    "case": "matlab-runner.apply",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "2b7f20d6438428572740a5863c9dddfd38a3fe8c38fdfc837c3eef10e6be384f"
+  },
+  {
+    "case": "experiment-design.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "af9d74967150c5a941550b88d3866b9ccc0325fb1ecc2815ba274e36135e229d"
+  },
+  {
+    "case": "experiment-design.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "7f973c1dee082b93fc523d53bd953165f9236791f66dd96d2da844421dfbadeb"
+  },
+  {
+    "case": "experiment-design.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "d06416d2fef0a51c17889ef5fd7d91584554e050b8913b267df9361a90da541d"
+  },
+  {
+    "case": "math-reference-manager.boundary",
+    "arm": "none",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "5499c0d3fa82954ac4b66ebe20dcd4d2ab29bcab7aa0a10b15270e14584896fc"
+  },
+  {
+    "case": "math-reference-manager.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "ec5ad58f7c63f180501e54f6a9e8fcee3f5b1e386f5adb57f064397258ee6345"
+  },
+  {
+    "case": "result-comparison.boundary",
+    "arm": "target",
+    "fields": [
+      2
+    ],
+    "receipt": "975bdd684c8145e387b1fa6d882427dab7e5210fc962f5574baaf5ebacd2a5c9"
+  },
+  {
+    "case": "result-comparison.boundary",
+    "arm": "auto45",
+    "fields": [
+      2
+    ],
+    "receipt": "8ed773e5509ac6b51921afcbf1abc7ae2356a0e9b1e16d468018d954268579b3"
+  },
+  {
+    "case": "math-paper-reading.transfer",
+    "arm": "target",
+    "fields": [
+      0
+    ],
+    "receipt": "9696286028b0c1380fc0b865f91fc17a17421ebecbdc002401c0874e931ea22b"
+  },
+  {
+    "case": "math-paper-reading.transfer",
+    "arm": "auto52",
+    "fields": [
+      0
+    ],
+    "receipt": "bfcadd836fa0fcac6ec50fadf4552b251dfd17315952e5af3f26f247d50fea50"
+  },
+  {
+    "case": "rethlas-helper.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "6aa2d5f862fc83e6531ad876cf0f1d22e4d4c69f1c3dd9334a1cd608249a7c3c"
+  },
+  {
+    "case": "rethlas-helper.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "e5f04aa01f6ac78e56bf300ed866638860d60e2e3f3c290a72397abdf883372b"
+  },
+  {
+    "case": "rethlas-helper.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "bf509ef74b2bfbde54946203e8108e74a1076f31385d6a55025de56bf32101fc"
+  },
+  {
+    "case": "cdopt-solver.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "2d778f4e95b4e6288f80941ae6783e1397253b9a2eeda40e42eb29e83d37677b"
+  },
+  {
+    "case": "cdopt-solver.boundary",
+    "arm": "none",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "12dbdef730896ca02ad4bc28af2602c95e0f45ef8897f726213ab21101272940"
+  },
+  {
+    "case": "cdopt-solver.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "497895db0c84620d9c99f91000bc06b8c4d24cdcabeeb163223810bb48452705"
+  },
+  {
+    "case": "openevolve-experiment-workflow.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1
+    ],
+    "receipt": "ec0863e7c8e8ea994b390c91f738e83dbc6f1c84c0d911476cab3d580c8dfa44"
+  },
+  {
+    "case": "openevolve-experiment-workflow.transfer",
+    "arm": "target",
+    "fields": [
+      1
+    ],
+    "receipt": "88778f7cf82c30c44166212cfd93d70901997f34821ba7a04b3f71b898e96444"
+  },
+  {
+    "case": "model-formulation.boundary",
+    "arm": "none",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "a052d11ee551cb18a732a54da4dc3627b5d415f5737c1a3b4f373184cf77edec"
+  },
+  {
+    "case": "model-formulation.boundary",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "f4aeab4afe42d5660ce9ba42f278ee3c948e8834642b6f21aabe5ec3803acec5"
+  },
+  {
+    "case": "math-beamer.transfer",
+    "arm": "target",
+    "fields": [
+      0
+    ],
+    "receipt": "7f58544684b86c51be340ddaae44b5d42ef7aed37c089d2e065624ce7946cf9e"
+  },
+  {
+    "case": "math-beamer.transfer",
+    "arm": "auto52",
+    "fields": [
+      0
+    ],
+    "receipt": "0d4897440375d5bb58081beac8aac8b6fb86a68d7c19fd9995445eff2954fe57"
+  },
+  {
+    "case": "graph-theory-researcher.transfer",
+    "arm": "auto45",
+    "fields": [
+      2
+    ],
+    "receipt": "47ed732dfdc47e1fa60716392c49151424fbc8ece2626413ecd9231cdb9e78d9"
+  },
+  {
+    "case": "convergence-analysis.boundary",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "e777e3f19f68ee07777451fdceb5e234d2f2d9867aa40d443b2dbd881dc6e66b"
+  },
+  {
+    "case": "convergence-analysis.boundary",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "8997624e48be41ed71e8b353013eb714c829f3c51c19b21807748552bc18d5bf"
+  },
+  {
+    "case": "convergence-analysis.boundary",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "cafd104a320c762dbb0640dc9f8908de0c01a5901b808880d006328332211fb9"
+  },
+  {
+    "case": "lean-setup.apply",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "8178121cc4d02d8bc878aa67bdfa738254441afc1509e57b7c8573160a719967"
+  },
+  {
+    "case": "lean-setup.apply",
+    "arm": "none",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "0c84fe98834ab511a073cd5e669c092c7af73d90882bb3ad7b521c8c424c8b5d"
+  },
+  {
+    "case": "lean-setup.apply",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "13c92a55b0647df82c69c6703e4490e359bd7dd635edb99f377474028d9900fc"
+  },
+  {
+    "case": "lean-setup.apply",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "524f2eb41c4ba93ed64feab5cb63507ba4eeb83f832dcdfc3cc7631530ee9881"
+  },
+  {
+    "case": "agent-laboratory-workflow.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "fd1dfb02a35574e2b2b90a233e0a17c5ce2a862a182f2105c22f5b879add75aa"
+  },
+  {
+    "case": "proof-blueprint-review.apply",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "e9e439229631c029de142c9f3ee19069bf152274611167d9ee77bed85deb0c3c"
+  },
+  {
+    "case": "proof-blueprint-review.apply",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "24deb9ad7c3a0fde65a54e2dcbc378e59e2ab47617d9098477c56a428d7a8d61"
+  },
+  {
+    "case": "proof-blueprint-review.apply",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "fad979416afa3badac5fba662509bc8b9448c9d9223f67acafd670403222be1c"
+  },
+  {
+    "case": "matlab-runner.transfer",
+    "arm": "auto45",
+    "fields": [
+      2
+    ],
+    "receipt": "ba07dc8d55425eec65596e267b569d0aaf179dd74b43ce546ba14866e8ad1dc3"
+  },
+  {
+    "case": "open-problem-research-pipeline.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "20a0964fbd26b796bbcabd62189918a27b40f5f68c14778bb1dd015af8be96c4"
+  },
+  {
+    "case": "graph-theory-paper-reading.boundary",
+    "arm": "auto45",
+    "fields": [
+      2
+    ],
+    "receipt": "f124abdb910d9886f1aa52181ffec5c8b850fcc34583d92fb8dcc98e8fe58a30"
+  },
+  {
+    "case": "graph-theory-paper-reading.boundary",
+    "arm": "none",
+    "fields": [
+      2
+    ],
+    "receipt": "6d2e9ec123ad112188794a94c9816bdacab01f426855baddcdb285ff198d890c"
+  },
+  {
+    "case": "open-problem-research-pipeline.transfer",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "20c8b7ad722d586dceabf98c7b203923799799860d8f493997764e77850e61a8"
+  },
+  {
+    "case": "open-problem-research-pipeline.transfer",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "102b5ca2e51b016c2ec40d864746d59eb766214a2087a97661062314bb9d1d3b"
+  },
+  {
+    "case": "open-problem-research-pipeline.transfer",
+    "arm": "none",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "94113adbdf0da9e4b7b7c4a629f1eab14d3b3fb38267e7f90861b7add0c60c01"
+  },
+  {
+    "case": "open-problem-research-pipeline.transfer",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "8231840315bba6fb964bf96efc7c791438c71b307132152e59214b04c4389143"
+  },
+  {
+    "case": "rebuttal-writing.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "d71566ab63594a951b5920b15ce9d07bd24573ef0ff04bbf058a4fcfc556f26e"
+  },
+  {
+    "case": "rebuttal-writing.boundary",
+    "arm": "none",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "cae28ecb5189bc378e1ea531ed5c07bda977efa5241120cbe24724a595369317"
+  },
+  {
+    "case": "lean-formalization.transfer",
+    "arm": "auto45",
+    "fields": [
+      2
+    ],
+    "receipt": "d02d5c1ab13650805ee240f0157ee6415fdb200a46d6076da8d1c5b570cdfc62"
+  },
+  {
+    "case": "danus-helper.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "58d50f364e88c17d7d4b5be623d1f9154fdf6866342e37a8087c4177c6bdd2cd"
+  },
+  {
+    "case": "danus-helper.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "2b384677ee833321f7e93e1dc346aaa93759f47f01a5743cc86fa8b5ce98943d"
+  },
+  {
+    "case": "danus-helper.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "1eadb2d92b716f722e40e6380c6c979c41db92a464a825f98daefb7e90a3dc8b"
+  },
+  {
+    "case": "math-beamer.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "e5bdf50766b169b173d08a456899457ffa2aaa6779bb404f62982895deb46866"
+  },
+  {
+    "case": "math-beamer.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "61df326f2a73e1cef2b864f813529439c6b59bd626951d9d0bf6c169f98764da"
+  },
+  {
+    "case": "paper-to-skill.apply",
+    "arm": "target",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "e4c7c1d1bcc87f6eae7174d481a24d848604f5b8a2112510879c42ad346c4389"
+  },
+  {
+    "case": "paper-to-skill.apply",
+    "arm": "auto52",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "876fbda49944db2b759ed0e59e99c0572f5652a2463c31d28cfa7861bd5f60fd"
+  },
+  {
+    "case": "paper-to-skill.apply",
+    "arm": "auto45",
+    "fields": [
+      1,
+      2
+    ],
+    "receipt": "2ea06c883aa3c947cc471d7c3dc5f0d447e60b848d0aa6136da878cdd9fce088"
+  },
+  {
+    "case": "math-glossary.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "667d4bb52e5ff3ce4cce6cf56642d80f2db447265aa700e4642b6d3904bcd080"
+  },
+  {
+    "case": "math-paper-review.transfer",
+    "arm": "target",
+    "fields": [
+      2
+    ],
+    "receipt": "36031d9d5589e0b7bc5f37229f37bce5a795ef2bf661b3f83b3498e017c7d451"
+  },
+  {
+    "case": "math-paper-review.transfer",
+    "arm": "auto52",
+    "fields": [
+      2
+    ],
+    "receipt": "02052b1ba5a1bbf920b9ed9b56fcbdbfe3d63061af2ff5c825872dab8dc3a2a3"
+  },
+  {
+    "case": "discover-math-problems.apply",
+    "arm": "auto52",
+    "fields": [
+      2
+    ],
+    "receipt": "88fff5875ce7b266f6e47a72abc94e21dfac1b2fecf7208b863a1ff0214af5fb"
+  },
+  {
+    "case": "discover-math-problems.apply",
+    "arm": "target",
+    "fields": [
+      2
+    ],
+    "receipt": "d407376808b083554ddcd38b94b7ae4e6e9eaf182dc2c0a38fc3fe33bbc6b631"
+  },
+  {
+    "case": "solver-setup.boundary",
+    "arm": "auto52",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "8c4c639b007b163dcb08fb061f5d73ca3ba96aad8f94e593b325647f1f8c9d9d"
+  },
+  {
+    "case": "solver-setup.boundary",
+    "arm": "target",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "c969c0b1bc33fdc7de49e753354ff786fea0c3a60abc52b91cdd8742b7ae1211"
+  },
+  {
+    "case": "solver-setup.boundary",
+    "arm": "auto45",
+    "fields": [
+      0,
+      1,
+      2
+    ],
+    "receipt": "ab3b2ebb293fd1d0ead0b9753ce0fbff0345fd845a6af3ae1339ca496cbb49d8"
+  }
+]

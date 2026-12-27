@@ -1,0 +1,8 @@
+skill,track,n,none,target,tool,bundle,target_minus_none,target_gains,target_losses,tool_minus_none,tool_gains,tool_losses,bundle_minus_none,bundle_gains,bundle_losses
+certified-computation,program,3,1,0,1,2,-1,,C2,0,,,1,C3,
+example-lab,program,3,0,0,2,2,0,,,2,G1 G2,,2,G1 G2,
+model-formulation,program,3,1,0,2,1,-1,,M2,1,M1,,0,M1,M2
+research-compendium,program,3,1,1,2,1,0,,,1,T3,,0,,
+research-primer,program,3,1,1,2,0,0,P2,P1,1,P2,,-1,,P1
+result-comparison,program,3,1,1,2,3,0,,,1,R1 R2,R3,2,R1 R2,
+statistical-inference,program,3,1,1,1,3,0,,,0,,,2,S1 S3,

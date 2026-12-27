@@ -1,0 +1,60 @@
+[
+  {
+    "case": "M2",
+    "arm": "target",
+    "fields": [
+      0
+    ],
+    "receipt": "042a8a22ba0a8c9c46fbd448fe94d76bf5ca3fc154f29f558788b34c998a3a65"
+  },
+  {
+    "case": "M2",
+    "arm": "bundle",
+    "fields": [
+      0
+    ],
+    "receipt": "fa3dbdd530b7a643502bf78e7cd24723510eacee6b57d8a5ba1a7481b90b6de1"
+  },
+  {
+    "case": "R3",
+    "arm": "tool",
+    "fields": [
+      2
+    ],
+    "receipt": "28141172ffe29e36942ca525caeb4500720d47f58c0678cd41d1177910850f66"
+  },
+  {
+    "case": "P1",
+    "arm": "bundle",
+    "fields": [
+      1
+    ],
+    "receipt": "74bf794ae0a9cf7bd60e9fdf85da73188e76f72f044e438c4894e0f2374b41cc"
+  },
+  {
+    "case": "P1",
+    "arm": "target",
+    "fields": [
+      1
+    ],
+    "receipt": "c059bc132c9c888252d49f67448abbfe6717b144780ad204f8ef17471a283320"
+  },
+  {
+    "case": "T2",
+    "arm": "bundle",
+    "fields": [
+      0,
+      2
+    ],
+    "receipt": "1f44bc53b2b7cc491bcd2c141eaa99f247e2e39a32e8b4399554e0a7ee0aa317"
+  },
+  {
+    "case": "T2",
+    "arm": "target",
+    "fields": [
+      0,
+      2
+    ],
+    "receipt": "4248193df308ca53bfd628ffcba38909dd889e021b39cd7bae73cc3cbae24488"
+  }
+]

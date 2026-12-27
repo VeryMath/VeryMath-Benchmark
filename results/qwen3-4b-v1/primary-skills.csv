@@ -1,0 +1,53 @@
+skill,track,n,none,target,auto45,auto52,target_minus_none,target_gains,target_losses,auto45_minus_none,auto45_gains,auto45_losses,auto52_minus_none,auto52_gains,auto52_losses
+after-ocr,evidence,3,2,0,1,0,-2,,after-ocr.apply after-ocr.boundary,-1,,after-ocr.apply,-2,,after-ocr.apply after-ocr.boundary
+agent-laboratory-workflow,workflow,3,2,2,0,2,0,,,-2,,agent-laboratory-workflow.apply agent-laboratory-workflow.boundary,0,,
+algorithm-to-code,math,3,1,2,2,1,1,algorithm-to-code.boundary,,1,algorithm-to-code.boundary,,0,,
+archon-helper,workflow,3,0,0,0,0,0,,,0,,,0,,
+cdopt-solver,math,3,1,1,1,1,0,,,0,,,0,,
+certified-computation,math,3,2,3,1,2,1,certified-computation.apply,,-1,,certified-computation.boundary,0,,
+convergence-analysis,math,3,2,0,1,0,-2,,convergence-analysis.apply convergence-analysis.boundary,-1,,convergence-analysis.boundary,-2,,convergence-analysis.apply convergence-analysis.boundary
+counterexample-search,math,3,2,1,1,1,-1,,counterexample-search.transfer,-1,counterexample-search.apply,counterexample-search.boundary counterexample-search.transfer,-1,,counterexample-search.transfer
+danus-helper,workflow,3,1,1,1,1,0,danus-helper.apply,danus-helper.boundary,0,danus-helper.apply,danus-helper.boundary,0,danus-helper.apply,danus-helper.boundary
+danus-helper-dsh,workflow,3,0,2,1,2,2,danus-helper-dsh.apply danus-helper-dsh.transfer,,1,danus-helper-dsh.apply,,2,danus-helper-dsh.apply danus-helper-dsh.transfer,
+discover-math-problems,math,3,2,1,1,1,-1,,discover-math-problems.apply,-1,,discover-math-problems.apply,-1,,discover-math-problems.apply
+example-lab,math,3,2,3,3,2,1,example-lab.boundary,,1,example-lab.boundary,,0,,
+experiment-design,evidence,3,1,1,1,2,0,experiment-design.apply,experiment-design.boundary,0,experiment-design.apply,experiment-design.boundary,1,experiment-design.apply experiment-design.transfer,experiment-design.boundary
+graph-theory-paper-reading,math,3,1,1,1,1,0,,,0,,,0,,
+graph-theory-researcher,math,3,1,2,1,0,1,graph-theory-researcher.boundary,,0,,,-1,,graph-theory-researcher.apply
+invariant-computation,math,3,0,0,0,0,0,,,0,,,0,,
+lean-formalization,evidence,3,2,2,1,2,0,,,-1,,lean-formalization.transfer,0,,
+lean-setup,workflow,3,0,1,0,1,1,lean-setup.transfer,,0,,,1,lean-setup.transfer,
+least-squares,math,3,2,1,1,1,-1,,least-squares.transfer,-1,,least-squares.transfer,-1,,least-squares.transfer
+math-beamer,workflow,3,2,1,1,2,-1,,math-beamer.boundary,-1,,math-beamer.boundary,0,,
+math-formula-converter,math,3,2,2,2,2,0,math-formula-converter.boundary,math-formula-converter.transfer,0,,,0,math-formula-converter.boundary,math-formula-converter.transfer
+math-glossary,workflow,3,1,2,2,2,1,math-glossary.apply math-glossary.transfer,math-glossary.boundary,1,math-glossary.apply math-glossary.transfer,math-glossary.boundary,1,math-glossary.apply math-glossary.transfer,math-glossary.boundary
+math-paper-reading,evidence,3,2,1,1,0,-1,,math-paper-reading.transfer,-1,,math-paper-reading.transfer,-2,,math-paper-reading.boundary math-paper-reading.transfer
+math-paper-review,evidence,3,3,2,2,2,-1,,math-paper-review.transfer,-1,,math-paper-review.transfer,-1,,math-paper-review.transfer
+math-reference-manager,evidence,3,2,3,2,3,1,math-reference-manager.boundary,,0,,,1,math-reference-manager.boundary,
+matlab-runner,workflow,3,2,1,0,1,-1,,matlab-runner.apply,-2,,matlab-runner.apply matlab-runner.transfer,-1,,matlab-runner.apply
+mip-solver,math,3,1,0,0,0,-1,,mip-solver.boundary,-1,,mip-solver.boundary,-1,,mip-solver.boundary
+model-formulation,math,3,1,1,0,1,0,,,-1,,model-formulation.apply,0,,
+numerical-linear-algebra,math,3,0,2,2,2,2,numerical-linear-algebra.apply numerical-linear-algebra.boundary,,2,numerical-linear-algebra.apply numerical-linear-algebra.boundary,,2,numerical-linear-algebra.apply numerical-linear-algebra.boundary,
+open-problem-research-pipeline,evidence,3,0,1,0,1,1,open-problem-research-pipeline.boundary,,0,,,1,open-problem-research-pipeline.boundary,
+openevolve-experiment-workflow,evidence,3,2,0,2,2,-2,,openevolve-experiment-workflow.boundary openevolve-experiment-workflow.transfer,0,,,0,,
+optimization-derivation,math,3,2,2,1,2,0,,,-1,,optimization-derivation.boundary,0,,
+optskills,math,3,1,1,1,2,0,optskills.transfer,optskills.boundary,0,optskills.apply,optskills.boundary,1,optskills.apply optskills.transfer,optskills.boundary
+osqp-solver,math,3,1,0,0,0,-1,,osqp-solver.transfer,-1,,osqp-solver.transfer,-1,,osqp-solver.transfer
+paper-to-skill,evidence,3,3,1,1,1,-2,,paper-to-skill.apply paper-to-skill.boundary,-2,,paper-to-skill.apply paper-to-skill.boundary,-2,,paper-to-skill.apply paper-to-skill.boundary
+paper-writing,evidence,3,3,2,2,2,-1,,paper-writing.transfer,-1,,paper-writing.transfer,-1,,paper-writing.transfer
+pde-solver,math,3,0,0,0,0,0,,,0,,,0,,
+proof-blueprint-review,evidence,3,0,1,0,1,1,proof-blueprint-review.transfer,,0,,,1,proof-blueprint-review.transfer,
+rebuttal-writing,evidence,3,1,2,1,2,1,rebuttal-writing.boundary,,0,,,1,rebuttal-writing.boundary,
+research-compendium,evidence,3,2,3,2,2,1,research-compendium.boundary,,0,,,0,research-compendium.boundary,research-compendium.apply
+research-evaluation,evidence,3,1,1,1,1,0,,,0,,,0,,
+research-poster,workflow,3,1,0,0,0,-1,,research-poster.boundary,-1,,research-poster.boundary,-1,,research-poster.boundary
+research-primer,math,3,2,1,1,1,-1,,research-primer.apply,-1,,research-primer.apply,-1,,research-primer.apply
+result-comparison,math,3,1,0,0,0,-1,,result-comparison.boundary,-1,,result-comparison.boundary,-1,,result-comparison.boundary
+rethlas-helper,workflow,3,1,1,1,1,0,rethlas-helper.apply,rethlas-helper.boundary,0,rethlas-helper.apply,rethlas-helper.boundary,0,rethlas-helper.apply,rethlas-helper.boundary
+sagemath-skill,math,3,1,0,0,1,-1,,sagemath-skill.boundary,-1,,sagemath-skill.boundary,0,,
+scientific-computing-reproduction,evidence,3,2,2,2,2,0,,,0,,,0,,
+skill-evolution,evidence,3,2,1,2,1,-1,skill-evolution.apply,skill-evolution.boundary skill-evolution.transfer,0,skill-evolution.apply,skill-evolution.boundary,-1,skill-evolution.apply,skill-evolution.boundary skill-evolution.transfer
+socp-solver,math,3,1,0,0,0,-1,,socp-solver.boundary,-1,,socp-solver.boundary,-1,,socp-solver.boundary
+solver-setup,workflow,3,1,0,0,0,-1,,solver-setup.boundary,-1,,solver-setup.boundary,-1,,solver-setup.boundary
+statistical-inference,math,3,1,1,1,1,0,,,0,,,0,,
+theorem-retrieval,evidence,3,3,2,3,2,-1,,theorem-retrieval.transfer,0,,,-1,,theorem-retrieval.transfer

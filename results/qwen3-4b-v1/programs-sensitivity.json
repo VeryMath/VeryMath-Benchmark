@@ -1,0 +1,242 @@
+{
+  "description": "Exploratory, post-hoc. Accept only exact lowercase quoted true/false for a boolean target. No field, numeric or length changes.",
+  "recovered": {
+    "target": 3,
+    "bundle": 3,
+    "tool": 1
+  },
+  "all": {
+    "n": 21,
+    "counts": {
+      "target": 7,
+      "bundle": 15,
+      "tool": 13,
+      "none": 6
+    },
+    "paired": {
+      "target-none": {
+        "old": "none",
+        "new": "target",
+        "n": 21,
+        "methods": 7,
+        "gain": 2,
+        "loss": 1,
+        "both": 5,
+        "neither": 13,
+        "old_correct": 6,
+        "new_correct": 7,
+        "delta_pp": 4.762,
+        "cluster_interval_pp": [
+          -9.524,
+          19.048
+        ],
+        "improved_methods": 2,
+        "regressed_methods": 1,
+        "unchanged_methods": 4,
+        "sign_test_by_method": 1.0
+      },
+      "bundle-none": {
+        "old": "none",
+        "new": "bundle",
+        "n": 21,
+        "methods": 7,
+        "gain": 9,
+        "loss": 0,
+        "both": 6,
+        "neither": 6,
+        "old_correct": 6,
+        "new_correct": 15,
+        "delta_pp": 42.857,
+        "cluster_interval_pp": [
+          23.81,
+          57.143
+        ],
+        "improved_methods": 6,
+        "regressed_methods": 0,
+        "unchanged_methods": 1,
+        "sign_test_by_method": 0.03125
+      },
+      "tool-none": {
+        "old": "none",
+        "new": "tool",
+        "n": 21,
+        "methods": 7,
+        "gain": 7,
+        "loss": 0,
+        "both": 6,
+        "neither": 8,
+        "old_correct": 6,
+        "new_correct": 13,
+        "delta_pp": 33.333,
+        "cluster_interval_pp": [
+          14.286,
+          52.381
+        ],
+        "improved_methods": 5,
+        "regressed_methods": 0,
+        "unchanged_methods": 2,
+        "sign_test_by_method": 0.0625
+      },
+      "bundle-tool": {
+        "old": "tool",
+        "new": "bundle",
+        "n": 21,
+        "methods": 7,
+        "gain": 4,
+        "loss": 2,
+        "both": 11,
+        "neither": 4,
+        "old_correct": 13,
+        "new_correct": 15,
+        "delta_pp": 9.524,
+        "cluster_interval_pp": [
+          -9.524,
+          33.333
+        ],
+        "improved_methods": 2,
+        "regressed_methods": 1,
+        "unchanged_methods": 4,
+        "sign_test_by_method": 1.0
+      },
+      "bundle-target": {
+        "old": "target",
+        "new": "bundle",
+        "n": 21,
+        "methods": 7,
+        "gain": 9,
+        "loss": 1,
+        "both": 6,
+        "neither": 5,
+        "old_correct": 7,
+        "new_correct": 15,
+        "delta_pp": 38.095,
+        "cluster_interval_pp": [
+          9.524,
+          61.905
+        ],
+        "improved_methods": 5,
+        "regressed_methods": 1,
+        "unchanged_methods": 1,
+        "sign_test_by_method": 0.21875
+      }
+    }
+  },
+  "tracks": {
+    "program": {
+      "n": 21,
+      "counts": {
+        "target": 7,
+        "bundle": 15,
+        "tool": 13,
+        "none": 6
+      },
+      "paired": {
+        "target-none": {
+          "old": "none",
+          "new": "target",
+          "n": 21,
+          "methods": 7,
+          "gain": 2,
+          "loss": 1,
+          "both": 5,
+          "neither": 13,
+          "old_correct": 6,
+          "new_correct": 7,
+          "delta_pp": 4.762,
+          "cluster_interval_pp": [
+            -9.524,
+            19.048
+          ],
+          "improved_methods": 2,
+          "regressed_methods": 1,
+          "unchanged_methods": 4,
+          "sign_test_by_method": 1.0
+        },
+        "bundle-none": {
+          "old": "none",
+          "new": "bundle",
+          "n": 21,
+          "methods": 7,
+          "gain": 9,
+          "loss": 0,
+          "both": 6,
+          "neither": 6,
+          "old_correct": 6,
+          "new_correct": 15,
+          "delta_pp": 42.857,
+          "cluster_interval_pp": [
+            23.81,
+            57.143
+          ],
+          "improved_methods": 6,
+          "regressed_methods": 0,
+          "unchanged_methods": 1,
+          "sign_test_by_method": 0.03125
+        },
+        "tool-none": {
+          "old": "none",
+          "new": "tool",
+          "n": 21,
+          "methods": 7,
+          "gain": 7,
+          "loss": 0,
+          "both": 6,
+          "neither": 8,
+          "old_correct": 6,
+          "new_correct": 13,
+          "delta_pp": 33.333,
+          "cluster_interval_pp": [
+            14.286,
+            52.381
+          ],
+          "improved_methods": 5,
+          "regressed_methods": 0,
+          "unchanged_methods": 2,
+          "sign_test_by_method": 0.0625
+        },
+        "bundle-tool": {
+          "old": "tool",
+          "new": "bundle",
+          "n": 21,
+          "methods": 7,
+          "gain": 4,
+          "loss": 2,
+          "both": 11,
+          "neither": 4,
+          "old_correct": 13,
+          "new_correct": 15,
+          "delta_pp": 9.524,
+          "cluster_interval_pp": [
+            -9.524,
+            33.333
+          ],
+          "improved_methods": 2,
+          "regressed_methods": 1,
+          "unchanged_methods": 4,
+          "sign_test_by_method": 1.0
+        },
+        "bundle-target": {
+          "old": "target",
+          "new": "bundle",
+          "n": 21,
+          "methods": 7,
+          "gain": 9,
+          "loss": 1,
+          "both": 6,
+          "neither": 5,
+          "old_correct": 7,
+          "new_correct": 15,
+          "delta_pp": 38.095,
+          "cluster_interval_pp": [
+            9.524,
+            61.905
+          ],
+          "improved_methods": 5,
+          "regressed_methods": 1,
+          "unchanged_methods": 1,
+          "sign_test_by_method": 0.21875
+        }
+      }
+    }
+  }
+}
