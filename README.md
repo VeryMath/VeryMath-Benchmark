@@ -11,6 +11,9 @@ separate checks of proofs, tools and long-running research.
 
 ## Run locally
 
+An additional [21-problem program comparison](docs/programs.zh-CN.md) crosses access to
+the guide with one optional call to a bounded mathematical program. Its scores are separate.
+
 Use Python 3.11+ and Git from the root of this checkout. The Apple Silicon runner uses MLX.
 The scoring code runs on Linux and macOS. Read the pinned source revisions before running the routers.
 

@@ -12,6 +12,8 @@
 
 ## 阅读结果
 
+[七个新增方法的程序对照](docs/programs.zh-CN.md)另用 21 道题，分别比较只给程序、只给手册、两者都给和两者都不给。
+
 计分命令生成 `summary.json`、`skills.csv` 和 `items.json`。前三名命中衡量检索，回答正确率衡量给定字段的准确性。完整数学证明、真实工具执行和多人协作分别需要额外验证。每个 Skill 只有三道公开题，单项用于排查失败原因。
 
 九份题库分别覆盖 [论文阅读](tasks/reading.json)、[优化](tasks/optimization.json)、[计算数学](tasks/computing.json)、[Lean](tasks/lean.json)、[自动研究](tasks/research.json)、[演化实验](tasks/evolving.json)、[写作](tasks/writing.json)、[数学工具](tasks/tools.json) 和 [SageMath](tasks/symbolic.json)。
