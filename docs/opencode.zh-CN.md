@@ -51,9 +51,12 @@ python -m vmbench.agentic run --repos .work/repos --model "$OPENCODE_MODEL" \
 python -m vmbench.agent_report progress --run local-runs/glm-agent
 python -m vmbench.agent_report export --run local-runs/glm-agent --out local-runs/glm-results
 python -m vmbench.agent_report verify --out local-runs/glm-results
+python -m vmbench.agent_review --run local-runs/glm-agent --out private/glm-review
 ```
 
 原始会话不公开。公开统计只保留方法 ID、动作次数、是否交付、得分、用量、时长和摘要，不包含会话内容、用户连接配置、程序原文和私有服务地址。复算公开记录可以核查分母与统计，不等于重新调用服务商或独立复审所有证明。
+
+最后一条命令生成本机匿名待审表。只向获准审阅者提供 `review/` 中已经核对过的材料，`private-key.json` 留在组织者手中。提交正文有可能提及具体工具，匿名程度需另行检查。
 
 ## 可执行程序交付
 

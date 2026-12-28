@@ -1,5 +1,7 @@
 # VeryMath Benchmark
 
+[Multi-turn OpenCode protocol](docs/opencode.md) · [Independent program checks](extensions/agent_programs.json)
+
 [52-method score table](results/qwen3-4b-v1/overview.zh-CN.csv) · [Reproduction instructions](docs/reproduce.md) · [Method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)
 
 [中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.zh-CN.md) · [Source revisions](locks/sources.json)

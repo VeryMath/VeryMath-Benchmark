@@ -113,7 +113,7 @@ def summarize(data):
         if ((row["arm"]=="none" and row["loaded"]) or row["hits"]!=sum(row.get("match",[]))
                 or (row["status"]=="passed")!=(row["hits"]==20)
                 or not 0<=row["executed"]<=row["python"]
-                or ("match" in row and (len(row["match"])!=20 or not all(type(v)is bool for v in row["match"])) )):
+                or ("match" in row and (len(row["match"])!=20 or not all(type(v) is bool for v in row["match"])))):
             raise ValueError("Inconsistent code scores")
     results={}
     for arm in ARMS:

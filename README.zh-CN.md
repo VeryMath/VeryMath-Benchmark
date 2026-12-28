@@ -1,5 +1,7 @@
 # VeryMath Benchmark
 
+[OpenCode 多轮评测规程](docs/opencode.zh-CN.md) · [七个方法的程序交付题](extensions/agent_programs.json)
+
 [52 个方法的成绩总表](results/qwen3-4b-v1/overview.zh-CN.csv) · [全部方法与固定源码](results/routing/methods.csv) · [逐题检索结果](results/routing/README.zh-CN.md) · [复查命令](docs/reproduce.md)
 
 ## 主要结果

@@ -13,7 +13,7 @@ from .agentic import ARMS, SEED, SUITE, checked_record, plan_rows, schedule
 from .grading import equal, grade
 from .protocol import write_once
 from .report import paired
-from .suite import ROOT, digest, load_json, read_suite, source_lock
+from .suite import digest, load_json, read_suite, source_lock
 
 
 def check_config(config,cases):
@@ -142,6 +142,32 @@ def comparisons(rows):
     return {new+"-"+base:paired(rows,base,new) for base,new in pairs}
 
 
+def behavior(rows):
+    matched=defaultdict(dict)
+    for row in rows:
+        matched[row["case"]][row["arm"]]=row
+    report={}
+    for arm in ("native","named"):
+        exposure={key:[] for key in ("no_load","intended","other_only")}
+        losses=defaultdict(list)
+        gained=defaultdict(list)
+        for key,arms in sorted(matched.items()):
+            base,actual=arms["none"],arms[arm]
+            category="intended" if actual["intended"] else ("other_only" if actual["loaded"] else "no_load")
+            exposure[category].append((base,actual))
+            if base["correct"] and not actual["correct"]:
+                losses[actual["grade"]].append(key)
+            if not base["correct"] and actual["correct"]:
+                gained[base["grade"]].append(key)
+        report[arm]={"losses":dict(losses),"gains":dict(gained),"observational_subsets":{
+            name:{"n":len(cases),"control_correct":sum(a["correct"] for a,b in cases),
+                  "condition_correct":sum(b["correct"] for a,b in cases),
+                  "gains":sum(not a["correct"] and b["correct"] for a,b in cases),
+                  "losses":sum(a["correct"] and not b["correct"] for a,b in cases)}
+            for name,cases in exposure.items()}}
+    return report
+
+
 def summarize(data):
     questions=read_suite()
     config,rows=data["configuration"],data["rows"]
@@ -164,6 +190,12 @@ def summarize(data):
             raise ValueError(f"Invalid record for {key}/{arm}")
         if row["state"]!="time_limit" and not 1<=row["steps"]<=8:
             raise ValueError("Invalid step count")
+        if row["state"]!="time_limit":
+            if set(row["tokens"])!={"input","output","reasoning","cache_read","cache_write"} or any(
+                    type(v) is not int or v<0 for v in row["tokens"].values()):
+                raise ValueError("Unexpected usage record")
+            if row["package_access"]>0 and not row["loaded"]:
+                raise ValueError("Package access without an approved method")
     def summary(group):
         return {"arms":{arm:by_arm([r for r in group if r["arm"]==arm]) for arm in ARMS},
                 "differences":comparisons(group)}
@@ -172,6 +204,7 @@ def summarize(data):
     return {**summary(rows),"tracks":{t:summary([r for r in rows if r["track"]==t])
             for t in ("math","evidence","workflow")},
             "seven_additions":summary([r for r in rows if r["skill"] in new]),
+            "activity":behavior(rows),
             "allow_boolean_strings":comparisons([dict(r,correct=r["boolean_equivalent"]) for r in rows])}
 
 
@@ -191,7 +224,33 @@ def per_skill(rows):
                 result[a+"_loaded"]=sum(bool(r["loaded"]) for r in sample)
                 result[a+"_intended"]=sum(r["intended"] for r in sample)
                 result[a+"_package"]=sum(r["package_access"]>0 for r in sample)
+            result[a+"_seconds"]=round(sum(r["elapsed"] for r in sample),2)
+            result[a+"_tokens_in"]=sum((r["tokens"] or {}).get("input",0) for r in sample)
+            result[a+"_tokens_out"]=sum((r["tokens"] or {}).get("output",0) for r in sample)
         yield {k:str(v) for k,v in result.items()}
+
+
+def task_table(rows):
+    paired_rows=defaultdict(dict)
+    for row in rows:
+        paired_rows[row["case"]][row["arm"]]=row
+    for key,group in sorted(paired_rows.items()):
+        case={"题号":key, "目标方法":group["none"]["skill"],
+              "类别":{"math":"数学","evidence":"证据","workflow":"流程"}[group["none"]["track"]]}
+        for arm,label in (("none","无方法"),("native","自主选择"),("named","指定方法")):
+            row=group[arm]
+            case[label+"判定"]=row["grade"]
+            case[label+"通过字段"]=str(row["hits"])+"/"+str(row["fields"])
+            case[label+"步骤"]=row["steps"] if row["steps"] is not None else "超时"
+            case[label+"计算次数"]=row["python_runs"]
+            case[label+"成功计算"]=row["python_successes"]
+            case[label+"读取输入"]=row["materials"]
+            case[label+"提交次数"]=row["saves"]
+            case[label+"耗时秒"]=row["elapsed"]
+            if arm!="none":
+                case[label+"实际调用"]=" ".join(row["loaded"]) or "未加载"
+                case[label+"包内计算次数"]=row["package_access"]
+        yield {k:str(v) for k,v in case.items()}
 
 
 def export(run,out):
@@ -205,6 +264,11 @@ def export(run,out):
         writer=csv.DictWriter(stream,fieldnames=list(methods[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(methods)
+    tasks=list(task_table(data["rows"]))
+    with (out/"tasks.zh-CN.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(tasks[0]),lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(tasks)
 
 
 def verify(out):
@@ -215,6 +279,9 @@ def verify(out):
     with (out/"skills.csv").open(encoding="utf-8",newline="") as stream:
         if list(csv.DictReader(stream))!=list(per_skill(data["rows"])):
             raise ValueError("Mismatched method results")
+    with (out/"tasks.zh-CN.csv").open(encoding="utf-8-sig",newline="") as stream:
+        if list(csv.DictReader(stream))!=list(task_table(data["rows"])):
+            raise ValueError("Mismatched task records")
     print(json.dumps({k:summary[k] for k in ("arms","differences")},indent=2))
 
 
