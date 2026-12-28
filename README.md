@@ -6,7 +6,25 @@
 
 [中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.zh-CN.md) · [Source revisions](locks/sources.json)
 
-## Measured results
+## Multi-turn OpenCode with GLM-5.3-Flash
+
+[Results](results/opencode-glm-5.3-flash/README.zh-CN.md) · [52-method table](results/opencode-glm-5.3-flash/skills.csv) · [Session statistics](results/opencode-glm-5.3-flash/sessions.json)
+
+Each of 156 prompts ran in three fresh OpenCode 2.5.1 sessions with the same
+calculator and artifact submission tools. The model passed **127/156 without
+VeryMath, 146/156 with autonomous method selection and 149/156 when explicitly
+asked to load the relevant Skill**. These differences were +12.18 and +14.10
+percentage points, respectively. The native condition loaded a method on only
+16 tasks. On the other 140 it still gained nine net passes over control.
+The comparison includes catalog exposure, tool availability and model decisions.
+The results do not isolate the causal effect of reading a document.
+
+OpenCode recorded 483,087 input tokens in control, 2,299,783 with selection and
+3,709,308 with named methods. Native loading is measured using successful
+tool events. Answer fields are checked independently. Free-text explanations
+still require human review.
+
+## Single-turn Qwen3-4B results
 
 The first run used **Qwen3-4B-Instruct-2507, 4-bit MLX**, with 156 questions per
 condition and one greedy decode per question. Under the original all-fields rule

@@ -10,7 +10,7 @@ from pathlib import Path
 from statistics import median
 
 from .agentic import ARMS, SEED, SUITE, checked_record, plan_rows, schedule
-from .grading import equal, grade
+from .grading import equal, grade, numeric
 from .protocol import write_once
 from .report import paired
 from .suite import digest, load_json, read_suite, source_lock
@@ -132,6 +132,8 @@ def by_arm(rows):
             "tool_calls":sum(r["tool_calls"] or 0 for r in rows),
             "tool_errors":sum(r["tool_errors"] for r in rows),
             "python_runs":sum(r["python_runs"] for r in rows),
+            "python_successes":sum(r["python_successes"] for r in rows),
+            "total_saves":sum(r["saves"] for r in rows),
             "token_usage":dict(usage),"usage_coverage":sum(r["tokens"] is not None for r in rows),
             "median_seconds":round(median(r["elapsed"] for r in rows),3),
             "seconds":round(sum(r["elapsed"] for r in rows),3)}
@@ -201,9 +203,18 @@ def summarize(data):
                 "differences":comparisons(group)}
     new={"research-primer","result-comparison","example-lab","model-formulation",
          "statistical-inference","certified-computation","research-compendium"}
+    unavailable={r["case"] for r in rows if r["state"]!="submitted"}
+    labels={key for key,c in questions.items() if any(
+        type(v) is str and numeric(v) is None for v in c.expected)}
+    def diagnostics(keys):
+        sample=[r for r in rows if r["case"] not in keys]
+        return {"n":len(sample)//len(ARMS),
+                "correct":{a:sum(v["correct"] for v in sample if v["arm"]==a) for a in ARMS}}
     return {**summary(rows),"tracks":{t:summary([r for r in rows if r["track"]==t])
             for t in ("math","evidence","workflow")},
             "seven_additions":summary([r for r in rows if r["skill"] in new]),
+            "descriptive_sensitivity":{"all_submitted":diagnostics(unavailable),
+                                       "no_text_identifiers":diagnostics(labels)},
             "activity":behavior(rows),
             "allow_boolean_strings":comparisons([dict(r,correct=r["boolean_equivalent"]) for r in rows])}
 
@@ -227,6 +238,8 @@ def per_skill(rows):
             result[a+"_seconds"]=round(sum(r["elapsed"] for r in sample),2)
             result[a+"_tokens_in"]=sum((r["tokens"] or {}).get("input",0) for r in sample)
             result[a+"_tokens_out"]=sum((r["tokens"] or {}).get("output",0) for r in sample)
+            result[a+"_submitted"]=sum(r["state"]=="submitted" for r in sample)
+            result[a+"_revised"]=sum(r["saves"]>1 for r in sample)
         yield {k:str(v) for k,v in result.items()}
 
 
@@ -240,7 +253,8 @@ def task_table(rows):
         for arm,label in (("none","无方法"),("native","自主选择"),("named","指定方法")):
             row=group[arm]
             case[label+"判定"]=row["grade"]
-            case[label+"通过字段"]=str(row["hits"])+"/"+str(row["fields"])
+            case[label+"正确字段数"]=row["hits"]
+            case[label+"字段总数"]=row["fields"]
             case[label+"步骤"]=row["steps"] if row["steps"] is not None else "超时"
             case[label+"计算次数"]=row["python_runs"]
             case[label+"成功计算"]=row["python_successes"]
