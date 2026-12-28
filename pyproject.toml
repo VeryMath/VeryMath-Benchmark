@@ -22,6 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 apple = ["mlx-lm==0.32.2", "mlx==0.33.0"]
+agent = ["mcp>=1.25,<2"]
 
 [tool.setuptools]
 packages = ["vmbench"]
