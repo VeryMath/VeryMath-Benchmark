@@ -3,12 +3,14 @@ from collections import Counter
 from itertools import product
 
 from vmbench.research_report import check, summary, OUTPUT_FIELDS
+from vmbench.research_comparison import verify
 from vmbench.research_oracles import PROJECTS, oracle
 from vmbench.sequence_runtime import SEQUENCE, trials
 from vmbench.suite import ROOT, load_json
 
 
 PRIMARY=ROOT/"results/opencode-research-v1"
+GUIDED=ROOT/"results/opencode-guided-v1"
 
 
 def paired_check(test,source):
@@ -66,3 +68,25 @@ class ResearchResults(unittest.TestCase):
         for group in registered:
             self.assertEqual(len({item[0] for item in group}),1)
             self.assertEqual(len(group),3)
+
+    def test_guided_results(self):
+        paired_check(self,GUIDED)
+        rows=load_json(GUIDED/"sessions.json")["rows"]
+        self.assertEqual(sum(set(SEQUENCE.values())<=set(r["loaded"]) for r in rows),7)
+        self.assertEqual(sum(bool(r["correct"]) for r in rows),19)
+        self.assertEqual(sum(r["paper_saved"] for r in rows),15)
+        self.assertEqual(sum(r["solver"] for r in rows),8)
+        self.assertEqual(sum(r["status"]=="time_limit" for r in rows),6)
+        self.assertEqual(sum(r["arm"]=="skills" and r["loaded"]==["counterexample-search"] for r in rows),8)
+
+    def test_combined_results_and_fraction_sensitivity(self):
+        facts,table=verify()
+        self.assertEqual(facts["distinct_sessions"],56)
+        self.assertEqual(facts["evaluated_inputs"],360)
+        self.assertEqual(facts["submitted_materials"],24)
+        self.assertEqual(facts["complete"],0)
+        self.assertEqual(facts["time_limits"],21)
+        self.assertEqual(facts["adjusted_cases"],{"G13":12})
+        self.assertEqual([r["程序全部输入通过"] for r in table],[1,3,3,3,2])
+        self.assertEqual([r["允许分数六字段后程序全部通过"] for r in table],[1,3,3,3,3])
+        self.assertEqual([r["平均通过项数"] for r in table],[25/16,27/16,20/8,20/8,21/8])

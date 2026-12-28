@@ -124,6 +124,27 @@ Repeated sessions and inputs within a project are not independent projects.
 The published check inputs are suitable for diagnostics and cannot serve
 as secret test data for a new public comparison.
 
+### Public aggregate checks
+
+The follow-up uses the same eight projects under three conditions. It
+reuses the first two sets of receipts exactly once. The extra condition
+requires six native method loads. Inspect the [procedure](research-sequence.zh-CN.md)
+for details. The public commands below do not invoke a model or execute
+submitted programs. The third command recomputes the supplemental fraction
+encoding analysis and checks coverage across both studies.
+
+```bash
+python -m vmbench.research_report verify --out results/opencode-research-v1
+python -m vmbench.research_report verify --out results/opencode-guided-v1
+python -m vmbench.research_comparison verify
+```
+
+With authorized original submissions and the sealed reviews, regenerate the
+cross-study audit using `python -m vmbench.research_comparison export --primary local-runs/research-v1 --guided local-runs/combined-v1`.
+That export checks unique local session identifiers across studies. The public
+records only carry receipt digests. The source articles are linked from
+the library manifest by their versioned arXiv identifiers.
+
 ### Private reading copy
 
 The optional local export below produces a reading folder and a ZIP archive.

@@ -2,6 +2,13 @@
 
 ## From literature search to a manuscript
 
+[Comparison report](results/research-comparison/README.zh-CN.md) · [Five conditions](results/research-comparison/overview.zh-CN.csv) · [Supplementary analysis](results/opencode-guided-v1/README.zh-CN.md) · [Independent counterexamples](docs/research-findings.zh-CN.md)
+
+OpenCode 2.5.1 with GLM-5.3-Flash completed 56 independent sessions across
+eight projects. The agent submitted 25 manuscripts and 30 executable programs.
+Twelve programs passed all their held-out inputs. No session passed all six
+quality criteria. These experiments do not establish a reliable overall benefit.
+
 [Research protocol](docs/research.md) · [Eight research questions](research/projects.json) · [Source library](research/library.json) · [Rubric](research/rubric.json) · [Independent mathematical checks](docs/research-math.zh-CN.md)
 
 [Main findings in Chinese](results/opencode-research-v1/README.zh-CN.md) · [Per-project scores](results/opencode-research-v1/projects.zh-CN.csv) · [Blind reviews](results/opencode-research-v1/reviews.zh-CN.csv) · [Program output fields](results/opencode-research-v1/fields.zh-CN.csv)
@@ -24,8 +31,13 @@ Both receive 40 steps and 20 minutes. All six criteria must pass in one session.
 Program verification and manuscript review are recorded separately. The unit
 of analysis is a research project.
 
-For the separate follow-ups see [shared progress guidance](docs/research-guided.zh-CN.md)
-and [six prescribed methods](docs/research-sequence.zh-CN.md).
+With [shared progress guidance](docs/research-guided.zh-CN.md), the control and
+native-selection groups each averaged 2.50 criteria passed. A later group with
+[six prescribed methods](docs/research-sequence.zh-CN.md) averaged 2.625 using the
+same eight control projects. Three, three and two programs passed respectively.
+One prescribed result lost all tests to its fraction encoding. Interpreting
+that encoding in a separate analysis yields three passes in each group.
+Guidance and requested reasoning effort both differ from the main study.
 
 [Multi-turn OpenCode protocol](docs/opencode.md) · [Independent program checks](extensions/agent_programs.json)
 

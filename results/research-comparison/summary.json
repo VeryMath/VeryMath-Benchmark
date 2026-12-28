@@ -1,0 +1,20 @@
+{
+  "projects": 8,
+  "distinct_sessions": 56,
+  "saved_manuscripts": 25,
+  "submitted_programs": 30,
+  "evaluated_inputs": 360,
+  "time_limits": 21,
+  "recorded_input": 30396242,
+  "recorded_output": 1771585,
+  "recorded_steps": 1515,
+  "submitted_materials": 24,
+  "complete": 0,
+  "single_method_counts": {
+    "counterexample-search": 23,
+    "example-lab": 1
+  },
+  "adjusted_cases": {
+    "G13": 12
+  }
+}

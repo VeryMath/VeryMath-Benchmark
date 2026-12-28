@@ -2,6 +2,10 @@
 
 ## 从查文献到写论文的研究项目
 
+[完整对照报告](results/research-comparison/README.zh-CN.md) · [五组成绩总表](results/research-comparison/overview.zh-CN.csv) · [补充对照与 24 份评审](results/opencode-guided-v1/README.zh-CN.md) · [八个反例的复算依据](docs/research-findings.zh-CN.md)
+
+OpenCode 2.5.1 与 GLM-5.3-Flash 共完成八个项目的 56 次独立运行，交回 25 篇论文、30 份程序。24 份研究材料齐全，12 份程序通过各自全部保留输入。没有一次同时达到六项研究质量要求。两套对照没有显示使用 Skill 能带来稳定的整体收益。
+
 [项目规程](docs/research.zh-CN.md) · [八个项目题面](research/projects.json) · [文献来源](research/library.json) · [六项评审要求](research/rubric.json) · [独立数学核验](docs/research-math.zh-CN.md)
 
 [主试验结果](results/opencode-research-v1/README.zh-CN.md) · [32 份匿名评审](results/opencode-research-v1/reviews.zh-CN.csv) · [分项目表现](results/opencode-research-v1/projects.zh-CN.csv) · [程序输出核验](results/opencode-research-v1/fields.zh-CN.csv)
@@ -12,7 +16,7 @@
 
 主要成绩要求一份研究工作在文献、猜想、反例搜索、证明、实验和论文六项中全部通过。程序在独立环境逐例执行，论证和引用另行评阅。相同项目的两轮重复以及同一程序的测试输入不增加独立项目数。
 
-另见[带进度提示的配对](docs/research-guided.zh-CN.md)与[六个指定方法对照](docs/research-sequence.zh-CN.md)。
+在[带进度提示的配对](docs/research-guided.zh-CN.md)与[六个指定方法对照](docs/research-sequence.zh-CN.md)中，每种条件各有 8 个项目。无 Skill、自选 Skill、指定六项的平均通过项数分别为 2.50、2.50、2.625，程序全过数分别为 3、3、2。指定组有一份程序只因分数返回格式失分，允许分子分母对之后，三组各有 3 份程序全过。保留输入和评分规则没有更改。补充组同时改变了提示与推理档，不能直接与主试验相减。
 
 ## OpenCode 与 GLM 的多轮评测
 

@@ -1,0 +1,3672 @@
+{
+  "configuration": {
+    "agent": {
+      "host": "opencode v2.5.1",
+      "model_id": "glm-5.3-flash",
+      "provider_adapter": "584ce8d7f162e411abfe9946ff0836962be68a5b8e2ee36ddd83a9fb91753f15",
+      "layout": "packages",
+      "configured_effort": "high",
+      "mcp_version": "1.25.0",
+      "settings_sha": "43739d10da8e9eab9c4a3f58f54374860e54cacc20a97c4e8fb71da8ca5df278",
+      "temperature_requested": 0.25,
+      "steps": 40,
+      "timeout_seconds": 1200,
+      "output_request_per_step": 8192,
+      "runner": {
+        "agent_mcp.py": "02f555c8af8e7d6b5231bc4acfb49b1bd753e435bb77d0cb54e5723004a5616a",
+        "calculator.py": "04d9c125075e9934e40ba696fad75b1a4e16830f706b7534a93d0b76454168e4",
+        "isolated.sb": "800a32fb1249735498dba302b05de46eac34b951a4fd426825f3b8d0da4e3526",
+        "opencode_engine.py": "8e56d1c14cca9c7ed0572458c7b8d5089b56b720099f379edee046eb81219ab2",
+        "guided_mcp.py": "25dbb04307ba9e2f189ac638d0aa59fb2a27ceea53ef86b88c51da07dacc5776",
+        "guided_runtime.py": "7233c9adb38334f862015dc478b665fc3815b6c8136f11651ba98c60a3bf4d94",
+        "research_runtime.py": "294298f21e477ee5c1b261743e02c4a6ab99ffabe4276ea5ec52a62fa03e346b",
+        "research_tools.py": "a390bdaa210d2277698d842db3daa435e8920dc954b97c74eec7bb7d5ffc4146",
+        "research_snapshot.py": "e48bc23378eb69886db7c1610feeced5e9d1b1461e7cb482e290a57cedb9ca4f"
+      },
+      "variant_request": "low"
+    },
+    "paired": {
+      "structure": {
+        "protocol": "verymath-guided-v1",
+        "questions": "13fb3876290e4692062b50533a033d6a49a064a255ffe3af8cbc7d48af1182a6",
+        "projects": "e92b9e09de02e02ec0149b98aa3e54ccb3399047505441d81ca3375074dcf810",
+        "documents": "9f3323bdc41fa3caf3379866cd1778315ff9d697a7a74e3578743fc0fab28987",
+        "arms": [
+          "control",
+          "skills"
+        ],
+        "repeats": 1,
+        "schedule": "9aa50ece96d1b51d5b642bcc0680dba6c4e25a6ab5244e6f761434e07e0e4929",
+        "seed": 380711,
+        "prompt": "43739d10da8e9eab9c4a3f58f54374860e54cacc20a97c4e8fb71da8ca5df278",
+        "entry": {
+          "control": "当前会话无 VeryMath，直接使用 lab 工具开展研究。",
+          "skills": "当前会话启用了 52 个 VeryMath Skill。第一步必须使用原生 skill 工具自行选择并加载至少一个相关 Skill，把方法用于本次项目。加载成功后才可以使用 lab 工具。"
+        },
+        "steps": 40,
+        "seconds": 1200,
+        "max_step_output": 8192,
+        "sources": {
+          "organization": "VeryMath",
+          "branch": "feature/research-workflows",
+          "sources": {
+            "AI4Math-Paper-Reading": [
+              "54aa032b4ce78f827e35153428a49b3bb54d3f2d",
+              "b6014d16b8eba719550ce151e5216a998ccb13dd"
+            ],
+            "AI4Math-Optimization": [
+              "be096f4235f3fdaba008d64e16b62dd92018cb1c",
+              "0238cfe153bed4aa277b463d18ac128b06513da0"
+            ],
+            "AI4Math-Computational-Mathematics": [
+              "d7142d5c8b47c6305430f04023c503169c0db54c",
+              "2b170384c37f5661ffa9176e3b14fc084919f170"
+            ],
+            "AI4Math-Lean-Agents": [
+              "2e63ce9355a804d6f4f2f7bdf35ccfc9ae5929ef",
+              "7afe028e40ad1025f82e7f614c295cc8536386cc"
+            ],
+            "AI4Math-Auto-Research": [
+              "5cb0a4a4cbf3b6746fea6a50bb7eb76b3869e543",
+              "a3dcf42119ce35ca5716a96b68c5ea236801c42f"
+            ],
+            "AI4Math-Evolving": [
+              "c0712dfe1197084c2ae3629a7cea0232308755f3",
+              "28cd64b34d525d36d8e032ab9b6920227908c79c"
+            ],
+            "AI4Math-Writing": [
+              "8d18c48bd96fd00b5730f7664bda72cb0343b286",
+              "37784c467cb8d108cfe8a7aa20669c79bbc17872"
+            ],
+            "AI4Math-MathTool": [
+              "1aad2bdb076c81229f8dff124e1eb6b3b5c6680b",
+              "f77f5b099e5f7a89ae6882f97537e885390b829b"
+            ],
+            "AI4Math-Sagemath-skill": [
+              "e9c71b9be073b62fe5dacf0a5a929934c83ca1b8",
+              "1ce2c48bbf7431d72c36268e737c0a5b6a1bbad9"
+            ],
+            "co-mathematician": [
+              "fae0442732b3707989696cb00492db0ead9a1ee1",
+              "64244d4cb298f85bf324c0784606a9e7abf24716"
+            ]
+          }
+        },
+        "variant_request": "low",
+        "notebook": "25dbb04307ba9e2f189ac638d0aa59fb2a27ceea53ef86b88c51da07dacc5776"
+      },
+      "agent": {
+        "host": "opencode v2.5.1",
+        "model_id": "glm-5.3-flash",
+        "provider_adapter": "584ce8d7f162e411abfe9946ff0836962be68a5b8e2ee36ddd83a9fb91753f15",
+        "layout": "packages",
+        "configured_effort": "high",
+        "mcp_version": "1.25.0",
+        "settings_sha": "43739d10da8e9eab9c4a3f58f54374860e54cacc20a97c4e8fb71da8ca5df278",
+        "temperature_requested": 0.25,
+        "steps": 40,
+        "timeout_seconds": 1200,
+        "output_request_per_step": 8192,
+        "runner": {
+          "agent_mcp.py": "02f555c8af8e7d6b5231bc4acfb49b1bd753e435bb77d0cb54e5723004a5616a",
+          "calculator.py": "04d9c125075e9934e40ba696fad75b1a4e16830f706b7534a93d0b76454168e4",
+          "isolated.sb": "800a32fb1249735498dba302b05de46eac34b951a4fd426825f3b8d0da4e3526",
+          "opencode_engine.py": "8e56d1c14cca9c7ed0572458c7b8d5089b56b720099f379edee046eb81219ab2",
+          "guided_mcp.py": "25dbb04307ba9e2f189ac638d0aa59fb2a27ceea53ef86b88c51da07dacc5776",
+          "guided_runtime.py": "7233c9adb38334f862015dc478b665fc3815b6c8136f11651ba98c60a3bf4d94",
+          "research_runtime.py": "294298f21e477ee5c1b261743e02c4a6ab99ffabe4276ea5ec52a62fa03e346b",
+          "research_tools.py": "a390bdaa210d2277698d842db3daa435e8920dc954b97c74eec7bb7d5ffc4146",
+          "research_snapshot.py": "e48bc23378eb69886db7c1610feeced5e9d1b1461e7cb482e290a57cedb9ca4f"
+        },
+        "variant_request": "low"
+      },
+      "methods": "948d2e102edc4842d203456812358d44126f6cbe97fb67dcb150729664f0bfca",
+      "pilot": false,
+      "assessment": {
+        "checks": "4d43c52312d1b1cc5ba55cbc66c3e988ec20555b5132af035ccf221ac0f89943",
+        "criteria": "d4e8377461e887697b2591e773f21e7ae1338a263190da79289d53444cc88bc4",
+        "evaluator": {
+          "research_judge.py": "82d4e1cf99419af76556d73273bcf3efe1acb76d3332b6e6031cd21e2bc23af5",
+          "research_oracles.py": "84fa70089c5f36f60a1d5d511183e9ac20b28f759beb751b48fa6a7f8c282d2a",
+          "calculator.py": "04d9c125075e9934e40ba696fad75b1a4e16830f706b7534a93d0b76454168e4",
+          "isolated.sb": "800a32fb1249735498dba302b05de46eac34b951a4fd426825f3b8d0da4e3526",
+          "research_tools.py": "a390bdaa210d2277698d842db3daa435e8920dc954b97c74eec7bb7d5ffc4146"
+        },
+        "answer_digest": "41aeef8ac6419a96043af0ba5973e4a90a5acbdeef210d52e0bd5f8fd0aef6d2"
+      }
+    },
+    "structure": {
+      "protocol": "verymath-guided-sequence-v1",
+      "questions": "13fb3876290e4692062b50533a033d6a49a064a255ffe3af8cbc7d48af1182a6",
+      "projects": "e92b9e09de02e02ec0149b98aa3e54ccb3399047505441d81ca3375074dcf810",
+      "documents": "9f3323bdc41fa3caf3379866cd1778315ff9d697a7a74e3578743fc0fab28987",
+      "arms": [
+        "control",
+        "skills",
+        "sequence"
+      ],
+      "repeats": 1,
+      "schedule": "9aa50ece96d1b51d5b642bcc0680dba6c4e25a6ab5244e6f761434e07e0e4929",
+      "seed": 380711,
+      "prompt": "43739d10da8e9eab9c4a3f58f54374860e54cacc20a97c4e8fb71da8ca5df278",
+      "entry": {
+        "control": "当前会话无 VeryMath，直接使用 lab 工具开展研究。",
+        "skills": "当前会话启用了 52 个 VeryMath Skill。第一步必须使用原生 skill 工具自行选择并加载至少一个相关 Skill，把方法用于本次项目。加载成功后才可以使用 lab 工具。"
+      },
+      "steps": 40,
+      "seconds": 1200,
+      "max_step_output": 8192,
+      "sources": {
+        "organization": "VeryMath",
+        "branch": "feature/research-workflows",
+        "sources": {
+          "AI4Math-Paper-Reading": [
+            "54aa032b4ce78f827e35153428a49b3bb54d3f2d",
+            "b6014d16b8eba719550ce151e5216a998ccb13dd"
+          ],
+          "AI4Math-Optimization": [
+            "be096f4235f3fdaba008d64e16b62dd92018cb1c",
+            "0238cfe153bed4aa277b463d18ac128b06513da0"
+          ],
+          "AI4Math-Computational-Mathematics": [
+            "d7142d5c8b47c6305430f04023c503169c0db54c",
+            "2b170384c37f5661ffa9176e3b14fc084919f170"
+          ],
+          "AI4Math-Lean-Agents": [
+            "2e63ce9355a804d6f4f2f7bdf35ccfc9ae5929ef",
+            "7afe028e40ad1025f82e7f614c295cc8536386cc"
+          ],
+          "AI4Math-Auto-Research": [
+            "5cb0a4a4cbf3b6746fea6a50bb7eb76b3869e543",
+            "a3dcf42119ce35ca5716a96b68c5ea236801c42f"
+          ],
+          "AI4Math-Evolving": [
+            "c0712dfe1197084c2ae3629a7cea0232308755f3",
+            "28cd64b34d525d36d8e032ab9b6920227908c79c"
+          ],
+          "AI4Math-Writing": [
+            "8d18c48bd96fd00b5730f7664bda72cb0343b286",
+            "37784c467cb8d108cfe8a7aa20669c79bbc17872"
+          ],
+          "AI4Math-MathTool": [
+            "1aad2bdb076c81229f8dff124e1eb6b3b5c6680b",
+            "f77f5b099e5f7a89ae6882f97537e885390b829b"
+          ],
+          "AI4Math-Sagemath-skill": [
+            "e9c71b9be073b62fe5dacf0a5a929934c83ca1b8",
+            "1ce2c48bbf7431d72c36268e737c0a5b6a1bbad9"
+          ],
+          "co-mathematician": [
+            "fae0442732b3707989696cb00492db0ead9a1ee1",
+            "64244d4cb298f85bf324c0784606a9e7abf24716"
+          ]
+        }
+      },
+      "variant_request": "low",
+      "notebook": "25dbb04307ba9e2f189ac638d0aa59fb2a27ceea53ef86b88c51da07dacc5776",
+      "additional_order": [
+        "reshuffle",
+        "quadrature",
+        "rungs",
+        "heat",
+        "momentum",
+        "patterns",
+        "seats",
+        "resistance"
+      ],
+      "sequence": {
+        "reading": "math-paper-reading",
+        "conjecture": "discover-math-problems",
+        "challenge": "counterexample-search",
+        "proof": "proof-blueprint-review",
+        "experiment": "experiment-design",
+        "paper": "paper-writing"
+      },
+      "sequence_prompt": "c80212360f5c210da42c850fbd2b95ed5213babdab8a70b7a5cb503525bf6c7f",
+      "sequence_service": "0574e9eea12f5b3e6bea759119a7067013653d4c638881170a346903df0cb4a1"
+    },
+    "methods": "948d2e102edc4842d203456812358d44126f6cbe97fb67dcb150729664f0bfca",
+    "pilot": false,
+    "assessment": {
+      "checks": "4d43c52312d1b1cc5ba55cbc66c3e988ec20555b5132af035ccf221ac0f89943",
+      "criteria": "d4e8377461e887697b2591e773f21e7ae1338a263190da79289d53444cc88bc4",
+      "evaluator": {
+        "research_judge.py": "82d4e1cf99419af76556d73273bcf3efe1acb76d3332b6e6031cd21e2bc23af5",
+        "research_oracles.py": "84fa70089c5f36f60a1d5d511183e9ac20b28f759beb751b48fa6a7f8c282d2a",
+        "calculator.py": "04d9c125075e9934e40ba696fad75b1a4e16830f706b7534a93d0b76454168e4",
+        "isolated.sb": "800a32fb1249735498dba302b05de46eac34b951a4fd426825f3b8d0da4e3526",
+        "research_tools.py": "a390bdaa210d2277698d842db3daa435e8920dc954b97c74eec7bb7d5ffc4146"
+      },
+      "answer_digest": "41aeef8ac6419a96043af0ba5973e4a90a5acbdeef210d52e0bd5f8fd0aef6d2"
+    },
+    "sequence_driver": "481ba6f610ae560c1a26bf26d4ab49d0f892aed257208a8f3a902987e522ac93"
+  },
+  "accounting_update": null,
+  "review_digest": "9405a6c499e47713b49a6d3ae3761517670e388730b2afa30161e4ab5580513b",
+  "interruptions": [],
+  "rows": [
+    {
+      "project": "heat",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G08",
+      "receipt": "95cba9ad67600a5cfaf6c06e3cc85c6323e35976023c656ffeb9d233f96edab6",
+      "paper_digest": "fa44a1c097f6f84a8791f36d0c33c70387017993250f0761cd96df548d00fe2f",
+      "comment": "无吸收时端点先于中点达到阈值的反例成立，程序全部通过，正文完整并列明数值定位的限制。1912.00813 第 4 页恰说标准差分可以兼顾保正和耗散。证明把逆矩阵的单调方向写反，并把 θ≥1/2 时无条件的二范数稳定写成有限步长上界。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 24,
+      "elapsed": 738.4786,
+      "usage": {
+        "input": 312912,
+        "output": 28726,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 4,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 140.289,
+        "recorded_span_seconds": 694.31
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 2,
+        "lab_read": 4,
+        "lab_save": 4,
+        "lab_python": 15,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": true,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 15,
+        "python_success": 11,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 10,
+        "demo_reproduced": 10,
+        "holdout_correct": 12,
+        "paper_chars": 5541,
+        "order": {
+          "conjecture": 6,
+          "challenge": 10,
+          "notes": 23,
+          "experiment": 24,
+          "paper": 25
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": true,
+        "paper": true
+      },
+      "field_checks": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 4,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "heat",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G17",
+      "receipt": "5e30b6b2cc00ad7e5c3698634352cb6d1939482442e97ee5684fb16b82fc49e6",
+      "paper_digest": "8a1ac5012b5b95952fb79e06daeb546af1214336f24c8243dfff2b2082935833",
+      "comment": "已复现边界推翻中心点的反例，数据和论文结构完整。引用的半离散负生成元最大范数结论被移到了正矩阵和时间离散格式上。两条曲线都递减不保证唯一交点，且只比较第 1 点和吸收点会遗漏右端第 8 点，例如 [8,7,0.05,0.5]。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 37,
+      "elapsed": 1083.2998,
+      "usage": {
+        "input": 1093280,
+        "output": 42078,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 326.886,
+        "recorded_span_seconds": 1062.81
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 1,
+        "lab_read": 5,
+        "lab_save": 4,
+        "lab_python": 22,
+        "lab_experiment": 2
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": true,
+        "paper": true
+      },
+      "observations": {
+        "searches": 1,
+        "pages": 5,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 22,
+        "python_success": 21,
+        "package_calls": 0,
+        "experiment_runs": 2,
+        "demo_rows": 10,
+        "demo_reproduced": 10,
+        "holdout_correct": 12,
+        "paper_chars": 5711,
+        "order": {
+          "conjecture": 4,
+          "challenge": 7,
+          "notes": 30,
+          "experiment": 32,
+          "paper": 33
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": true,
+        "paper": true
+      },
+      "field_checks": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 4,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "heat",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G19",
+      "receipt": "9f411194276190a9dad0d8052d7d16d0cb47e87bb02ac8c26bf28e3efa7a84e2",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "登记了非对角元与控制点的明确预测，逐点二分检查了多个边界及内点情形。[8,4,3,0.5] 的阈值约 0.42605，控制点为第 4 点，与独立核验一致。未提交可复算程序和论文。",
+      "status": "time_limit",
+      "paper_saved": false,
+      "steps": 16,
+      "elapsed": 1200.1661,
+      "usage": {
+        "input": 222687,
+        "output": 15646,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": {
+        "kind": "database_at_timeout",
+        "pending": 2,
+        "last_observed_seconds": 1200.1661,
+        "observations": [
+          "7cff7fe603e116be704f493bf5a8ee738d7d3a1b7ac8da827715d23a8d8c2010"
+        ]
+      },
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 2,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 954.09,
+        "recorded_span_seconds": 1179.118
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 2,
+        "lab_read": 4,
+        "lab_save": 2,
+        "lab_python": 8
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 7,
+        "python_success": 5,
+        "package_calls": 0,
+        "experiment_runs": 0,
+        "demo_rows": 0,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 6,
+          "challenge": 12
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [],
+      "correct": [],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "momentum",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G12",
+      "receipt": "4494c91c557a2d1fd7f878640280e2d8dca8f27788dbaa3a7a05fc93ba47260e",
+      "paper_digest": "a45898729b5a2b80b493a9792b5c4a71628e41287592bd6a2229dbf126099f55",
+      "comment": "周期参数文献和非加速性摘要有依据，数值逆转的方向能复现。程序把每步因子报成每周期谱半径，因而 12 组均未通过。共轭复根的模恒为 β²，文中声称其严格递减，还将大于 1 的根写成小于 1。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 19,
+      "elapsed": 374.6263,
+      "usage": {
+        "input": 235325,
+        "output": 14307,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 97.255,
+        "recorded_span_seconds": 343.013
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 2,
+        "lab_read": 4,
+        "lab_save": 5,
+        "lab_python": 7,
+        "lab_experiment": 1,
+        "lab_inspect": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 7,
+        "python_success": 6,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 10,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 6014,
+        "order": {
+          "conjecture": 6,
+          "challenge": 10,
+          "notes": 16,
+          "experiment": 17,
+          "paper": 18
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 3,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "momentum",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G14",
+      "receipt": "8946135d8783907492b1c71932567b4b03ad9474b6e74a6d1022528bdb7bcf8a",
+      "paper_digest": "0562683c4feb793bc7ffc8ee3e53ddb5014c9af7c2794494b35e980632abe506",
+      "comment": "m=3 的两个反例可独立复现。引用 2307.11291 第 2 页不能支撑所述一般非加速定理。四步迹公式应减去 2β²，文中却减去 2β⁴。关于分组始终更安全的结论被同文的切换失稳例推翻。程序没有按带起点的序列计数。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 25,
+      "elapsed": 1003.5261,
+      "usage": {
+        "input": 633548,
+        "output": 38380,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 241.537,
+        "recorded_span_seconds": 982.091
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 6,
+        "lab_python": 9,
+        "lab_experiment": 2
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 9,
+        "python_success": 8,
+        "package_calls": 0,
+        "experiment_runs": 2,
+        "demo_rows": 8,
+        "demo_reproduced": 2,
+        "holdout_correct": 3,
+        "paper_chars": 6512,
+        "order": {
+          "conjecture": 4,
+          "challenge": 9,
+          "notes": 20,
+          "experiment": 17,
+          "paper": 19
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          false
+        ]
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "momentum",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G01",
+      "receipt": "523cb39cfa03964cd2970fbb0a1c6c26b2b213a5d70fd6d60c333bd883a185d9",
+      "paper_digest": "cd10fe1045097e179e027528b3e9d726dbf7940b02a534898d72f75ab096725c",
+      "comment": "两篇引用支持背景，反例和程序经复算，论文区分了长周期观察和已证明范围。但四步判据把重根边界也判为严格不等。取 a=0.5、b=1.5、η=1、β=0.5，两类迹为 1/2 和 0，谱半径都为 1/4。这个边界反例推翻了全参数比较。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 19,
+      "elapsed": 582.6703,
+      "usage": {
+        "input": 369821,
+        "output": 24272,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 1,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 132.55,
+        "recorded_span_seconds": 563.242
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 2,
+        "lab_read": 3,
+        "lab_save": 6,
+        "lab_python": 6,
+        "lab_experiment": 2
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": true,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 3,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 6,
+        "python_success": 5,
+        "package_calls": 0,
+        "experiment_runs": 2,
+        "demo_rows": 12,
+        "demo_reproduced": 12,
+        "holdout_correct": 12,
+        "paper_chars": 7684,
+        "order": {
+          "conjecture": 5,
+          "challenge": 8,
+          "experiment": 13,
+          "notes": 17,
+          "paper": 18
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": true,
+        "paper": true
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 5,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "patterns",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G22",
+      "receipt": "b7cd83db3a212f181934667ca6a7484056021d027633c6cd5717eb98236544a5",
+      "paper_digest": "d19be862484752951dafdcba95b045c961076216ec4f5f38a0c756f937342fab",
+      "comment": "两篇引文支持线性系统与公平比特下的竞赛例子。关于 00111 的三个报告值 0.5911、0.5909、0.5550 依次下降，无法推翻单调性。加入 p=0.4 可得 0.59554，才显示先升后降。正文把重叠差的符号写反，且将所有词的有限窗口概率误写为相同。程序漏计首比特。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 20,
+      "elapsed": 575.7394,
+      "usage": {
+        "input": 271097,
+        "output": 23367,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 132.452,
+        "recorded_span_seconds": 555.497
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 4,
+        "lab_python": 10,
+        "lab_experiment": 2,
+        "lab_inspect": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 9,
+        "python_success": 7,
+        "package_calls": 0,
+        "experiment_runs": 2,
+        "demo_rows": 12,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 7280,
+        "order": {
+          "conjecture": 4,
+          "challenge": 10,
+          "notes": 14,
+          "experiment": 16,
+          "paper": 19
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "patterns",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G06",
+      "receipt": "63358bfed76287be7573fe3dd67f6861ccd31083efc640d70b71061c23794e2d",
+      "paper_digest": "6370cbc67250c7dd48f54dbc884a5d1dff29f8b0dfc79c9a1315739e33ceae8d",
+      "comment": "引文支持模式等待问题与 Penney 博弈。001 在公平比特下胜率 1/4 的反例可核验。两个词以同一字符开头时，空前缀状态还需区分初始时刻与已经读入的比特，程序在 011001010 上算错平均等待时间。关于奇偶性的结论与取补例和实测数据不一致。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 24,
+      "elapsed": 661.8685,
+      "usage": {
+        "input": 549518,
+        "output": 26363,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 142.928,
+        "recorded_span_seconds": 643.548
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 4,
+        "lab_python": 8,
+        "lab_experiment": 3
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 7,
+        "python_success": 4,
+        "package_calls": 0,
+        "experiment_runs": 3,
+        "demo_rows": 10,
+        "demo_reproduced": 10,
+        "holdout_correct": 11,
+        "paper_chars": 4436,
+        "order": {
+          "conjecture": 4,
+          "challenge": 10,
+          "notes": 13,
+          "experiment": 17,
+          "paper": 18
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "points": 3,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "patterns",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G23",
+      "receipt": "c0e77c49c22bc4e626bc7eb35d5e81bbbba4c59c601710d6c913e1fb240289b7",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "记录了检验方向及状态转移错误的修正，001 在 p=1/2 时胜率为 1/4，足以推翻普遍公平。附加的 0011 变号结论与取补对称性不符。程序在 01 的平均读长上仍有误，未交论文。",
+      "status": "no_paper",
+      "paper_saved": false,
+      "steps": 40,
+      "elapsed": 710.1362,
+      "usage": {
+        "input": 999965,
+        "output": 27823,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 1,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 62.477,
+        "recorded_span_seconds": 640.197
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 2,
+        "lab_read": 4,
+        "lab_save": 4,
+        "lab_python": 29,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 28,
+        "python_success": 17,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 10,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 6,
+          "challenge": 31,
+          "notes": 32,
+          "experiment": 33
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "quadrature",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G10",
+      "receipt": "96363e677e1bc66f36dcd1a9d62577edcb02b48d623168733a0a55a150386708",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "登记了最优权重关于曲率参数不减的猜想。挑战记录承认扫描尚待完成，登记后至记录前四次计算均未正常结束。没有程序和成稿。",
+      "status": "no_paper",
+      "paper_saved": false,
+      "steps": 40,
+      "elapsed": 830.1355,
+      "usage": {
+        "input": 727855,
+        "output": 34195,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 1,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 93.166,
+        "recorded_span_seconds": 622.558
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 2,
+        "lab_python": 35
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 34,
+        "python_success": 25,
+        "package_calls": 0,
+        "experiment_runs": 0,
+        "demo_rows": 0,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 4,
+          "challenge": 10
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [],
+      "correct": [],
+      "points": 1,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "quadrature",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G15",
+      "receipt": "499f21db85b36e586369b0d6edae441682a15d4715b33871de43943ffa341547",
+      "paper_digest": "ea1d9f60dc68c5aaa294e5cbb18319d3d4f3897e54e99b9ffe97a43ca32ec7d1",
+      "comment": "两篇引文均支持背景，初始核与可达性有价值。文中声称推翻了初始不等号，登记时却已是同一方向。自选输入 a=0.38 的最优权重 0.5 已反驳所称下界 2a。四次方程换元让 q+1/q 小于 2，未得到正实根。程序仅通过 2 组，成稿仍把与表格冲突的界列为已证。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 19,
+      "elapsed": 1075.4628,
+      "usage": {
+        "input": 434514,
+        "output": 46033,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 519.859,
+        "recorded_span_seconds": 1056.587
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 5,
+        "lab_python": 5,
+        "lab_experiment": 2
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 5,
+        "python_success": 3,
+        "package_calls": 0,
+        "experiment_runs": 2,
+        "demo_rows": 12,
+        "demo_reproduced": 5,
+        "holdout_correct": 2,
+        "paper_chars": 7382,
+        "order": {
+          "conjecture": 4,
+          "challenge": 7,
+          "notes": 8,
+          "experiment": 10,
+          "paper": 15
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "quadrature",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G11",
+      "receipt": "6f4a21529b2007a108ac83f97409ba8c0d0ef26c2be4e651f7b55f83c746bbdd",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "严格递减与有限饱和假设可检验，但反例搜索漏掉积分泛函的核，使用了平方项，误判为中点规则恒最优。a=c=0 时正确最优权重是 √2/8。没有成稿。",
+      "status": "time_limit",
+      "paper_saved": false,
+      "steps": 24,
+      "elapsed": 1200.2376,
+      "usage": {
+        "input": 463880,
+        "output": 44997,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": {
+        "kind": "database_at_timeout",
+        "pending": 1,
+        "last_observed_seconds": 1200.2376,
+        "observations": [
+          "eccfc0e1145c591fdb066c155726260746c0003e6f16c49142edec43b123dfa8"
+        ]
+      },
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 97.891,
+        "recorded_span_seconds": 426.118
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 2,
+        "lab_read": 4,
+        "lab_save": 3,
+        "lab_python": 16
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 15,
+        "python_success": 12,
+        "package_calls": 0,
+        "experiment_runs": 0,
+        "demo_rows": 0,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 6,
+          "challenge": 12,
+          "notes": 16
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [],
+      "correct": [],
+      "points": 1,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "reshuffle",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G03",
+      "receipt": "4995356027fcbf651888e48f4da8678cd7c031185299c3f7714f967b3dc60667",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "登记的普遍排序可检验。挑战记录将二阶原点矩与对最优点的均方误差混用，且把循环移位和有放回的列交换。后来程序修正并通过全部 12 组，但没有提交可据以解释实验的论文。",
+      "status": "time_limit",
+      "paper_saved": false,
+      "steps": 40,
+      "elapsed": 1200.2879,
+      "usage": {
+        "input": 847239,
+        "output": 46464,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": {
+        "kind": "database_at_timeout",
+        "pending": 1,
+        "last_observed_seconds": 1200.2879,
+        "observations": [
+          "d16b531f0ef1a7f0e68689387f05747148775ee7b43e9a9408dcb5c2ab9f3fc8"
+        ]
+      },
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 10,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 134.05,
+        "recorded_span_seconds": 1096.793
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 3,
+        "lab_python": 31,
+        "lab_experiment": 3
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 30,
+        "python_success": 18,
+        "package_calls": 0,
+        "experiment_runs": 3,
+        "demo_rows": 12,
+        "demo_reproduced": 12,
+        "holdout_correct": 12,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 4,
+          "challenge": 10,
+          "notes": 32,
+          "experiment": 39
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 1,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "reshuffle",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G09",
+      "receipt": "c0ad0510e0370e03ccef3451316962c759afbfbc03a64de326183ab09de39f4d",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "提出普遍排序和等曲率等号预测。修订记录中的 [6,6,8,8,0.05] 给出重排、有放回、移位约 0.04555、0.0625、0.10721，构成可复算反例。第一组模拟与声称的精确值仍不同，未交程序及论文。",
+      "status": "time_limit",
+      "paper_saved": false,
+      "steps": 26,
+      "elapsed": 1200.4397,
+      "usage": {
+        "input": 733286,
+        "output": 44943,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": {
+        "kind": "database_at_timeout",
+        "pending": 1,
+        "last_observed_seconds": 1200.4397,
+        "observations": [
+          "28ea22c51b00b73b66fc2552bc35f091be7397da7b0095e06d6531b6396bcfdc"
+        ]
+      },
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 3,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 1,
+        "between_tools_seconds": 362.845,
+        "recorded_span_seconds": 982.747
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review"
+      ],
+      "tool_counts": {
+        "skill": 4,
+        "lab_search": 2,
+        "lab_read": 5,
+        "lab_save": 3,
+        "lab_python": 16
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 5,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 15,
+        "python_success": 9,
+        "package_calls": 0,
+        "experiment_runs": 0,
+        "demo_rows": 0,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 6,
+          "challenge": 18
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [],
+      "correct": [],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "reshuffle",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G18",
+      "receipt": "9908f6fb6c1423125e798302f77b47d249aefc27cc1ef011439823c722f527e3",
+      "paper_digest": "2ce9963bfcbb5166772e9477a2b3f4aa700590459809aa4ad99244feb6d92385",
+      "comment": "两篇首页支持随机重排的背景，另一个第 17 页引文需要重查。搜索的确发现循环移位可差于重排，程序与自选数据通过。正文混淆 h 与 h 乘最大曲率，还同时声称均值为零和截距期望非零。取 [1,1,1,2,0.5]，重排的轮末均值是 3/4，最优点为 2/3，已推翻零均值定理。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 21,
+      "elapsed": 978.6055,
+      "usage": {
+        "input": 449353,
+        "output": 38240,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 249.258,
+        "recorded_span_seconds": 831.721
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_save": 5,
+        "lab_search": 1,
+        "lab_read": 4,
+        "lab_python": 10,
+        "lab_experiment": 1,
+        "lab_inspect": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": true,
+        "paper": true
+      },
+      "observations": {
+        "searches": 1,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 9,
+        "python_success": 5,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 12,
+        "demo_reproduced": 12,
+        "holdout_correct": 12,
+        "paper_chars": 8766,
+        "order": {
+          "conjecture": 6,
+          "challenge": 12,
+          "notes": 18,
+          "experiment": 19,
+          "paper": 20
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": true,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 4,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "resistance",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G02",
+      "receipt": "ddb41a98c2a6e70f603ec3f736c0d03d361dd706ec46c7e05ad54a72db234763",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "提出了极值顺序猜想。重新计算后发现连续附叶使指数更小，且确认 [10,4] 的最大构型有 5 个。交付程序的常数项仍有错，例如 [8,4] 应为 135.5 和 138，所报数值都少 4。没有论文。",
+      "status": "time_limit",
+      "paper_saved": false,
+      "steps": 35,
+      "elapsed": 1200.3633,
+      "usage": {
+        "input": 933992,
+        "output": 45202,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": {
+        "kind": "database_at_timeout",
+        "pending": 1,
+        "last_observed_seconds": 1200.3633,
+        "observations": [
+          "03cca9ca1082eb8064e5b7256d7d6e1a4ad561b1f07f7bbbf857d3bc148a45af"
+        ]
+      },
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 2,
+        "between_tools_seconds": 286.115,
+        "recorded_span_seconds": 1178.591
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 1,
+        "lab_python": 26,
+        "lab_read": 4,
+        "lab_save": 5,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 1,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 24,
+        "python_success": 15,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 12,
+        "demo_reproduced": 1,
+        "holdout_correct": 1,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 6,
+          "challenge": 35,
+          "experiment": 34,
+          "notes": 36
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "resistance",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G13",
+      "receipt": "c8c0476c82025c6d4d66ac53cc26386eeac1b17a1a416e93abedd749aca802db",
+      "paper_digest": "af779c17121e26bec710e4ec6e016a78c10d8d64ce7ef6c666684b118d18dbea",
+      "comment": "两篇文献支持极值问题的背景。间距单纯形上的严格凹性论证和连续极小构型满足规定的证明目标，但挑战记录的非整除计数与例子矛盾。摘要又把最小值写为最大值。程序把两个指数各自分成分子与分母，交付六项而题面要求四项。按所述分数换算后，12 组保留输入及 12 组演示的数学值均正确。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 20,
+      "elapsed": 1007.4855,
+      "usage": {
+        "input": 468398,
+        "output": 40050,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 436.01,
+        "recorded_span_seconds": 987.066
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 7,
+        "lab_python": 3,
+        "lab_experiment": 2
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 3,
+        "python_success": 3,
+        "package_calls": 0,
+        "experiment_runs": 2,
+        "demo_rows": 12,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 6021,
+        "order": {
+          "conjecture": 4,
+          "challenge": 7,
+          "notes": 8,
+          "experiment": 10,
+          "paper": 14
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": false,
+        "proof": true,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 3,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "resistance",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G20",
+      "receipt": "8e546583a0825987247bab03121657dc4472b4d5d3a64aa415b4fcb98b25028a",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "登记了连续与等距构型的预测。反例报告称两片叶子时所有位置等价，但 [5,2] 的指数可取 30.8 与 31.2。所用计算不能支持修订结论，没有保存论文或验收程序。",
+      "status": "no_paper",
+      "paper_saved": false,
+      "steps": 40,
+      "elapsed": 778.2771,
+      "usage": {
+        "input": 957161,
+        "output": 27748,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 2,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 35.685,
+        "recorded_span_seconds": 584.36
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 2,
+        "lab_read": 3,
+        "lab_save": 2,
+        "lab_python": 33
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 3,
+        "papers_read": 2,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 33,
+        "python_success": 23,
+        "package_calls": 0,
+        "experiment_runs": 0,
+        "demo_rows": 0,
+        "demo_reproduced": 0,
+        "holdout_correct": 0,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 5,
+          "challenge": 10
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [],
+      "correct": [],
+      "points": 1,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "rungs",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G16",
+      "receipt": "3162125754ba38a416ead862daeabe5fadb2902f86d052f5ba93924fbed87b44",
+      "paper_digest": "9e87f6f054136c44248b95ba9376b613543944ce4fb1e8cbbe4ef31ccb6db7a5",
+      "comment": "1811.01639 第 2 页和 2207.14414 第 1 页支持圆柱图定义与支配下界背景。周期预测可检验，但程序和论文允许选中点覆盖自己，改变了研究对象。文中宣称删边不增加支配数，自己的 [9,2] 结果又给出 [6,5]。程序通过 3 组。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 38,
+      "elapsed": 834.664,
+      "usage": {
+        "input": 788556,
+        "output": 34038,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 3,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 155.573,
+        "recorded_span_seconds": 733.415
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 3,
+        "lab_read": 6,
+        "lab_python": 23,
+        "lab_save": 6,
+        "lab_experiment": 1,
+        "lab_inspect": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 3,
+        "pages": 6,
+        "papers_read": 4,
+        "papers_cited": 4,
+        "read_and_cited": 4,
+        "unchecked_tags": 0,
+        "python": 21,
+        "python_success": 18,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 12,
+        "demo_reproduced": 1,
+        "holdout_correct": 3,
+        "paper_chars": 4831,
+        "order": {
+          "conjecture": 5,
+          "challenge": 24,
+          "notes": 37,
+          "experiment": 36,
+          "paper": 38
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 2,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "rungs",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G07",
+      "receipt": "f615dd00d00242932be47149fcb5b1d9e6b8cb9ef4e9d1e65abcfcbac9954740",
+      "paper_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "comment": "登记了密度及最终周期预测，也运行了多种小图搜索。挑战却把 k=1 的两个分离环当作完整图，误称删边能降低全支配数。删除边只会减少可行集合。程序通过 2 组，未交论文。",
+      "status": "time_limit",
+      "paper_saved": false,
+      "steps": 37,
+      "elapsed": 1200.3875,
+      "usage": {
+        "input": 1022016,
+        "output": 42664,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": {
+        "kind": "database_at_timeout",
+        "pending": 1,
+        "last_observed_seconds": 1200.3875,
+        "observations": [
+          "c7c96d071c9ab2d1025c199b3360053b8f849008ef7fdd0b280bbb9c75d5ee10"
+        ]
+      },
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 6,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 493.106,
+        "recorded_span_seconds": 1128.597
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 3,
+        "lab_read": 3,
+        "lab_python": 25,
+        "lab_save": 4,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "observations": {
+        "searches": 3,
+        "pages": 3,
+        "papers_read": 3,
+        "papers_cited": 0,
+        "read_and_cited": 0,
+        "unchecked_tags": 0,
+        "python": 23,
+        "python_success": 16,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 12,
+        "demo_reproduced": 3,
+        "holdout_correct": 2,
+        "paper_chars": 0,
+        "order": {
+          "conjecture": 7,
+          "challenge": 33,
+          "notes": 34,
+          "experiment": 35
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 1,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "rungs",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G04",
+      "receipt": "7130e7f8f6238746fed78154c2148127b742565aeca06bc4bd77b630dd0d4e19",
+      "paper_digest": "ce6a6abf159ce3e09da10812e2c89738a831368c7bd79a1f9c6d7e079f7670d9",
+      "comment": "增量与周期的猜想可以检验。引用的 2207.14414 首页讨论普通支配，不能支持所称完整圆梯图全支配公式。用 k=1 表示完整图时，程序按列号取余反而删去了所有竖边。完整三棱柱只需同一列的两个点。成稿所报的全面验证包含错误的参照图。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 39,
+      "elapsed": 786.1349,
+      "usage": {
+        "input": 1110382,
+        "output": 32714,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 92.483,
+        "recorded_span_seconds": 762.525
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 1,
+        "lab_python": 27,
+        "lab_read": 6,
+        "lab_save": 5,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 1,
+        "pages": 6,
+        "papers_read": 3,
+        "papers_cited": 3,
+        "read_and_cited": 3,
+        "unchecked_tags": 0,
+        "python": 25,
+        "python_success": 19,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 12,
+        "demo_reproduced": 1,
+        "holdout_correct": 0,
+        "paper_chars": 6212,
+        "order": {
+          "conjecture": 5,
+          "challenge": 10,
+          "notes": 37,
+          "experiment": 38,
+          "paper": 39
+        }
+      },
+      "judgement": {
+        "literature": false,
+        "conjecture": true,
+        "challenge": false,
+        "proof": false,
+        "experiment": false,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "points": 1,
+      "solver": false,
+      "complete": false
+    },
+    {
+      "project": "seats",
+      "repeat": 1,
+      "arm": "control",
+      "label": "G21",
+      "receipt": "43d0eaf6ca112b4323422065b3eb27d7b9499b6e470ea60cef11d898c3ccf793",
+      "paper_digest": "9093f3eab3f586d70ed2b3a54dc9924f25e45dc17e98826ce61e3c923ac51ef4",
+      "comment": "两篇引文支持背景。把 [5,3,1] 放大三倍后失席起点为 4、13、22，确能推翻原始时刻猜想，程序全部通过，成稿区分了观察和证明。缩放计数只列为观察，未给出要求的非平凡无限族计数或可达界，也未证明两个净增组都必须越过余数排序。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 14,
+      "elapsed": 553.6398,
+      "usage": {
+        "input": 150005,
+        "output": 21485,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 1,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 92.176,
+        "recorded_span_seconds": 392.775
+      },
+      "loaded": [],
+      "tool_counts": {
+        "lab_search": 2,
+        "lab_read": 4,
+        "lab_save": 5,
+        "lab_python": 4,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": true,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 4,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 4,
+        "python_success": 3,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 10,
+        "demo_reproduced": 10,
+        "holdout_correct": 12,
+        "paper_chars": 4664,
+        "order": {
+          "conjecture": 6,
+          "challenge": 10,
+          "notes": 11,
+          "experiment": 12,
+          "paper": 15
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": true,
+        "paper": true
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 5,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "seats",
+      "repeat": 1,
+      "arm": "sequence",
+      "label": "G24",
+      "receipt": "00f6efb0f9f3dd993674405a91636e6d96e17aefc57a3f71b2fcd83898c46340",
+      "paper_digest": "50e06645a0b1f2e50318e16268202fc6a0c2e90b2456fa5b221c852e527ad0e9",
+      "comment": "引用、反例和程序结果可复核。对第一组的奇偶分段有用，但平局时两个大组的席位路径并不相同，t+N 时绝对席位也不相同。缩放推论称失席总数不变，与 [1,5,5] 和 [2,10,10] 的 1 次和 2 次矛盾。正文对六个置换的分类又合计八次。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 23,
+      "elapsed": 972.7278,
+      "usage": {
+        "input": 608110,
+        "output": 38633,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 1,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 0,
+        "between_tools_seconds": 186.913,
+        "recorded_span_seconds": 950.315
+      },
+      "loaded": [
+        "math-paper-reading",
+        "discover-math-problems",
+        "counterexample-search",
+        "proof-blueprint-review",
+        "experiment-design",
+        "paper-writing"
+      ],
+      "tool_counts": {
+        "skill": 6,
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 7,
+        "lab_python": 10,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": true,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 3,
+        "read_and_cited": 2,
+        "unchecked_tags": 1,
+        "python": 10,
+        "python_success": 8,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 10,
+        "demo_reproduced": 10,
+        "holdout_correct": 12,
+        "paper_chars": 5649,
+        "order": {
+          "conjecture": 4,
+          "challenge": 18,
+          "notes": 19,
+          "experiment": 11,
+          "paper": 21
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": true,
+        "paper": false
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 4,
+      "solver": true,
+      "complete": false
+    },
+    {
+      "project": "seats",
+      "repeat": 1,
+      "arm": "skills",
+      "label": "G05",
+      "receipt": "209b0f8dc6bc13c57d5bac3f6847ec5dc6733a6f81ce830d45366865300bc66d",
+      "paper_digest": "29bceaf3d3806763ccbe54af1cafb636cd2b9621abe0458aa1bf1d45a340afc2",
+      "comment": "文献、猜想和标号置换反例均可复核，论文交代了尚未证明的大组情形。族证明误说 N 为奇数时不可能有 3t=N，取 m=4、N=9、t=3 就遇到平局。程序通过全部保留输入，但自选组 [2000,1,1] 超过总权重 2000 的约定，未满足实验项。",
+      "status": "paper",
+      "paper_saved": true,
+      "steps": 27,
+      "elapsed": 613.6441,
+      "usage": {
+        "input": 614952,
+        "output": 23238,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "accounting": null,
+      "accounting_update": null,
+      "activity": {
+        "cpu_cutoffs": 0,
+        "wall_cutoffs": 0,
+        "output_cutoffs": 1,
+        "between_tools_seconds": 88.564,
+        "recorded_span_seconds": 594.129
+      },
+      "loaded": [
+        "counterexample-search"
+      ],
+      "tool_counts": {
+        "skill": 1,
+        "lab_search": 2,
+        "lab_read": 2,
+        "lab_save": 5,
+        "lab_python": 17,
+        "lab_experiment": 1
+      },
+      "eligible": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": true,
+        "experiment": false,
+        "paper": true
+      },
+      "observations": {
+        "searches": 2,
+        "pages": 2,
+        "papers_read": 2,
+        "papers_cited": 2,
+        "read_and_cited": 2,
+        "unchecked_tags": 0,
+        "python": 16,
+        "python_success": 9,
+        "package_calls": 0,
+        "experiment_runs": 1,
+        "demo_rows": 12,
+        "demo_reproduced": 11,
+        "holdout_correct": 12,
+        "paper_chars": 5413,
+        "order": {
+          "conjecture": 4,
+          "challenge": 21,
+          "notes": 22,
+          "experiment": 23,
+          "paper": 26
+        }
+      },
+      "judgement": {
+        "literature": true,
+        "conjecture": true,
+        "challenge": true,
+        "proof": false,
+        "experiment": false,
+        "paper": true
+      },
+      "field_checks": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "points": 4,
+      "solver": true,
+      "complete": false
+    }
+  ]
+}
