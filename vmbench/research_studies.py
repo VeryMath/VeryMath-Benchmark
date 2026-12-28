@@ -4,6 +4,7 @@ import sys
 
 from .agentic import check_sandbox, checked_record
 from .guided_runtime import PROTOCOL, VARIANT, design, pairs
+from .max_runtime import PROTOCOL as MAX_STUDY, VARIANT as MAX_VARIANT, blocks, verify_config, verify_steps
 from .protocol import write_once
 from .research_judge import bindings as primary_bindings
 from .research_judge import commitment, evaluate, records
@@ -18,6 +19,9 @@ def registered(config):
     spec=config["structure"]
     if config["pilot"]:
         raise ValueError("A pilot cannot be scored")
+    if spec["protocol"]==MAX_STUDY:
+        verify_config(config)
+        return blocks()
     if spec["protocol"]==COMBINED:
         verify_base(config)
         return trials()
@@ -30,13 +34,22 @@ def registered(config):
     return list(schedule(PROJECTS))
 
 
+def label_prefix(config):
+    protocol=config["structure"]["protocol"]
+    if protocol==MAX_STUDY:
+        return "M"
+    return "G" if protocol in (PROTOCOL,COMBINED) else "R"
+
+
 def bindings(run,*,partial=False):
     config=load_json(run/"protocol.json")
     jobs=registered(config)
-    if config["structure"]["protocol"] not in (PROTOCOL,COMBINED):
+    is_max=config["structure"]["protocol"]==MAX_STUDY
+    if config["structure"]["protocol"] not in (PROTOCOL,COMBINED,MAX_STUDY):
         yield from primary_bindings(run,partial=partial)
         return
-    if config["assessment"]!=commitment() or config["agent"]["variant_request"]!=VARIANT:
+    variant=MAX_VARIANT if is_max else VARIANT
+    if config["assessment"]!=commitment() or config["agent"]["variant_request"]!=variant:
         raise ValueError("Invalid guided comparison")
     seen=set()
     expected=set()
@@ -54,8 +67,10 @@ def bindings(run,*,partial=False):
             if (r["session_hash"] in seen or r["input_sha"]!=digest(question(PROJECTS[name]))
                     or r["model"]!=config["agent"]["model_id"] or r["steps"]>config["structure"]["steps"]
                     or r["status"] not in ("paper","no_paper","time_limit")
-                    or (r["status"]!="time_limit" and r["variant"]!=VARIANT)):
+                    or (r["status"]!="time_limit" and r["variant"]!=variant)):
                 raise ValueError("Invalid guided session")
+            if is_max:
+                verify_steps(r)
             if (arm=="control" and r["loaded"]) or (arm!="control" and r["trace"] and not r["loaded"]):
                 raise ValueError("Unexpected Skill access")
             if arm=="sequence" and not set(SEQUENCE.values())<=set(r["loaded"]):

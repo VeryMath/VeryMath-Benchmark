@@ -16,7 +16,7 @@ from .research_judge import KEYS, RUBRIC, artifacts, records
 from .research_oracles import CHECKS, PROJECTS
 from .research_review import prepare_ids, saved_text
 from .research_runtime import ARMS
-from .research_studies import PROTOCOL, COMBINED, SEQUENCE, bindings, registered
+from .research_studies import MAX_STUDY, SEQUENCE, bindings, label_prefix, registered, verify_steps
 from .suite import ROOT, digest, load_json
 
 
@@ -94,6 +94,8 @@ def expose(run,review):
                      "correct":[d["correct"] for d in grade["hidden"]],"points":sum(decisions_by_key.values()),
                      "solver":values["holdout_correct"]==12,
                      "complete":status=="paper" and all(decisions_by_key.values())})
+        if config["structure"]["protocol"]==MAX_STUDY:
+            rows[-1].update({k:r[k] for k in ("variant","step_ledger","budget")})
     failures=[load_json(p)["result"]["diagnostic"] for p in sorted((run/"interrupted").glob("*/*.json"))]
     return {"configuration":config,"accounting_update":update,"review_digest":digest(decisions),
             "interruptions":failures,"rows":sorted(rows,key=lambda v:(v["project"],v["repeat"],v["arm"]))}
@@ -121,11 +123,13 @@ def verify_rows(data):
         raise ValueError("Incomplete paired projects")
     if len({r["receipt"] for r in rows})!=len(cases):
         raise ValueError("Repeated receipt")
-    prefix="G" if cfg["structure"]["protocol"] in (PROTOCOL,COMBINED) else "R"
+    prefix=label_prefix(cfg)
     if {r["label"] for r in rows}!={f"{prefix}{i:02}" for i in range(1,len(rows)+1)}:
         raise ValueError("Invalid blind identifiers")
     decisions={}
     for r in rows:
+        if cfg["structure"]["protocol"]==MAX_STUDY:
+            verify_steps(r)
         marks,eligible,obs=r["judgement"],r["eligible"],r["observations"]
         if r["accounting_update"] is not None and (not update or r["accounting_update"]!=digest(update)):
             raise ValueError("Unrecognized recorder")

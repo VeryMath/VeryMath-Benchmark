@@ -3,7 +3,7 @@ name: Benchmark checks
 on:
   pull_request:
   push:
-    branches: [main, feature/paired-skill-evaluation, feature/opencode-glm-evaluation, feature/end-to-end-math-research]
+    branches: [main, feature/paired-skill-evaluation, feature/opencode-glm-evaluation, feature/end-to-end-math-research, feature/glm-max-research]
 
 permissions:
   contents: read
