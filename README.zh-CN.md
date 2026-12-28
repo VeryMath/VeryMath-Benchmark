@@ -4,13 +4,19 @@
 
 [项目规程](docs/research.zh-CN.md) · [八个项目题面](research/projects.json) · [文献来源](research/library.json) · [六项评审要求](research/rubric.json) · [独立数学核验](docs/research-math.zh-CN.md)
 
+[主试验结果](results/opencode-research-v1/README.zh-CN.md) · [32 份匿名评审](results/opencode-research-v1/reviews.zh-CN.csv) · [分项目表现](results/opencode-research-v1/projects.zh-CN.csv) · [程序输出核验](results/opencode-research-v1/fields.zh-CN.csv)
+
+自由安排研究的 16 对会话中，无 Skill 组保存了 4 篇论文，自选并加载 VeryMath 组保存了 6 篇。分别有 1 份和 3 份程序通过全部保留输入。两组均未有一次六项同时通过。每次平均通过项数的组间差值为 +0.125，按项目重抽的 95% 区间为 −0.50 到 +0.75。自选组有 15 次只加载了反例搜索，1 次只加载了例子构造。不能据此推断每个方法都能改善研究。
+
 同一个 Agent 在独立工作区检索论文、按页查证、自行提出猜想、编写反例搜索、修订论断、证明一般结果、提交可重复调用的实验程序并完成论文。每个项目各运行两轮，每轮比较无 Skill 与自行选取并加载 VeryMath 的条件。两组均可查阅相同的 36 篇论文，使用相同的 Python 环境，每个会话有 40 个模型步骤和 20 分钟。
 
 主要成绩要求一份研究工作在文献、猜想、反例搜索、证明、实验和论文六项中全部通过。程序在独立环境逐例执行，论证和引用另行评阅。相同项目的两轮重复以及同一程序的测试输入不增加独立项目数。
 
-[OpenCode 多轮评测规程](docs/opencode.zh-CN.md) · [七个方法的程序交付题](extensions/agent_programs.json)
+另见[带进度提示的配对](docs/research-guided.zh-CN.md)与[六个指定方法对照](docs/research-sequence.zh-CN.md)。
 
 ## OpenCode 与 GLM 的多轮评测
+
+[OpenCode 多轮评测规程](docs/opencode.zh-CN.md) · [七个方法的程序交付题](extensions/agent_programs.json)
 
 [完整分析](results/opencode-glm-5.3-flash/README.zh-CN.md) · [52 个 Skill 的成绩、调用与程序验收总表](results/opencode-glm-5.3-flash/overview.zh-CN.csv) · [逐题工具记录](results/opencode-glm-5.3-flash/tasks.zh-CN.csv)
 

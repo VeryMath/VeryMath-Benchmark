@@ -10,7 +10,7 @@ from .protocol import write_once
 from .research_judge import KEYS, RUBRIC, artifacts, records
 from .research_oracles import CHECKS, PROJECTS
 from .research_runtime import INDEX
-from .research_studies import PROTOCOL, bindings, registered
+from .research_studies import PROTOCOL, COMBINED, bindings, registered
 from .research_tools import Corpus, cite_ids
 from .suite import ROOT, digest, load_json
 
@@ -31,7 +31,7 @@ def prepare_ids(run,out):
     config=load_json(run/"protocol.json")
     protocol=digest(config)
     jobs=[list(job) for pair in registered(config) for job in pair]
-    prefix="G" if config["structure"]["protocol"]==PROTOCOL else "R"
+    prefix="G" if config["structure"]["protocol"] in (PROTOCOL,COMBINED) else "R"
     if not path.exists():
         secrets.SystemRandom().shuffle(jobs)
         write_once(path,{"protocol":protocol,"ids":{f"{prefix}{i:02}":j for i,j in enumerate(jobs,1)}})

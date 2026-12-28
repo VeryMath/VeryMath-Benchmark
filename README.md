@@ -4,6 +4,17 @@
 
 [Research protocol](docs/research.md) · [Eight research questions](research/projects.json) · [Source library](research/library.json) · [Rubric](research/rubric.json) · [Independent mathematical checks](docs/research-math.zh-CN.md)
 
+[Main findings in Chinese](results/opencode-research-v1/README.zh-CN.md) · [Per-project scores](results/opencode-research-v1/projects.zh-CN.csv) · [Blind reviews](results/opencode-research-v1/reviews.zh-CN.csv) · [Program output fields](results/opencode-research-v1/fields.zh-CN.csv)
+
+In 16 matched pairs, control produced 4 manuscripts and the VeryMath condition
+produced 6. One control program and three VeryMath programs passed all 12
+held-out inputs per project. Neither condition passed all six research criteria
+in a session. The difference in mean criteria passed was +0.125 out of six
+(project bootstrap 95% interval −0.50 to +0.75). Fifteen of the 16 VeryMath
+sessions loaded only the counterexample search method and one loaded only
+the example construction method. The study cannot identify the effect of
+every package in the library.
+
 Each project gives the same agent a fixed full-text library, a notebook,
 an isolated Python interpreter and a manuscript submission tool. The researcher
 must search the literature, register a conjecture, seek counterexamples, develop
@@ -12,6 +23,9 @@ pairs a control with a session that chooses and loads VeryMath methods.
 Both receive 40 steps and 20 minutes. All six criteria must pass in one session.
 Program verification and manuscript review are recorded separately. The unit
 of analysis is a research project.
+
+For the separate follow-ups see [shared progress guidance](docs/research-guided.zh-CN.md)
+and [six prescribed methods](docs/research-sequence.zh-CN.md).
 
 [Multi-turn OpenCode protocol](docs/opencode.md) · [Independent program checks](extensions/agent_programs.json)
 

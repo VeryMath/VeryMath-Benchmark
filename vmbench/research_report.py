@@ -4,6 +4,7 @@ from copy import deepcopy
 import csv
 import io
 from itertools import product
+import math
 from pathlib import Path
 import random
 from statistics import median
@@ -15,13 +16,38 @@ from .research_judge import KEYS, RUBRIC, artifacts, records
 from .research_oracles import CHECKS, PROJECTS
 from .research_review import prepare_ids, saved_text
 from .research_runtime import ARMS
-from .research_studies import PROTOCOL, bindings, registered
+from .research_studies import PROTOCOL, COMBINED, SEQUENCE, bindings, registered
 from .suite import ROOT, digest, load_json
 
 
-LABELS={"control":"无 Skill","skills":"使用 Skill"}
+LABELS={"control":"无 Skill","skills":"使用 Skill","sequence":"指定六项"}
 CRITERIA=dict(zip(KEYS,["文献","猜想","反例搜索","证明","实验","论文"],strict=True))
 METRICS=["complete","points","paper_saved","solver",*KEYS]
+OUTPUT_FIELDS={
+    "momentum":["最小谱半径","最大谱半径","失稳序列数"],
+    "reshuffle":["重排误差","有放回误差","循环移位误差"],
+    "rungs":["删边图全支配数","完整图全支配数"],
+    "resistance":["最小指数","最大指数","最小构型数","最大构型数"],
+    "patterns":["正序胜率","平均读入长度"],
+    "heat":["临界步长","最早失去非负性的最小编号"],
+    "quadrature":["最优权重","最优误差","基准权重误差"],
+    "seats":["第一组失席次数","第二组失席次数","第三组失席次数","首次失席的起始席位数"]}
+
+
+def coordinates(name,trial):
+    labels=OUTPUT_FIELDS[name]
+    if trial["status"]!="returned" or len(trial["got"])!=len(labels):
+        if trial["correct"]:
+            raise ValueError("No matching vector for accepted trial")
+        return [False]*len(labels)
+    pred=trial["got"]
+    expected=trial["expected"]
+    result=[(a==b if i in PROJECTS[name]["integral"] else
+             math.isclose(a,b,rel_tol=RUBRIC["numerics"]["relative"],abs_tol=RUBRIC["numerics"]["absolute"]))
+            for i,(a,b) in enumerate(zip(pred,expected,strict=True))]
+    if all(result)!=trial["correct"]:
+        raise ValueError("Individual fields differ from independent grade")
+    return result
 
 
 def activity(result):
@@ -64,6 +90,7 @@ def expose(run,review):
                      "loaded":r["loaded"],"tool_counts":dict(Counter(
                          t["action"] for t in r["tools"] if t["status"]=="completed")),
                      "eligible":grade["eligible"],"observations":values,"judgement":decisions_by_key,
+                     "field_checks":[coordinates(name,d) for d in grade["hidden"]],
                      "correct":[d["correct"] for d in grade["hidden"]],"points":sum(decisions_by_key.values()),
                      "solver":values["holdout_correct"]==12,
                      "complete":status=="paper" and all(decisions_by_key.values())})
@@ -94,7 +121,7 @@ def verify_rows(data):
         raise ValueError("Incomplete paired projects")
     if len({r["receipt"] for r in rows})!=len(cases):
         raise ValueError("Repeated receipt")
-    prefix="G" if cfg["structure"]["protocol"]==PROTOCOL else "R"
+    prefix="G" if cfg["structure"]["protocol"] in (PROTOCOL,COMBINED) else "R"
     if {r["label"] for r in rows}!={f"{prefix}{i:02}" for i in range(1,len(rows)+1)}:
         raise ValueError("Invalid blind identifiers")
     decisions={}
@@ -117,10 +144,16 @@ def verify_rows(data):
                 or r["paper_saved"]!=bool(obs["paper_chars"]) or r["steps"]>cfg["structure"]["steps"]):
             raise ValueError("Incorrect completion score")
         if (r["arm"]=="control" and (r["loaded"] or obs["package_calls"])) or (
-                r["arm"]=="skills" and r["paper_saved"] and not r["loaded"]):
+                r["arm"]!="control" and r["paper_saved"] and not r["loaded"]):
             raise ValueError("Incorrect method exposure")
+        if (r["arm"]=="sequence" and r["paper_saved"]
+                and not set(SEQUENCE.values())<=set(r["loaded"])):
+            raise ValueError("A submitted paper did not meet the six-method requirement")
         if len(r["correct"]) not in (0,12) or not all(type(v) is bool for v in r["correct"]):
             raise ValueError("Expected independent Boolean checks")
+        if any(len(v)!=len(OUTPUT_FIELDS[r["project"]]) or not all(type(x) is bool for x in v)
+               for v in r["field_checks"]) or [all(v) for v in r["field_checks"]]!=r["correct"]:
+            raise ValueError("Unexpected individual test results")
         if (sum(r["correct"])!=obs["holdout_correct"] or r["solver"]!=(obs["holdout_correct"]==12)
                 or (eligible["experiment"] and (not r["solver"] or obs["demo_rows"]<4 or
                     obs["demo_reproduced"]!=obs["demo_rows"]))):
@@ -186,15 +219,22 @@ def summary(data):
     rows=data["rows"]
     by_key={(r["project"],r["repeat"],r["arm"]):r for r in rows}
     repeats=data["configuration"]["structure"]["repeats"]
-    differences={}
-    for key in METRICS:
-        matrix=np.array([[[value(by_key[p,i,arm],key) for arm in ARMS]
-                           for i in range(1,repeats+1)] for p in sorted(PROJECTS)])
-        differences[key]=contrast(matrix,settings["interval"],samples,signs)
-    return {"projects":n,"sessions":len(rows),"pairs":len(rows)//2,
+    arms=data["configuration"]["structure"]["arms"]
+    def compare(pair):
+        differences={}
+        for key in METRICS:
+            matrix=np.array([[[value(by_key[p,i,arm],key) for arm in pair]
+                               for i in range(1,repeats+1)] for p in sorted(PROJECTS)])
+            differences[key]=contrast(matrix,settings["interval"],samples,signs)
+        return differences
+    stats={"projects":n,"sessions":len(rows),"pairs":n*repeats,
             "interruptions":len(data["interruptions"]),"by_arm":{
-                arm:summarize_group([r for r in rows if r["arm"]==arm]) for arm in ARMS},
-            "contrasts":differences}
+                arm:summarize_group([r for r in rows if r["arm"]==arm]) for arm in arms},
+            "contrasts":compare(ARMS)}
+    if "sequence" in arms:
+        stats["sequence_vs_control"]=compare(("control","sequence"))
+        stats["sequence_vs_skills"]=compare(("skills","sequence"))
+    return stats
 
 
 def assessment_rows(rows):
@@ -218,6 +258,8 @@ def project_rows(rows):
         data={"项目编号":name,"研究项目":PROJECTS[name]["title"]}
         for arm,label in LABELS.items():
             sample=[r for r in rows if r["arm"]==arm and r["project"]==name]
+            if not sample:
+                continue
             group=summarize_group(sample)
             vals=group["totals"]
             data[label+"完整通过次数"]=vals["complete"]
@@ -227,7 +269,20 @@ def project_rows(rows):
             data[label+"评审记录"]=" ".join(r["label"] for r in sample)
         data["完整通过次数变化"]=data["使用 Skill完整通过次数"]-data["无 Skill完整通过次数"]
         data["平均通过项数变化"]=data["使用 Skill平均通过项数"]-data["无 Skill平均通过项数"]
+        if "指定六项平均通过项数" in data:
+            data["指定相对无方法平均变化"]=data["指定六项平均通过项数"]-data["无 Skill平均通过项数"]
+            data["指定相对自选平均变化"]=data["指定六项平均通过项数"]-data["使用 Skill平均通过项数"]
         yield data
+
+
+def field_rows(rows):
+    for row in rows:
+        key=row["project"]
+        for i,field in enumerate(OUTPUT_FIELDS[key]):
+            yield {"研究项目":PROJECTS[key]["title"],"评审编号":row["label"],"轮次":row["repeat"],
+                   "条件":LABELS[row["arm"]],"字段":field,
+                   "正确数":sum(v[i] for v in row["field_checks"]) if row["field_checks"] else "无程序",
+                   "实际检查数":len(row["field_checks"]),"预设检查数":len(CHECKS[key])}
 
 
 def write_table(path,records,verify):
@@ -252,6 +307,7 @@ def check(out,verify=True):
         raise ValueError("Public totals changed")
     write_table(out/"projects.zh-CN.csv",project_rows(records["rows"]),verify)
     write_table(out/"reviews.zh-CN.csv",assessment_rows(records["rows"]),verify)
+    write_table(out/"fields.zh-CN.csv",field_rows(records["rows"]),verify)
     print("Verified",stats["projects"],"projects",stats["sessions"],"sessions")
     for arm,row in stats["by_arm"].items():
         print(arm,row["totals"])

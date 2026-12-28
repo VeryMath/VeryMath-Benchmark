@@ -73,7 +73,7 @@ def export(run,review,public,out):
         "每篇文章请先查看评审记录。程序仅以文本形式提供，请勿在日常工作目录直接运行。"
         "本次复算使用独立受限环境。检索页码以 PDF 从 1 开始计数。"
         "原稿之后的文献链接由评测程序根据正文标记附加。",
-        "[逐项目汇总](projects.zh-CN.csv) · [逐份评审](reviews.zh-CN.csv)",
+        "[逐项目汇总](projects.zh-CN.csv) · [逐份评审](reviews.zh-CN.csv) · [各输出字段复算](fields.zh-CN.csv)",
         "| 项目 | 轮次 | 条件 | 通过项 | 保留输入 | 材料 |\n|---|---:|---|---:|---:|---|"]
     lines=[]
     for binding,r,receipt in bindings(run):
@@ -128,7 +128,7 @@ def export(run,review,public,out):
         notes+=["## 查阅记录","\n".join(searches) or "无查阅记录。"]
         saved_text(directory/"README.md","\n\n".join(notes)+"\n")
     saved_text(out/"README.md","\n\n".join(manuscript)+"\n"+"\n".join(sorted(lines))+"\n")
-    for file in ("reviews.zh-CN.csv","projects.zh-CN.csv"):
+    for file in ("reviews.zh-CN.csv","projects.zh-CN.csv","fields.zh-CN.csv"):
         saved_text(out/file,(public/file).read_text(encoding="utf-8"))
     write_once(out/"summary.json",load_json(public/"summary.json"))
     archive(out)

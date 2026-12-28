@@ -1,0 +1,356 @@
+{
+  "projects": 8,
+  "sessions": 32,
+  "pairs": 16,
+  "interruptions": 0,
+  "by_arm": {
+    "control": {
+      "n": 16,
+      "totals": {
+        "complete": 0,
+        "points": 25,
+        "paper_saved": 4,
+        "solver": 1,
+        "literature": 4,
+        "conjecture": 13,
+        "challenge": 6,
+        "proof": 0,
+        "experiment": 1,
+        "paper": 1
+      },
+      "eligible": {
+        "literature": 4,
+        "conjecture": 13,
+        "challenge": 8,
+        "proof": 4,
+        "experiment": 1,
+        "paper": 4
+      },
+      "status": {
+        "time_limit": 9,
+        "paper": 4,
+        "no_paper": 3
+      },
+      "usage": {
+        "input": 5880000,
+        "output": 521565,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "tools": {
+        "lab_search": 29,
+        "lab_read": 38,
+        "lab_python": 311,
+        "lab_save": 33,
+        "lab_experiment": 6,
+        "lab_inspect": 1
+      },
+      "steps": 389,
+      "median_steps": 22.0,
+      "partial_usage_records": 9,
+      "seconds": 16500.333,
+      "median_seconds": 1200.065,
+      "loaded": {},
+      "any_load": 0,
+      "observations": {
+        "searches": 29,
+        "pages": 38,
+        "papers_read": 32,
+        "papers_cited": 9,
+        "read_and_cited": 9,
+        "unchecked_tags": 0,
+        "python": 311,
+        "python_success": 242,
+        "package_calls": 0,
+        "experiment_runs": 6,
+        "demo_rows": 56,
+        "demo_reproduced": 19,
+        "holdout_correct": 21,
+        "paper_chars": 25755
+      }
+    },
+    "skills": {
+      "n": 16,
+      "totals": {
+        "complete": 0,
+        "points": 27,
+        "paper_saved": 6,
+        "solver": 3,
+        "literature": 3,
+        "conjecture": 14,
+        "challenge": 5,
+        "proof": 1,
+        "experiment": 3,
+        "paper": 1
+      },
+      "eligible": {
+        "literature": 5,
+        "conjecture": 14,
+        "challenge": 7,
+        "proof": 6,
+        "experiment": 3,
+        "paper": 6
+      },
+      "status": {
+        "time_limit": 6,
+        "paper": 6,
+        "no_paper": 4
+      },
+      "usage": {
+        "input": 9518390,
+        "output": 448414,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "tools": {
+        "skill": 16,
+        "lab_python": 352,
+        "lab_save": 39,
+        "lab_search": 20,
+        "lab_read": 34,
+        "lab_experiment": 7,
+        "lab_inspect": 1
+      },
+      "steps": 459,
+      "median_steps": 33.0,
+      "partial_usage_records": 6,
+      "seconds": 15788.735,
+      "median_seconds": 971.819,
+      "loaded": {
+        "counterexample-search": 15,
+        "example-lab": 1
+      },
+      "any_load": 16,
+      "observations": {
+        "searches": 20,
+        "pages": 34,
+        "papers_read": 26,
+        "papers_cited": 12,
+        "read_and_cited": 12,
+        "unchecked_tags": 0,
+        "python": 352,
+        "python_success": 260,
+        "package_calls": 0,
+        "experiment_runs": 7,
+        "demo_rows": 68,
+        "demo_reproduced": 52,
+        "holdout_correct": 52,
+        "paper_chars": 33022
+      }
+    }
+  },
+  "contrasts": {
+    "complete": {
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "two_sided": 1.0,
+      "pairs_up": 0,
+      "pairs_down": 0,
+      "ties": 16,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.0,
+        "patterns": 0.0,
+        "quadrature": 0.0,
+        "reshuffle": 0.0,
+        "resistance": 0.0,
+        "rungs": 0.0,
+        "seats": 0.0
+      }
+    },
+    "points": {
+      "difference": 0.125,
+      "interval": [
+        -0.5,
+        0.75
+      ],
+      "two_sided": 0.84375,
+      "pairs_up": 4,
+      "pairs_down": 6,
+      "ties": 6,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": -1.0,
+        "patterns": 1.5,
+        "quadrature": 0.5,
+        "reshuffle": 0.0,
+        "resistance": -1.0,
+        "rungs": -0.5,
+        "seats": 1.5
+      }
+    },
+    "paper_saved": {
+      "difference": 0.125,
+      "interval": [
+        -0.125,
+        0.3125
+      ],
+      "two_sided": 0.625,
+      "pairs_up": 3,
+      "pairs_down": 1,
+      "ties": 12,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.0,
+        "patterns": 0.5,
+        "quadrature": 0.0,
+        "reshuffle": 0.5,
+        "resistance": 0.0,
+        "rungs": -0.5,
+        "seats": 0.5
+      }
+    },
+    "solver": {
+      "difference": 0.125,
+      "interval": [
+        -0.125,
+        0.3125
+      ],
+      "two_sided": 0.625,
+      "pairs_up": 3,
+      "pairs_down": 1,
+      "ties": 12,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.5,
+        "patterns": 0.5,
+        "quadrature": 0.0,
+        "reshuffle": 0.0,
+        "resistance": -0.5,
+        "rungs": 0.0,
+        "seats": 0.5
+      }
+    },
+    "literature": {
+      "difference": -0.0625,
+      "interval": [
+        -0.4375,
+        0.3125
+      ],
+      "two_sided": 1.0,
+      "pairs_up": 3,
+      "pairs_down": 4,
+      "ties": 9,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": -1.0,
+        "patterns": 0.5,
+        "quadrature": 0.0,
+        "reshuffle": 0.5,
+        "resistance": -0.5,
+        "rungs": -0.5,
+        "seats": 0.5
+      }
+    },
+    "conjecture": {
+      "difference": 0.0625,
+      "interval": [
+        0.0,
+        0.1875
+      ],
+      "two_sided": 1.0,
+      "pairs_up": 2,
+      "pairs_down": 1,
+      "ties": 13,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.0,
+        "patterns": 0.0,
+        "quadrature": 0.5,
+        "reshuffle": 0.0,
+        "resistance": 0.0,
+        "rungs": 0.0,
+        "seats": 0.0
+      }
+    },
+    "challenge": {
+      "difference": -0.0625,
+      "interval": [
+        -0.1875,
+        0.0
+      ],
+      "two_sided": 1.0,
+      "pairs_up": 1,
+      "pairs_down": 2,
+      "ties": 13,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.0,
+        "patterns": 0.0,
+        "quadrature": 0.0,
+        "reshuffle": -0.5,
+        "resistance": 0.0,
+        "rungs": 0.0,
+        "seats": 0.0
+      }
+    },
+    "proof": {
+      "difference": 0.0625,
+      "interval": [
+        0.0,
+        0.1875
+      ],
+      "two_sided": 1.0,
+      "pairs_up": 1,
+      "pairs_down": 0,
+      "ties": 15,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.0,
+        "patterns": 0.5,
+        "quadrature": 0.0,
+        "reshuffle": 0.0,
+        "resistance": 0.0,
+        "rungs": 0.0,
+        "seats": 0.0
+      }
+    },
+    "experiment": {
+      "difference": 0.125,
+      "interval": [
+        -0.125,
+        0.3125
+      ],
+      "two_sided": 0.625,
+      "pairs_up": 3,
+      "pairs_down": 1,
+      "ties": 12,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": 0.5,
+        "patterns": 0.5,
+        "quadrature": 0.0,
+        "reshuffle": 0.0,
+        "resistance": -0.5,
+        "rungs": 0.0,
+        "seats": 0.5
+      }
+    },
+    "paper": {
+      "difference": 0.0,
+      "interval": [
+        -0.1875,
+        0.1875
+      ],
+      "two_sided": 1.0,
+      "pairs_up": 1,
+      "pairs_down": 1,
+      "ties": 14,
+      "project_changes": {
+        "heat": 0.0,
+        "momentum": -0.5,
+        "patterns": 0.0,
+        "quadrature": 0.0,
+        "reshuffle": 0.0,
+        "resistance": 0.0,
+        "rungs": 0.0,
+        "seats": 0.5
+      }
+    }
+  }
+}

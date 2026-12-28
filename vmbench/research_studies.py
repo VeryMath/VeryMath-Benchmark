@@ -10,6 +10,7 @@ from .research_judge import commitment, evaluate, records
 from .research_oracles import PROJECTS
 from .research_runtime import INDEX, question, schedule, structure, target
 from .research_tools import Corpus
+from .sequence_runtime import PROTOCOL as COMBINED, SEQUENCE, trials, verify_base
 from .suite import ROOT, digest, load_json
 
 
@@ -17,6 +18,9 @@ def registered(config):
     spec=config["structure"]
     if config["pilot"]:
         raise ValueError("A pilot cannot be scored")
+    if spec["protocol"]==COMBINED:
+        verify_base(config)
+        return trials()
     if spec["protocol"]==PROTOCOL:
         if spec!=design():
             raise ValueError("Changed guided comparison")
@@ -29,21 +33,22 @@ def registered(config):
 def bindings(run,*,partial=False):
     config=load_json(run/"protocol.json")
     jobs=registered(config)
-    if config["structure"]["protocol"]!=PROTOCOL:
+    if config["structure"]["protocol"] not in (PROTOCOL,COMBINED):
         yield from primary_bindings(run,partial=partial)
         return
     if config["assessment"]!=commitment() or config["agent"]["variant_request"]!=VARIANT:
         raise ValueError("Invalid guided comparison")
     seen=set()
     expected=set()
-    key=digest(config)
+    base_key=digest(config["paired"]) if "paired" in config else digest(config)
     for group in jobs:
         for name,repeat,arm in group:
             path=target(run,name,repeat,arm)
             expected.add(path)
             if partial and not path.exists():
                 continue
-            binding={"name":name,"repeat":repeat,"arm":arm,"protocol":key}
+            source=digest(config) if arm=="sequence" else base_key
+            binding={"name":name,"repeat":repeat,"arm":arm,"protocol":source}
             item,receipt=checked_record(path,binding)
             r=item["result"]
             if (r["session_hash"] in seen or r["input_sha"]!=digest(question(PROJECTS[name]))
@@ -51,8 +56,11 @@ def bindings(run,*,partial=False):
                     or r["status"] not in ("paper","no_paper","time_limit")
                     or (r["status"]!="time_limit" and r["variant"]!=VARIANT)):
                 raise ValueError("Invalid guided session")
-            if (arm=="control" and r["loaded"]) or (arm=="skills" and r["trace"] and not r["loaded"]):
+            if (arm=="control" and r["loaded"]) or (arm!="control" and r["trace"] and not r["loaded"]):
                 raise ValueError("Unexpected Skill access")
+            if arm=="sequence" and not set(SEQUENCE.values())<=set(r["loaded"]):
+                if any(e["action"]=="save" and e["section"]=="paper" for e in r["trace"]):
+                    raise ValueError("Missing prescribed documents")
             seen.add(r["session_hash"])
             yield binding,r,receipt
     if set((run/"records").glob("*/*.json"))-expected:
