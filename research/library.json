@@ -1,0 +1,465 @@
+{
+  "pymupdf": "1.27.2",
+  "papers": {
+    "2106.09687": {
+      "id": "2106.09687",
+      "revision": "2106.09687v3",
+      "title": "Super-Acceleration with Cyclical Step-sizes",
+      "authors": [
+        "Goujaud, Baptiste",
+        "Scieur, Damien",
+        "Dieuleveut, Aymeric",
+        "Taylor, Adrien",
+        "Pedregosa, Fabian"
+      ],
+      "pages": 38,
+      "pdf_sha256": "017ce8ff23aa1f457a662bfa631c2ee23a65740021bc7b3d83cf982590eb8b2f",
+      "text_sha256": "d519b2ff5818d4c45b92fffc1c187647bbc0273203eaab28fd41d82f83b825f7"
+    },
+    "1408.3595": {
+      "id": "1408.3595",
+      "revision": "1408.3595v7",
+      "title": "Analysis and Design of Optimization Algorithms via Integral Quadratic Constraints",
+      "authors": [
+        "Lessard, Laurent",
+        "Recht, Benjamin",
+        "Packard, Andrew"
+      ],
+      "pages": 40,
+      "pdf_sha256": "0e031e7dcb23067b7efaff54c355b4e90a4de46f23faa21f98ba73ef7d4ad474",
+      "text_sha256": "9c6a14436ff21a29d3cd3acc8b2e570f3df80aae6cea46e0d5b1dec21365e859"
+    },
+    "2307.11291": {
+      "id": "2307.11291",
+      "revision": "2307.11291v2",
+      "title": "Provable non-accelerations of the heavy-ball method",
+      "authors": [
+        "Goujaud, Baptiste",
+        "Taylor, Adrien",
+        "Dieuleveut, Aymeric"
+      ],
+      "pages": 41,
+      "pdf_sha256": "5722977e78d5f95282aed7318de09e980704b271d1cac740e042a67216c4b790",
+      "text_sha256": "92b5fac4a42d3e81310a0bde8c286275b0099f97aea8381113d06b83fb4fa076"
+    },
+    "2210.06367": {
+      "id": "2210.06367",
+      "revision": "2210.06367v1",
+      "title": "Quadratic minimization: from conjugate gradient to an adaptive Heavy-ball method with Polyak step-sizes",
+      "authors": [
+        "Goujaud, Baptiste",
+        "Taylor, Adrien",
+        "Dieuleveut, Aymeric"
+      ],
+      "pages": 10,
+      "pdf_sha256": "a792dfe89da5998f60b2bed43be429872fafb84a3d54f5bd734ad231daa54990",
+      "text_sha256": "c1ee183ed2456c1a9874413a7b2e21246a265b3d1fbba1fda6a85b38fcb1bf7a"
+    },
+    "1803.07964": {
+      "id": "1803.07964",
+      "revision": "1803.07964v2",
+      "title": "Stochastic Learning under Random Reshuffling with Constant Step-sizes",
+      "authors": [
+        "Ying, Bicheng",
+        "Yuan, Kun",
+        "Vlaski, Stefan",
+        "Sayed, Ali H."
+      ],
+      "pages": 16,
+      "pdf_sha256": "b9291b396c824900e185cdcfa6aa071247ed193ec8ea8abf8b5fb7f805893ce7",
+      "text_sha256": "d916823e81fe836561e4a3ea9714d2bdafcec015ef618120236c5dcf8ce2e8b0"
+    },
+    "1510.08560": {
+      "id": "1510.08560",
+      "revision": "1510.08560v4",
+      "title": "Why Random Reshuffling Beats Stochastic Gradient Descent",
+      "authors": [
+        "Gürbüzbalaban, Mert",
+        "Ozdaglar, Asuman",
+        "Parrilo, Pablo"
+      ],
+      "pages": 26,
+      "pdf_sha256": "c587db00112317ca4d820cf78eb8b587ab675cbebdce9d5352c480a38058b6ff",
+      "text_sha256": "da5a1f6d5c87b051cf0019195eab8f1f9b6ad8b709019ad79dc5ac1fadb8e814"
+    },
+    "2006.05988": {
+      "id": "2006.05988",
+      "revision": "2006.05988v3",
+      "title": "Random Reshuffling: Simple Analysis with Vast Improvements",
+      "authors": [
+        "Mishchenko, Konstantin",
+        "Khaled, Ahmed",
+        "Richtárik, Peter"
+      ],
+      "pages": 35,
+      "pdf_sha256": "0d5297cd698d6fd91cbcd03053723640e96118baf922605623b7bb7ac9ca214e",
+      "text_sha256": "52745523b696fe6263a2ca6fa6d86b4721ab540ffa6456f89105c0b6700188d0"
+    },
+    "2106.06880": {
+      "id": "2106.06880",
+      "revision": "2106.06880v2",
+      "title": "Random Shuffling Beats SGD Only After Many Epochs on Ill-Conditioned Problems",
+      "authors": [
+        "Safran, Itay",
+        "Shamir, Ohad"
+      ],
+      "pages": 33,
+      "pdf_sha256": "8e4c83135b88ec408f93ea80f5631f673d3d9b7e6b73ac1cd46e5018d5aa627a",
+      "text_sha256": "8e39307561f71abeba55b721cec9901710354679337c85d7336b1fb4dbc6ec97"
+    },
+    "1908.00045": {
+      "id": "1908.00045",
+      "revision": "1908.00045v4",
+      "title": "How Good is SGD with Random Shuffling?",
+      "authors": [
+        "Safran, Itay",
+        "Shamir, Ohad"
+      ],
+      "pages": 34,
+      "pdf_sha256": "b5ad14736fc5ab73a4a0315fedb2d719a60ccdc31e75fac07e7fb0883d7e6002",
+      "text_sha256": "4890c7a5d39fa6ece0b92f1bcd72187120d4ef7fc04e13ae88f51936b7f53f44"
+    },
+    "2207.14414": {
+      "id": "2207.14414",
+      "revision": "2207.14414v1",
+      "title": "A New Lower Bound for the Domination Number of Complete Cylindrical Grid Graphs",
+      "authors": [
+        "Guichard, David R."
+      ],
+      "pages": 8,
+      "pdf_sha256": "04494d444ea9be0790feeb582e3000327cd14af9f44fd1e80588fd594e336da7",
+      "text_sha256": "1b087371e30da02ca533d7aa4439a5e1c0d4e272a4a9f9e727e957ec6e7029e9"
+    },
+    "1810.12896": {
+      "id": "1810.12896",
+      "revision": "1810.12896v4",
+      "title": "The 2-domination and Roman domination numbers of grid graphs",
+      "authors": [
+        "Rao, Michaël",
+        "Talon, Alexandre"
+      ],
+      "pages": 14,
+      "pdf_sha256": "632fdf0b903aa6f5659f070e4ba99356e80ad19edb57e8d8c5cbc962c5da0d67",
+      "text_sha256": "36ed0e8f32fec5bc176b3775e3464cee4d2c772f0fd03aa13249240395a1b144"
+    },
+    "1102.5206": {
+      "id": "1102.5206",
+      "revision": "1102.5206v1",
+      "title": "The Domination Number of Grids",
+      "authors": [
+        "Gonçalves, Daniel",
+        "Pinlou, Alexandre",
+        "Rao, Michael",
+        "Thomassé, Stéphan"
+      ],
+      "pages": 12,
+      "pdf_sha256": "975f08dac3a0e5b9ee06beb35d7bfc91366e17cf13ff66d5b70c1707d90dd086",
+      "text_sha256": "18cac9fa0407eaa7127bc70e956a901b9e5d3d0a2f00578e6411325a2aa1ef9e"
+    },
+    "2409.16703": {
+      "id": "2409.16703",
+      "revision": "2409.16703v1",
+      "title": "The 2-domination number of cylindrical graphs",
+      "authors": [
+        "Martínez, José Antonio",
+        "Castaño-Fernández, Ana Belén",
+        "Puertas, María Luz"
+      ],
+      "pages": 19,
+      "pdf_sha256": "8e4c1326908a0adc2c2835183877082e82a6e52bc2462fffbe055a5b197de61f",
+      "text_sha256": "0b780383e221b19373d8bd6d2a2222c5c5add86dc7c5c0bf68154a7cfe1c8a1f"
+    },
+    "1811.01639": {
+      "id": "1811.01639",
+      "revision": "1811.01639v1",
+      "title": "A general lower bound for the domination number of cylindrical graphs",
+      "authors": [
+        "Carreño, José Juan",
+        "Martínez, José Antonio",
+        "Puertas, María Luz"
+      ],
+      "pages": 12,
+      "pdf_sha256": "d92ea7b66f0a8e107593f5edc7564553e7fed19d7220a7125de24e5b65767f7b",
+      "text_sha256": "1843262d5cf60651d2bad80f2bc4f96bbcce42f3016b83d8e4daed432261db89"
+    },
+    "1304.7546": {
+      "id": "1304.7546",
+      "revision": "1304.7546v1",
+      "title": "The Kirchhoff indices and the matching numbers of unicyclic graphs",
+      "authors": [
+        "Qi, Xuli",
+        "Zhou, Bo",
+        "Du, Zhibin"
+      ],
+      "pages": 25,
+      "pdf_sha256": "f79e1a940ca5cc997ce8f30df04b590b05d9798d412b0f41dfa080531bfac902",
+      "text_sha256": "45b10fea91278155a7594e007789bed86531b963fb33e4f9bf9e332393274d0d"
+    },
+    "1511.01790": {
+      "id": "1511.01790",
+      "revision": "1511.01790v1",
+      "title": "Maximizing Kirchhoff index of unicyclic graphs with fixed maximum degree",
+      "authors": [
+        "Li, Dong",
+        "Pan, Xiang-Feng",
+        "Liu, Jia-Bao",
+        "Liu, Hui-Qing"
+      ],
+      "pages": 11,
+      "pdf_sha256": "8e4b140b0e64ea9b67294ebebb611491f1f661afd9d0a1fcf25183006229fc56",
+      "text_sha256": "b3f20fd03ffa43eac314719657dde762f450fe4cf40db1f56475b7b75c9e2762"
+    },
+    "1511.03080": {
+      "id": "1511.03080",
+      "revision": "1511.03080v1",
+      "title": "Cacti with maximum Kirchhoff index",
+      "authors": [
+        "Wang, Wen-Rui",
+        "Pan, Xiang-Feng"
+      ],
+      "pages": 15,
+      "pdf_sha256": "b41b08dbd13ead2c75b89cc8888f38c7fe77dd531f96589d4661eee0150fcb0d",
+      "text_sha256": "402c3b0ef35969f0b99ed77895bfc0e8e7068d4ce67c3da793820a046d882d5b"
+    },
+    "2404.06317": {
+      "id": "2404.06317",
+      "revision": "2404.06317v1",
+      "title": "Resistance distance and Kirchhoff index in central vertex join and central edge join of two graphs",
+      "authors": [
+        "T, Haritha",
+        "A V, Chithra"
+      ],
+      "pages": 11,
+      "pdf_sha256": "9cb9ac014549efe1d84bb4eb00782383c3b092e355b6fcf4d358794b54a52edd",
+      "text_sha256": "e220f0c59ba81bdbaf316f2b991ed11491e62aa175c9c34d1b7bb0e91c7cd2c1"
+    },
+    "1602.06512": {
+      "id": "1602.06512",
+      "revision": "1602.06512v2",
+      "title": "Waiting times and stopping probabilities for patterns in Markov chains",
+      "authors": [
+        "Zhao, Min-Zhi",
+        "Xu, Dong",
+        "Zhang, Hui-Zeng"
+      ],
+      "pages": 13,
+      "pdf_sha256": "3f47557d718204098bc21877c50385536f77b849249dcfde7cf6329994fda02d",
+      "text_sha256": "27befc97d30eb6dc92c2de25ddc4bc5fae687ce11310d54962495e50d2b98064"
+    },
+    "1406.2212": {
+      "id": "1406.2212",
+      "revision": "1406.2212v1",
+      "title": "A Markov Chain Analysis of a Pattern Matching Coin Game",
+      "authors": [
+        "Brofos, James"
+      ],
+      "pages": 11,
+      "pdf_sha256": "e7606b64b1e0cc1bc1d86029c7d7c4aa9a9467049ba9dffb151c55dd6fe7e025",
+      "text_sha256": "d19b9a1b5ca43e353ea789fecfa39e82f7a221fea256f2cb9be813e10ae8f3da"
+    },
+    "2107.06952": {
+      "id": "2107.06952",
+      "revision": "2107.06952v1",
+      "title": "The Number of Optimal Strategies in the Penney-Ante Game",
+      "authors": [
+        "Phillips, Reed",
+        "Hildebrand, A. J."
+      ],
+      "pages": 27,
+      "pdf_sha256": "00cabb1e63b435f54aced71655e2b3f7e7315dc35fad6c9623144a9bc17c9ffb",
+      "text_sha256": "6b8dc16eb7c4cb5ecbac17193ed71a3be0e561b4859bc7c2b49052ff12e1a1d4"
+    },
+    "1503.08096": {
+      "id": "1503.08096",
+      "revision": "1503.08096v1",
+      "title": "Application of Smirnov Words to Waiting Time Distributions of Runs",
+      "authors": [
+        "Freiberg, Uta",
+        "Heuberger, Clemens",
+        "Prodinger, Helmut"
+      ],
+      "pages": 11,
+      "pdf_sha256": "9a91765103d4eca76a8897e6ba37106857789fc0741348f19c361245455105fe",
+      "text_sha256": "88eae2a7b16d5b4e52eab1855bc22b2963605318bb477e9ff92f137b60f8ea5e"
+    },
+    "2005.12403": {
+      "id": "2005.12403",
+      "revision": "2005.12403v1",
+      "title": "Intransitiveness in the Penney Game and in Random Walks on rings, networks, communities and cities",
+      "authors": [
+        "Baldi, Alberto",
+        "Bagnoli, Franco"
+      ],
+      "pages": 14,
+      "pdf_sha256": "e4a237befb0f060454397eee4bc5b0202bc8ee9daf4f723512383ea90d57a484",
+      "text_sha256": "3db5f4c1001655dee064c382e3f27a251ebfdf2c179f4c27d96e46e403875283"
+    },
+    "2301.01066": {
+      "id": "2301.01066",
+      "revision": "2301.01066v1",
+      "title": "A new insight on positivity and contractivity of the Crank-Nicolson scheme for the heat equation",
+      "authors": [
+        "Higueras, I.",
+        "Roldán, T."
+      ],
+      "pages": 28,
+      "pdf_sha256": "503eaea6451ffb88ca1e736c05cf98cdd87def5ae7f6d908677922c0b4ee07e9",
+      "text_sha256": "8dcb6aed33ec5787463430ce04ba670dfc73feb2991fec5ec45b4c1e15bca72b"
+    },
+    "1510.02825": {
+      "id": "1510.02825",
+      "revision": "1510.02825v1",
+      "title": "On Nonnegativity Preservation in Finite Element Methods for Subdiffusion Equations",
+      "authors": [
+        "Jin, Bangti",
+        "Lazarov, Raytcho",
+        "Thomée, Vidar",
+        "Zhou, Zhi"
+      ],
+      "pages": 17,
+      "pdf_sha256": "410af29610f9cb845722e3fc60513101240090556765bf3ecbda791aae15f1a8",
+      "text_sha256": "2e30c155f74c88920807006ebc35b47a4bf924032da89d092bc357bc3f494a2e"
+    },
+    "2105.07403": {
+      "id": "2105.07403",
+      "revision": "2105.07403v1",
+      "title": "Positivity preservation of implicit discretizations of the advection equation",
+      "authors": [
+        "Hadjimichael, Yiannis",
+        "Ketcheson, David I.",
+        "Lóczi, Lajos"
+      ],
+      "pages": 25,
+      "pdf_sha256": "ba15951bbb32d72022a77aeef3de620f5674a342ffbac152fcceb49403172968",
+      "text_sha256": "4884e8aa7d80eec93cf64e69f085b72e5cbce5adef55d1449d386d84e1919335"
+    },
+    "1912.00813": {
+      "id": "1912.00813",
+      "revision": "1912.00813v2",
+      "title": "A positivity-preserving and energy stable scheme for a quantum diffusion equation",
+      "authors": [
+        "Huo, Xiaokai",
+        "Liu, Hailiang"
+      ],
+      "pages": 27,
+      "pdf_sha256": "4adcb754db9c1873ff6061f0a4d1cb0f9ff946bbf5f371b8309273e049c667bc",
+      "text_sha256": "886407ee2c5ca894c86531b186db8c0a44bc1e9ba1314caa580145cdfbba05da"
+    },
+    "1205.3759": {
+      "id": "1205.3759",
+      "revision": "1205.3759v1",
+      "title": "Optimal error estimates for corrected trapezoidal rules",
+      "authors": [
+        "Talvila, Erik",
+        "Wiersma, Matthew"
+      ],
+      "pages": 14,
+      "pdf_sha256": "8f887d3530e3f175051418b64bfd5f10e5e6c4ad8b0ecefbdafd45345d46760f",
+      "text_sha256": "58e24073ab2e9ab38287f582e38cd9bc585ed53a48343a7c9f11d3d3df27ed89"
+    },
+    "1202.0249": {
+      "id": "1202.0249",
+      "revision": "1202.0249v1",
+      "title": "Simple derivation of basic quadrature formulas",
+      "authors": [
+        "Talvila, Erik",
+        "Wiersma, Matthew"
+      ],
+      "pages": 14,
+      "pdf_sha256": "73cff251718ccc13a76545a6e64dcb354a10a1cf11e214029cb2d1ef687b2481",
+      "text_sha256": "bfe3cb789897045ddd0e38838f4314d8f405e53ae848041f51679bafbbfd71e7"
+    },
+    "1612.08086": {
+      "id": "1612.08086",
+      "revision": "1612.08086v1",
+      "title": "Inequalities between remainders of quadratures",
+      "authors": [
+        "Komisarski, Andrzej",
+        "Wąsowicz, Szymon"
+      ],
+      "pages": 9,
+      "pdf_sha256": "30f5e19792f0f279a8a1a57d404b1126796d981ce1977b10191f68cc0f3da1c1",
+      "text_sha256": "3b7e32f3a5d4d39677e62ff70745ecdeabd820bd7872566f68258971fe4cb2d0"
+    },
+    "2401.07196": {
+      "id": "2401.07196",
+      "revision": "2401.07196v2",
+      "title": "How sharp are error bounds? --lower bounds on quadrature worst-case errors for analytic functions",
+      "authors": [
+        "Goda, Takashi",
+        "Kazashi, Yoshihito",
+        "Tanaka, Ken'ichiro"
+      ],
+      "pages": 23,
+      "pdf_sha256": "86469e2c1051532232cba50317ee7b722c3c6873d8c1d15b1ae4c8e6460da97c",
+      "text_sha256": "db6cb9daa1ce6985c61bab435c9d5080440856876784bc7cf7e16177302c9626"
+    },
+    "1104.2137": {
+      "id": "1104.2137",
+      "revision": "1104.2137v2",
+      "title": "The probability of the Alabama paradox",
+      "authors": [
+        "Janson, Svante",
+        "Linusson, Svante"
+      ],
+      "pages": 25,
+      "pdf_sha256": "114b221cbe3892ef4701267385539feaf8076e7d0c3f0136adea391ecb71f2cd",
+      "text_sha256": "ef76baa94499f9bc4d5734ac05329437edf12592293e04818d4fdc97fee389d2"
+    },
+    "1510.07528": {
+      "id": "1510.07528",
+      "revision": "1510.07528v1",
+      "title": "Apportionment methods",
+      "authors": [
+        "Niemeyer, Horst F.",
+        "Niemeyer, Alice C."
+      ],
+      "pages": 24,
+      "pdf_sha256": "6fed27f84eeac3d685984f71c505b091c739395997b9663d4d3658c8b4775c7b",
+      "text_sha256": "25e42d1964fcd0be1b6211945462b528e51917c4e03f5e953d982a9dd5333bfc"
+    },
+    "2405.03687": {
+      "id": "2405.03687",
+      "revision": "2405.03687v1",
+      "title": "Monotone Randomized Apportionment",
+      "authors": [
+        "Correa, José",
+        "Gölz, Paul",
+        "Schmidt-Kraepelin, Ulrike",
+        "Tucker-Foltz, Jamie",
+        "Verdugo, Victor"
+      ],
+      "pages": 32,
+      "pdf_sha256": "86e0fe967465f98cba0f112a3caa971e594b803062cacb96d75d01d3b2026ebc",
+      "text_sha256": "6635a07e99710ebb020b5d62353ff5b0257048a1c6ca7e9ea58b0c29f8217d11"
+    },
+    "2410.23869": {
+      "id": "2410.23869",
+      "revision": "2410.23869v1",
+      "title": "New Combinatorial Insights for Monotone Apportionment",
+      "authors": [
+        "Cembrano, Javier",
+        "Correa, José",
+        "Schmidt-Kraepelin, Ulrike",
+        "Tsigonias-Dimitriadis, Alexandros",
+        "Verdugo, Victor"
+      ],
+      "pages": 50,
+      "pdf_sha256": "73d40b4035a47c0caac99441ff2c5e233906953cabcb5826c80a3a9cab89f994",
+      "text_sha256": "0d99e5a78255d06ab83c99462a16361657487530239e1bce9a04c11a9907bf65"
+    },
+    "2104.14347": {
+      "id": "2104.14347",
+      "revision": "2104.14347v2",
+      "title": "Picking Sequences and Monotonicity in Weighted Fair Division",
+      "authors": [
+        "Chakraborty, Mithun",
+        "Schmidt-Kraepelin, Ulrike",
+        "Suksompong, Warut"
+      ],
+      "pages": 35,
+      "pdf_sha256": "2f477ecaaf804ea9cdc0626634abbc7d03f5078e33aa2d021d868126f19d7e7b",
+      "text_sha256": "7d31c431fe4dc117def32ac91cea55e5c39e8dd060248b9dbbd65fe10b95cfb1"
+    }
+  }
+}

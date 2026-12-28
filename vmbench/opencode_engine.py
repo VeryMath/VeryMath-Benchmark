@@ -55,7 +55,7 @@ def read_observations(room):
     return [json.loads(row) for row in path.read_text().splitlines()] if path.exists() else []
 
 
-def metadata(room, expected):
+def metadata(room, expected, *, steps=STEPS, tools=TOOL_NAMES):
     path=room/"data/opencode/opencode.db"
     with sqlite3.connect(path.as_uri()+"?mode=ro",uri=True) as db:
         sessions=db.execute("SELECT id,share_url FROM session_v2").fetchall()
@@ -68,7 +68,7 @@ def metadata(room, expected):
         if not replies or any(r["agent"]!="vmbench" or r["model"]["id"]!=expected[1] or
                               r["model"]["providerID"]!=expected[0] for r in replies):
             raise ValueError("Unexpected model or agent reported by OpenCode")
-        if len(replies)>STEPS:
+        if len(replies)>steps:
             raise ValueError("OpenCode exceeded turn budget")
         parts=[json.loads(raw) for raw, in db.execute(
             "SELECT data FROM session_part WHERE type=? ORDER BY time_created,ordinal",("tool",))]
@@ -76,7 +76,7 @@ def metadata(room, expected):
     for part in parts:
         state=part["state"]
         name=part["name"]
-        if name not in TOOL_NAMES and state["status"]=="completed":
+        if name not in tools and state["status"]=="completed":
             raise ValueError("Unexpected tool completed in the run")
         entry={"action":name, "status":state["status"]}
         if name=="skill" and state["status"]=="completed":
