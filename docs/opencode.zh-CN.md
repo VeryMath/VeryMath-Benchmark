@@ -101,3 +101,18 @@ python -m vmbench.reference_trial verify --out local-runs/glm-results/packages
 修正方式是使用 `--layout packages`，向 OpenCode 传入 52 个完整入口的实际父目录，继续将原生调用权限限制在这 52 个名称。每个入口的 SHA-256 在模型运行前核对。路径修正后，在新会话里重复同一套七题、同一指令与同一验收代码。两种目录布局的结果均保存，第一轮受路径问题影响。若要重新运行原布局，将上面的参数改为 `--layout catalog`、运行目录改为 `local-runs/glm-reference-catalog`，输出目录改为 `local-runs/glm-results/catalog`。
 
 主测试的 468 个会话和原三组 21 个程序会话均无通过包目录参数访问附属程序的记录。它们描述原有配置下的可见目录与方法加载，不能用来估计修正路径后完整包的表现。
+
+## 公开记录复算
+
+以下命令会复算主测试、程序交付、两种目录下的参考调用情况和 [52 个 Skill 的总表](../results/opencode-glm-5.3-flash/overview.zh-CN.csv)。总表检查四组记录的摘要是否有重复，并核对两次复测使用的指令、函数和题序。复算不需要模型服务，不执行模型生成的代码。重新核验原始作答与交付程序需要经授权的本地记录。
+
+```bash
+public=results/opencode-glm-5.3-flash
+python -m vmbench.agent_report verify --out "$public"
+python -m vmbench.agent_programs verify --out "$public"
+python -m vmbench.reference_trial verify --out "$public/catalog"
+python -m vmbench.reference_trial verify --out "$public/packages"
+python -m vmbench.agent_tables --verify --out "$public"
+```
+
+如需生成本地总表，先将主测试和程序验收导出到 `local-runs/glm-results`，将两次参考函数复测分别导出到其子目录 `catalog` 与 `packages`。执行 `python -m vmbench.agent_tables --out local-runs/glm-results` 即可生成 `overview.zh-CN.csv`。

@@ -41,4 +41,9 @@ jobs:
           python -m vmbench.explanation verify --repos .work/repos --out results/qwen3-4b-v1
           python -m vmbench.overview --verify --out results/qwen3-4b-v1
       - name: Check OpenCode aggregate and per-task session records
-        run: python -m vmbench.agent_report verify --out results/opencode-glm-5.3-flash
+        run: |
+          python -m vmbench.agent_report verify --out results/opencode-glm-5.3-flash
+          python -m vmbench.agent_programs verify --out results/opencode-glm-5.3-flash
+          python -m vmbench.reference_trial verify --out results/opencode-glm-5.3-flash/catalog
+          python -m vmbench.reference_trial verify --out results/opencode-glm-5.3-flash/packages
+          python -m vmbench.agent_tables --verify --out results/opencode-glm-5.3-flash

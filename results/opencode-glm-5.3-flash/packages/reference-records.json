@@ -1,0 +1,367 @@
+{
+  "configuration": {
+    "protocol": "opencode-reference-v1",
+    "sources": {
+      "organization": "VeryMath",
+      "branch": "feature/research-workflows",
+      "sources": {
+        "AI4Math-Paper-Reading": [
+          "54aa032b4ce78f827e35153428a49b3bb54d3f2d",
+          "b6014d16b8eba719550ce151e5216a998ccb13dd"
+        ],
+        "AI4Math-Optimization": [
+          "be096f4235f3fdaba008d64e16b62dd92018cb1c",
+          "0238cfe153bed4aa277b463d18ac128b06513da0"
+        ],
+        "AI4Math-Computational-Mathematics": [
+          "d7142d5c8b47c6305430f04023c503169c0db54c",
+          "2b170384c37f5661ffa9176e3b14fc084919f170"
+        ],
+        "AI4Math-Lean-Agents": [
+          "2e63ce9355a804d6f4f2f7bdf35ccfc9ae5929ef",
+          "7afe028e40ad1025f82e7f614c295cc8536386cc"
+        ],
+        "AI4Math-Auto-Research": [
+          "5cb0a4a4cbf3b6746fea6a50bb7eb76b3869e543",
+          "a3dcf42119ce35ca5716a96b68c5ea236801c42f"
+        ],
+        "AI4Math-Evolving": [
+          "c0712dfe1197084c2ae3629a7cea0232308755f3",
+          "28cd64b34d525d36d8e032ab9b6920227908c79c"
+        ],
+        "AI4Math-Writing": [
+          "8d18c48bd96fd00b5730f7664bda72cb0343b286",
+          "37784c467cb8d108cfe8a7aa20669c79bbc17872"
+        ],
+        "AI4Math-MathTool": [
+          "1aad2bdb076c81229f8dff124e1eb6b3b5c6680b",
+          "f77f5b099e5f7a89ae6882f97537e885390b829b"
+        ],
+        "AI4Math-Sagemath-skill": [
+          "e9c71b9be073b62fe5dacf0a5a929934c83ca1b8",
+          "1ce2c48bbf7431d72c36268e737c0a5b6a1bbad9"
+        ],
+        "co-mathematician": [
+          "fae0442732b3707989696cb00492db0ead9a1ee1",
+          "64244d4cb298f85bf324c0784606a9e7abf24716"
+        ]
+      }
+    },
+    "registry": "948d2e102edc4842d203456812358d44126f6cbe97fb67dcb150729664f0bfca",
+    "plan": {
+      "main": {
+        "tasks": "66c395b2abe60aeb7cf28aea7cb7fa98fb1be98f98c0d25d220b1109def165f0",
+        "format": "b0b2b95bee073c0e69ea3dbcddceb6fee4b15e57c9844278943379554521583a",
+        "checks": "8202e07afb101e73dda71eca7b32345ce95d881a9e88d3c8ed5a57640cdfce17",
+        "expected": "d57b5d42c8eabf7205087cce8f6558657684304c690301df8c6d7300011798e3",
+        "order": "66e4c9406b66797d2a57ce123c3b24acbf3e38073e16df1b99487a72130448e0",
+        "seed": 38531
+      },
+      "names": [
+        "statistical-inference",
+        "model-formulation",
+        "example-lab",
+        "research-primer",
+        "certified-computation",
+        "result-comparison",
+        "research-compendium"
+      ],
+      "directions": "a25c66d2da362dbf383e3b512b73fda0d2dd19b19e8da23db5aac75e8854fbcc",
+      "functions": "4a3fb8d4484acd9c69a45530e535cb1b89ea9eee4e8103e8d8d2df560360dca8",
+      "seed": 49031
+    },
+    "agent": {
+      "host": "opencode v2.5.1",
+      "model_id": "glm-5.3-flash",
+      "provider_adapter": "584ce8d7f162e411abfe9946ff0836962be68a5b8e2ee36ddd83a9fb91753f15",
+      "layout": "packages",
+      "configured_effort": "high",
+      "mcp_version": "1.25.0",
+      "settings_sha": "d03eb9380e44fa68ba17aad5594610aa305f99c52944448bd99cda28221e51bc",
+      "temperature_requested": 0,
+      "steps": 8,
+      "timeout_seconds": 240,
+      "output_request_per_step": 4096,
+      "runner": {
+        "agent_mcp.py": "02f555c8af8e7d6b5231bc4acfb49b1bd753e435bb77d0cb54e5723004a5616a",
+        "calculator.py": "04d9c125075e9934e40ba696fad75b1a4e16830f706b7534a93d0b76454168e4",
+        "isolated.sb": "800a32fb1249735498dba302b05de46eac34b951a4fd426825f3b8d0da4e3526",
+        "opencode_engine.py": "d739e861fd5ffeea43534611ffff13227c9f86a937783bea686f09695f3eb0f5"
+      }
+    },
+    "implementation": "58611b7ca891b1fdeaa5be6ccc9c6f9492e6ebddd9fbd5d3b8e869e32c7d0a58",
+    "reference": "405ceee9791c4f69224925126a54ffbb1c3d33168e0b7654d2fdcd1c4d772cc3",
+    "judge": "c01f18aa1c57635596ccfbdb4d8d001eb2d45823e51af56f0294c7c456684d25"
+  },
+  "rows": [
+    {
+      "skill": "statistical-inference",
+      "receipt": "8278102d247e77d037efd5f05ca31d5c2a3f75b7cf436f159ace7dfd4b5a803c",
+      "seconds": 54.5411,
+      "loaded": [
+        "statistical-inference"
+      ],
+      "calls": 1,
+      "completed_calls": 1,
+      "python": 3,
+      "usage": {
+        "input": 46379,
+        "output": 1197,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 6,
+      "submitted": true,
+      "status": "passed",
+      "hits": 20,
+      "match": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output_digest": "d5defe272a052e4e64c3d32811cc9913ab6b7c09d8baf848089b9f7a6c1fa58e"
+    },
+    {
+      "skill": "model-formulation",
+      "receipt": "b5f47bd2a5c6135978c575571f50322dae5812e6df2789a79d047591f583a9db",
+      "seconds": 61.8734,
+      "loaded": [
+        "model-formulation"
+      ],
+      "calls": 1,
+      "completed_calls": 1,
+      "python": 3,
+      "usage": {
+        "input": 48766,
+        "output": 1578,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 6,
+      "submitted": true,
+      "status": "passed",
+      "hits": 20,
+      "match": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output_digest": "8b95a7e4fe84a47b8a872f2c040b5806c6d7791aad07c9e76cdd537104290a31"
+    },
+    {
+      "skill": "example-lab",
+      "receipt": "92e82f7179bcc1ab056f0334e285ef007d0280f6cb709a48c54a180e942e064e",
+      "seconds": 115.8577,
+      "loaded": [
+        "example-lab"
+      ],
+      "calls": 1,
+      "completed_calls": 1,
+      "python": 6,
+      "usage": {
+        "input": 62521,
+        "output": 3321,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 8,
+      "submitted": false,
+      "status": "missing",
+      "hits": 0
+    },
+    {
+      "skill": "research-primer",
+      "receipt": "8f32b1ee2672435574b2d07908adf057346fa01fa5bfd67c34ede71e9b78b331",
+      "seconds": 67.4095,
+      "loaded": [
+        "research-primer"
+      ],
+      "calls": 3,
+      "completed_calls": 2,
+      "python": 6,
+      "usage": {
+        "input": 61215,
+        "output": 1673,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 8,
+      "submitted": false,
+      "status": "missing",
+      "hits": 0
+    },
+    {
+      "skill": "certified-computation",
+      "receipt": "efdbaec3b0ecb8db0bebb209c4c9be8015fdbb6fb20acecaf390978301690995",
+      "seconds": 86.1216,
+      "loaded": [
+        "certified-computation"
+      ],
+      "calls": 1,
+      "completed_calls": 0,
+      "python": 4,
+      "usage": {
+        "input": 55177,
+        "output": 2143,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 7,
+      "submitted": true,
+      "status": "passed",
+      "hits": 20,
+      "match": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output_digest": "4a6d89b33007368ef4b8a656f5590e50a394c75d36cfb92e6860c7b9e08f80e0"
+    },
+    {
+      "skill": "result-comparison",
+      "receipt": "00ea21a31c28bd5380b04c632227603297ce013740c2a8f72fb6f477abd85f87",
+      "seconds": 79.8896,
+      "loaded": [
+        "result-comparison"
+      ],
+      "calls": 3,
+      "completed_calls": 1,
+      "python": 5,
+      "usage": {
+        "input": 64704,
+        "output": 2176,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 8,
+      "submitted": true,
+      "status": "passed",
+      "hits": 20,
+      "match": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output_digest": "7461d57a1f04a4425249cdfeaafd7ba6d67e85df527698a2dc22239b7dfe6a47"
+    },
+    {
+      "skill": "research-compendium",
+      "receipt": "da88382513bc641ab00d7b0db7c65f7a89880aaef59ee79fb941a0e5d66d586a",
+      "seconds": 68.7809,
+      "loaded": [
+        "research-compendium"
+      ],
+      "calls": 3,
+      "completed_calls": 2,
+      "python": 5,
+      "usage": {
+        "input": 64362,
+        "output": 1863,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "steps": 8,
+      "submitted": true,
+      "status": "passed",
+      "hits": 20,
+      "match": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "output_digest": "34d66f7b8a8a5b50d98d3f196ad83e1f3a156c595cb47e5ba01b24482a85cb8a"
+    }
+  ]
+}

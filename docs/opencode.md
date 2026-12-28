@@ -65,7 +65,8 @@ method precisely when it finds the problem harder.
 ## Executable submissions
 
 A separate seven-task extension asks for a reusable Python function. The
-three conditions each receive the same prompt. The agent can try its own
+three conditions share the task text and differ in method access or naming.
+The agent can try its own
 examples before submitting. Twenty additional mathematical inputs per task
 stay outside the model session and are evaluated afterwards. All twenty must
 pass to accept a function. The test inputs and checker are public after
@@ -77,4 +78,52 @@ python -m vmbench.agent_programs run --repos .work/repos --model "$OPENCODE_MODE
   --mcp-python "$MCP_PYTHON" --run local-runs/glm-programs
 python -m vmbench.agent_programs export --run local-runs/glm-programs --out local-runs/glm-results
 python -m vmbench.agent_programs verify --out local-runs/glm-results
+```
+
+## Reference program follow-up
+
+After observing no package-directory accesses in the first code study, the
+seven prompts were repeated with an explicit instruction to test an example
+using a specified reference function. The original `catalog` layout kept
+entry documents separate from the calculation directory. Some sessions tried
+using the document location to find a script. A further set of fresh sessions
+used `packages`, where the native Skill and the calculator point to the
+same directory. The layouts use the same pinned documents, tasks and checks.
+This follow-up is exploratory. Do not combine it with the original sessions.
+
+```bash
+python -m vmbench.reference_trial prepare
+python -m vmbench.reference_trial run --repos .work/repos --model "$OPENCODE_MODEL" \
+  --mcp-python "$MCP_PYTHON" --layout packages --run local-runs/glm-reference-packages
+python -m vmbench.reference_trial export --run local-runs/glm-reference-packages \
+  --out local-runs/glm-results/packages
+```
+
+Use `--layout catalog` and separate directories to inspect the earlier
+arrangement. Full directory mode passes the 52 entry directories to OpenCode
+and keeps the set of allowed names fixed. The primary study retains the original
+catalog layout. All reported use of a reference function requires a call event
+for the pinned script and function. Completion means that at least one process
+containing that call exited cleanly. The checker grades the submitted function
+separately. See the [per-task comparison](../results/opencode-glm-5.3-flash/programs.zh-CN.md).
+
+When all four sets of local exports are available under `local-runs/glm-results`
+with the two follow-ups in `catalog/` and `packages/`, generate the combined
+Chinese CSV with `python -m vmbench.agent_tables --out local-runs/glm-results`.
+
+## Public verification
+
+The following checks use the published task counts, action counts and paired
+receipts without invoking a provider or executing model-generated code. To
+verify the underlying mathematical answers, use authorized local submissions
+and an independent reviewer. To re-execute generated functions use only the
+isolated export command with the trusted original configuration.
+
+```bash
+public=results/opencode-glm-5.3-flash
+python -m vmbench.agent_report verify --out "$public"
+python -m vmbench.agent_programs verify --out "$public"
+python -m vmbench.reference_trial verify --out "$public/catalog"
+python -m vmbench.reference_trial verify --out "$public/packages"
+python -m vmbench.agent_tables --verify --out "$public"
 ```

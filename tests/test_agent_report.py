@@ -1,8 +1,10 @@
 import csv
 from collections import Counter
-from pathlib import Path
 import unittest
 
+from vmbench.agent_programs import summarize as summarize_programs
+from vmbench.agent_tables import check as check_combined
+from vmbench.reference_trial import counts
 from vmbench.agent_report import ARMS, per_skill, summarize, task_table
 from vmbench.suite import ROOT, load_json, read_suite
 
@@ -70,3 +72,47 @@ class AgentReport(unittest.TestCase):
             self.assertEqual(observations["no_load"]["n"],156-by_arm["loaded_any"])
             self.assertEqual(sum(bucket["control_correct"] for bucket in observations.values()),
                              self.summary["arms"]["none"]["correct"])
+
+    def test_programs(self):
+        programs=load_json(REPORT/"program-records.json")
+        self.assertEqual(summarize_programs(programs),load_json(REPORT/"program-summary.json"))
+        receipts={row["receipt"] for row in programs["rows"]}
+        self.assertTrue(receipts.isdisjoint({row["receipt"] for row in self.rows}))
+        self.assertEqual(len(receipts),21)
+        self.assertEqual(programs["configuration"]["agent"]["model_id"],
+                         self.data["configuration"]["agent"]["model_id"])
+        for row in programs["rows"]:
+            self.assertFalse({"code","answer","text","submission","input","session_id"}&row.keys())
+
+    def test_published_activity_counts(self):
+        recovery=[row for row in self.rows if row["recovered"]]
+        self.assertEqual(Counter(row["arm"] for row in recovery),{"none":10,"native":1,"named":6})
+        self.assertEqual(Counter(row["arm"] for row in recovery if row["correct"]),{"native":1,"named":5})
+        for row in recovery:
+            self.assertGreater(row["python_successes"],0)
+            self.assertLess(row["python_successes"],row["python_runs"])
+        studies=["sessions.json","program-records.json","catalog/reference-records.json",
+                 "packages/reference-records.json"]
+        rows=[r for path in studies for r in load_json(REPORT/path)["rows"]]
+        self.assertEqual(len({r["receipt"] for r in rows}),503)
+        self.assertEqual(sum(r["steps"] for r in rows),1471)
+        self.assertEqual(sum((r.get("usage") or r["tokens"])["input"] for r in rows),7698614)
+        self.assertEqual(sum((r.get("usage") or r["tokens"])["output"] for r in rows),170312)
+
+    def test_exploratory_reference_programs(self):
+        observed=set()
+        for layout in ("catalog","packages"):
+            data=load_json(REPORT/layout/"reference-records.json")
+            self.assertEqual(data["configuration"]["agent"].get("layout","catalog"),layout)
+            self.assertEqual(counts(data),load_json(REPORT/layout/"reference-summary.json"))
+            self.assertEqual(data["configuration"]["agent"]["model_id"],self.data["configuration"]["agent"]["model_id"])
+            self.assertFalse(observed.intersection({r["receipt"] for r in data["rows"]}))
+            observed.update(r["receipt"] for r in data["rows"])
+            for row in data["rows"]:
+                self.assertGreaterEqual(row["steps"],1)
+                self.assertLessEqual(row["steps"],8)
+                self.assertNotIn("session_id",row)
+                self.assertNotIn("submission",row)
+                self.assertNotIn("text",row)
+        self.assertEqual(len(observed),14)
+        check_combined(REPORT,True)

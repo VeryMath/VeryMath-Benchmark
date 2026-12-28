@@ -2,13 +2,13 @@
 
 [Multi-turn OpenCode protocol](docs/opencode.md) · [Independent program checks](extensions/agent_programs.json)
 
-[52-method score table](results/qwen3-4b-v1/overview.zh-CN.csv) · [Reproduction instructions](docs/reproduce.md) · [Method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)
+[Reproduction instructions](docs/reproduce.md) · [Method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)
 
 [中文说明](README.zh-CN.md) · [Evaluation protocol](docs/protocol.zh-CN.md) · [Source revisions](locks/sources.json)
 
 ## Multi-turn OpenCode with GLM-5.3-Flash
 
-[Results](results/opencode-glm-5.3-flash/README.zh-CN.md) · [52-method table](results/opencode-glm-5.3-flash/skills.csv) · [Session statistics](results/opencode-glm-5.3-flash/sessions.json)
+[Results](results/opencode-glm-5.3-flash/README.zh-CN.md) · [52-method table](results/opencode-glm-5.3-flash/skills.csv) · [Combined table in Chinese](results/opencode-glm-5.3-flash/overview.zh-CN.csv) · [Session statistics](results/opencode-glm-5.3-flash/sessions.json)
 
 Each of 156 prompts ran in three fresh OpenCode 2.5.1 sessions with the same
 calculator and artifact submission tools. The model passed **127/156 without
@@ -24,7 +24,22 @@ OpenCode recorded 483,087 input tokens in control, 2,299,783 with selection and
 tool events. Answer fields are checked independently. Free-text explanations
 still require human review.
 
+On a separate [executable program study](results/opencode-glm-5.3-flash/programs.zh-CN.md),
+the control, native and named conditions passed 7, 7 and 5 of 7 programs,
+respectively. Each function received 20 inputs outside its session. The two
+failures involved unverified observation consistency and summing group means
+without averaging them. The small number of programs limits generalization.
+
+Two exploratory repeats of these seven tasks explicitly requested a particular
+reference function. With separate document and calculator directories, the agent
+called that function on 5 tasks and passed 3. With one shared package directory
+it called the function on all 7 and passed 5. Two sessions exhausted their
+step budget without submitting. The 468 primary sessions, 21 program sessions
+and 14 diagnostic sessions are scored separately.
+
 ## Single-turn Qwen3-4B results
+
+[Qwen3-4B score table](results/qwen3-4b-v1/overview.zh-CN.csv)
 
 The first run used **Qwen3-4B-Instruct-2507, 4-bit MLX**, with 156 questions per
 condition and one greedy decode per question. Under the original all-fields rule

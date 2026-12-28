@@ -1,0 +1,39 @@
+{
+  "none": {
+    "tasks": 7,
+    "all_pass": 7,
+    "cases_passed": 140,
+    "cases_total": 140,
+    "successful_python_tasks": 6,
+    "intended_load": 0,
+    "any_load": 0,
+    "status": {
+      "passed": 7
+    }
+  },
+  "native": {
+    "tasks": 7,
+    "all_pass": 7,
+    "cases_passed": 140,
+    "cases_total": 140,
+    "successful_python_tasks": 7,
+    "intended_load": 0,
+    "any_load": 0,
+    "status": {
+      "passed": 7
+    }
+  },
+  "named": {
+    "tasks": 7,
+    "all_pass": 5,
+    "cases_passed": 120,
+    "cases_total": 140,
+    "successful_python_tasks": 7,
+    "intended_load": 7,
+    "any_load": 7,
+    "status": {
+      "passed": 5,
+      "wrong": 2
+    }
+  }
+}

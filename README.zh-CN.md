@@ -4,7 +4,7 @@
 
 ## OpenCode 与 GLM 的多轮评测
 
-[完整分析](results/opencode-glm-5.3-flash/README.zh-CN.md) · [52 个方法对照](results/opencode-glm-5.3-flash/skills.csv) · [逐题工具记录](results/opencode-glm-5.3-flash/tasks.zh-CN.csv)
+[完整分析](results/opencode-glm-5.3-flash/README.zh-CN.md) · [52 个 Skill 的成绩、调用与程序验收总表](results/opencode-glm-5.3-flash/overview.zh-CN.csv) · [逐题工具记录](results/opencode-glm-5.3-flash/tasks.zh-CN.csv)
 
 在 OpenCode 2.5.1 中，每道题建立三个独立会话，由 GLM-5.3-Flash 决定是否计算、核对和修改答案。三组有相同的 Python 计算、输入读取、交付和复查工具。最后一份成功保存的文件按冻结的 156 道题独立计分。
 
@@ -16,9 +16,13 @@
 
 自主选择比无 VeryMath 提高 12.18 个百分点，点名组提高 14.10 个百分点。自选组在 140 道未加载手册的题上也净增 9 题，可见目录和工具配置本身也参与了比较。整套对照不单独识别手册正文的因果效应。两组均有 52 个方法可用，点名组在全部 156 道题都实际加载了对应方法。
 
-[52 个方法的成绩总表](results/qwen3-4b-v1/overview.zh-CN.csv) · [全部方法与固定源码](results/routing/methods.csv) · [逐题检索结果](results/routing/README.zh-CN.md) · [复查命令](docs/reproduce.md)
+另在 [七道程序交付题](results/opencode-glm-5.3-flash/programs.zh-CN.md)上，三组通过全部验收输入的程序分别为 7、7、5 份。点名组的两次失败分别来自缺少观测一致性检查和统计均值计算错误。不能用单次提交、试算成功或手册调用代替独立复算。
+
+额外要求调用指定参考函数时，手册与计算目录分开的条件下有 5 题进入目标函数，3 题通过。统一为完整的包目录后，7 题都进入了目标函数，5 题通过。两次复测使用相同的七道题。主测试 468 个会话、程序交付 21 个会话、目录复测 14 个会话，共 503 个独立会话，三部分分别计分。
 
 ## Qwen3-4B 的单轮文本评测
+
+[Qwen3-4B 成绩总表](results/qwen3-4b-v1/overview.zh-CN.csv) · [全部方法与固定源码](results/routing/methods.csv) · [逐题检索结果](results/routing/README.zh-CN.md) · [复查命令](docs/reproduce.md)
 
 在同一台 M4 上使用 Qwen3-4B-Instruct-2507 的 4 位量化版本，先固定题目、来源、分组、预算和判定方式，再运行 624 次推理。下表的主要成绩要求一题的所有字段都正确。
 
