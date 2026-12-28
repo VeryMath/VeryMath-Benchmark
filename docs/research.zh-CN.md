@@ -1,6 +1,8 @@
 # 数学研究项目对照规程
 
-本研究问的是：给同一个 OpenCode Agent 相同的研究问题、时间、论文库和计算条件，要求它自行选择并加载 VeryMath 后，完成整个研究项目的比例会改变多少？
+[复现实验的命令与环境](research.md) · [独立数学核验笔记](research-math.zh-CN.md) · [六项评审标准](../research/rubric.json)
+
+在相同研究问题、时间、论文库和计算条件下，本研究比较同一 OpenCode Agent 无法使用 VeryMath 时与自行选择并加载 VeryMath 后的项目完成率。
 
 ## 项目与干预
 

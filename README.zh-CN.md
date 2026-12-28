@@ -1,5 +1,13 @@
 # VeryMath Benchmark
 
+## 从查文献到写论文的研究项目
+
+[项目规程](docs/research.zh-CN.md) · [八个项目题面](research/projects.json) · [文献来源](research/library.json) · [六项评审要求](research/rubric.json) · [独立数学核验](docs/research-math.zh-CN.md)
+
+同一个 Agent 在独立工作区检索论文、按页查证、自行提出猜想、编写反例搜索、修订论断、证明一般结果、提交可重复调用的实验程序并完成论文。每个项目各运行两轮，每轮比较无 Skill 与自行选取并加载 VeryMath 的条件。两组均可查阅相同的 36 篇论文，使用相同的 Python 环境，每个会话有 40 个模型步骤和 20 分钟。
+
+主要成绩要求一份研究工作在文献、猜想、反例搜索、证明、实验和论文六项中全部通过。程序在独立环境逐例执行，论证和引用另行评阅。相同项目的两轮重复以及同一程序的测试输入不增加独立项目数。
+
 [OpenCode 多轮评测规程](docs/opencode.zh-CN.md) · [七个方法的程序交付题](extensions/agent_programs.json)
 
 ## OpenCode 与 GLM 的多轮评测

@@ -1,5 +1,18 @@
 # VeryMath Benchmark
 
+## From literature search to a manuscript
+
+[Research protocol](docs/research.md) · [Eight research questions](research/projects.json) · [Source library](research/library.json) · [Rubric](research/rubric.json) · [Independent mathematical checks](docs/research-math.zh-CN.md)
+
+Each project gives the same agent a fixed full-text library, a notebook,
+an isolated Python interpreter and a manuscript submission tool. The researcher
+must search the literature, register a conjecture, seek counterexamples, develop
+a proof, run experiments and write a self-contained paper. Each of two repeats
+pairs a control with a session that chooses and loads VeryMath methods.
+Both receive 40 steps and 20 minutes. All six criteria must pass in one session.
+Program verification and manuscript review are recorded separately. The unit
+of analysis is a research project.
+
 [Multi-turn OpenCode protocol](docs/opencode.md) · [Independent program checks](extensions/agent_programs.json)
 
 [Reproduction instructions](docs/reproduce.md) · [Method inventory](results/routing/methods.csv) · [Per-question recommendations](results/routing/routes.csv)

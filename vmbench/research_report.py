@@ -1,0 +1,223 @@
+import argparse
+from collections import Counter
+import csv
+from itertools import product
+from pathlib import Path
+import random
+from statistics import median
+
+import numpy as np
+
+from .protocol import write_once
+from .research_judge import KEYS, RUBRIC, artifacts, bindings, records
+from .research_oracles import CHECKS, PROJECTS
+from .research_review import prepare_ids, saved_text
+from .research_runtime import ARMS, REPEATS, schedule, structure
+from .suite import ROOT, digest, load_json
+
+
+LABELS={"control":"无 Skill","skills":"使用 Skill"}
+CRITERIA=dict(zip(KEYS,["文献","猜想","反例搜索","证明","实验","论文"],strict=True))
+METRICS=["complete","points","paper_saved","solver",*KEYS]
+
+
+def expose(run,review):
+    decisions=load_json(review/"reviews.json")
+    labels=prepare_ids(run,review)
+    config=load_json(run/"protocol.json")
+    rows=[]
+    for binding,r,receipt in bindings(run):
+        name=binding["name"]
+        label=labels[name,binding["repeat"],binding["arm"]]
+        judgement=decisions[label]
+        grade=load_json(records(run,binding))
+        files=artifacts(r["trace"])
+        if (judgement["project"]!=name or grade["receipt"]!=receipt
+                or judgement["paper"]!=digest(files.get("paper",(-1,""))[1])):
+            raise ValueError("Inconsistent blind review")
+        decisions_by_key={key:mark=="1" for key,mark in zip(KEYS,judgement["marks"],strict=True)}
+        values=grade["facts"]
+        status=r["status"]
+        rows.append({"project":name,"repeat":binding["repeat"],"arm":binding["arm"],"label":label,
+                     "receipt":receipt,"paper_digest":judgement["paper"],"comment":judgement["comment"],
+                     "status":status,"paper_saved":"paper" in files,"steps":r["steps"],"elapsed":r["elapsed"],
+                     "usage":r["usage"],"loaded":r["loaded"],"tool_counts":dict(Counter(
+                         t["action"] for t in r["tools"] if t["status"]=="completed")),
+                     "eligible":grade["eligible"],"observations":values,"judgement":decisions_by_key,
+                     "correct":[d["correct"] for d in grade["hidden"]],"points":sum(decisions_by_key.values()),
+                     "solver":values["holdout_correct"]==12,
+                     "complete":status=="paper" and all(decisions_by_key.values())})
+    failures=[load_json(p)["result"]["diagnostic"] for p in sorted((run/"interrupted").glob("*/*.json"))]
+    return {"configuration":config,"review_digest":digest(decisions),
+            "interruptions":failures,"rows":sorted(rows,key=lambda v:(v["project"],v["repeat"],v["arm"]))}
+
+
+def verify_rows(data):
+    cfg=data["configuration"]
+    if cfg["structure"]!=structure() or cfg["pilot"] or cfg["assessment"]["criteria"]!=digest(RUBRIC):
+        raise ValueError("Invalid study")
+    if cfg["assessment"]["checks"]!=digest(CHECKS):
+        raise ValueError("Changed verification inputs")
+    rows=data["rows"]
+    cases=sorted(job for pair in schedule(PROJECTS) for job in pair)
+    if sorted((r["project"],r["repeat"],r["arm"]) for r in rows)!=cases:
+        raise ValueError("Incomplete paired projects")
+    if len({r["receipt"] for r in rows})!=len(cases):
+        raise ValueError("Repeated receipt")
+    if {r["label"] for r in rows}!={f"R{i:02}" for i in range(1,len(rows)+1)}:
+        raise ValueError("Invalid blind identifiers")
+    decisions={}
+    for r in rows:
+        marks,eligible,obs=r["judgement"],r["eligible"],r["observations"]
+        if set(marks)!=set(KEYS) or set(eligible)!=set(KEYS):
+            raise ValueError("Incorrect dimensions")
+        if any(type(marks[k])!=bool or type(eligible[k])!=bool or (marks[k] and not eligible[k]) for k in KEYS):
+            raise ValueError("An assessment is missing required evidence")
+        if (r["points"]!=sum(marks.values()) or r["complete"]!=(r["status"]=="paper" and all(marks.values()))
+                or r["paper_saved"]!=bool(obs["paper_chars"]) or r["steps"]>cfg["structure"]["steps"]):
+            raise ValueError("Incorrect completion score")
+        if (r["arm"]=="control" and (r["loaded"] or obs["package_calls"])) or (
+                r["arm"]=="skills" and r["paper_saved"] and not r["loaded"]):
+            raise ValueError("Incorrect method exposure")
+        if len(r["correct"]) not in (0,12) or not all(type(v) is bool for v in r["correct"]):
+            raise ValueError("Expected independent Boolean checks")
+        if (sum(r["correct"])!=obs["holdout_correct"] or r["solver"]!=(obs["holdout_correct"]==12)
+                or (eligible["experiment"] and (not r["solver"] or obs["demo_rows"]<4 or
+                    obs["demo_reproduced"]!=obs["demo_rows"]))):
+            raise ValueError("Experiment score mismatch")
+        if (marks["literature"] and (obs["read_and_cited"]<2 or not obs["searches"])) or (
+                marks["challenge"] and not obs["python_success"]):
+            raise ValueError("Missing research evidence")
+        decisions[r["label"]]={"paper":r["paper_digest"],"project":r["project"],
+                              "marks":"".join(str(int(marks[k])) for k in KEYS),"comment":r["comment"]}
+    if digest(decisions)!=data["review_digest"]:
+        raise ValueError("Scores differ from the sealed review")
+
+
+def value(row,key):
+    return int(row["judgement"][key] if key in KEYS else row[key])
+
+
+def summarize_group(rows):
+    usage=Counter()
+    loaded=Counter()
+    tools=Counter()
+    observations=Counter()
+    for r in rows:
+        usage.update(r["usage"])
+        loaded.update(sorted(set(r["loaded"])))
+        tools.update(r["tool_counts"])
+        observations.update({k:v for k,v in r["observations"].items() if type(v)==int})
+    return {"n":len(rows),"totals":{key:sum(value(r,key) for r in rows) for key in METRICS},
+            "eligible":{key:sum(r["eligible"][key] for r in rows) for key in KEYS},
+            "status":dict(Counter(r["status"] for r in rows)),"usage":dict(usage),"tools":dict(tools),
+            "steps":sum(r["steps"] for r in rows),"median_steps":median(r["steps"] for r in rows),
+            "seconds":round(sum(r["elapsed"] for r in rows),3),
+            "median_seconds":round(median(r["elapsed"] for r in rows),3),"loaded":dict(loaded),
+            "any_load":sum(bool(r["loaded"]) for r in rows),"observations":dict(observations)}
+
+
+def contrast(matrix,coordinates,samples,signs):
+    # 两次重复先在同一研究项目内取平均，再重抽整个项目。
+    diff=matrix[:,:,1]-matrix[:,:,0]
+    changes=diff.mean(axis=1)
+    mean=changes.mean()
+    bounds=np.quantile(changes[samples].mean(axis=1),coordinates)
+    exact=np.mean(np.abs((changes*signs).mean(axis=1))>=abs(mean))
+    return {"difference":float(mean),"interval":[float(x) for x in bounds],"two_sided":float(exact),
+            "pairs_up":int((diff>0).sum()),"pairs_down":int((diff<0).sum()),"ties":int((diff==0).sum()),
+            "project_changes":dict(zip(sorted(PROJECTS),changes.tolist(),strict=True))}
+
+
+def summary(data):
+    verify_rows(data)
+    settings=RUBRIC["statistics"]
+    gen=random.Random(settings["seed"])
+    n=len(PROJECTS)
+    samples=np.array([gen.choices(range(n),k=n) for _ in range(settings["bootstrap"])])
+    signs=np.array(list(product((-1,1),repeat=n)))
+    rows=data["rows"]
+    by_key={(r["project"],r["repeat"],r["arm"]):r for r in rows}
+    differences={}
+    for key in METRICS:
+        matrix=np.array([[[value(by_key[p,i,arm],key) for arm in ARMS]
+                           for i in range(1,REPEATS+1)] for p in sorted(PROJECTS)])
+        differences[key]=contrast(matrix,settings["interval"],samples,signs)
+    return {"projects":n,"sessions":len(rows),"pairs":len(rows)//2,
+            "interruptions":len(data["interruptions"]),"by_arm":{
+                arm:summarize_group([r for r in rows if r["arm"]==arm]) for arm in ARMS},
+            "contrasts":differences}
+
+
+def assessment_rows(rows):
+    for r in rows:
+        obs=r["observations"]
+        yield {"研究项目":PROJECTS[r["project"]]["title"],"项目编号":r["project"],"轮次":r["repeat"],
+               "条件":LABELS[r["arm"]],"评审编号":r["label"],"完整通过":int(r["complete"]),
+               "通过项数":r["points"],**{label:int(r["judgement"][k]) for k,label in CRITERIA.items()},
+               "保留输入通过数":obs["holdout_correct"],"自选输入数":obs["demo_rows"],
+               "自选输入复现数":obs["demo_reproduced"],"已读且引用的文献数":obs["read_and_cited"],
+               "已读页数":obs["pages"],"试算次数":obs["python"],"交付程序次数":obs["experiment_runs"],
+               "实际加载方法":" ".join(r["loaded"]),"模型步骤":r["steps"],"总用时秒":r["elapsed"],
+               "输入token":r["usage"]["input"],"输出token":r["usage"]["output"],
+               "会话状态":r["status"],"评审意见":r["comment"]}
+
+
+def project_rows(rows):
+    for name in sorted(PROJECTS):
+        data={"项目编号":name,"研究项目":PROJECTS[name]["title"]}
+        for arm,label in LABELS.items():
+            sample=[r for r in rows if r["arm"]==arm and r["project"]==name]
+            group=summarize_group(sample)
+            vals=group["totals"]
+            data[label+"完整通过次数"]=vals["complete"]
+            data[label+"平均通过项数"]=vals["points"]/len(sample)
+            data[label+"证明通过次数"]=vals["proof"]
+            data[label+"程序通过次数"]=vals["solver"]
+            data[label+"评审记录"]=" ".join(r["label"] for r in sample)
+        data["完整通过次数变化"]=data["使用 Skill完整通过次数"]-data["无 Skill完整通过次数"]
+        data["平均通过项数变化"]=data["使用 Skill平均通过项数"]-data["无 Skill平均通过项数"]
+        yield data
+
+
+def write_table(path,records,verify):
+    import io
+    rows=list(records)
+    text=io.StringIO(newline="")
+    writer=csv.DictWriter(text,fieldnames=list(rows[0]),lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    result="\ufeff"+text.getvalue()
+    if not verify:
+        saved_text(path,result)
+    if result!=path.read_text(encoding="utf-8"):
+        raise ValueError(f"Incorrect table {path.name}")
+
+
+def check(out,verify=True):
+    records=load_json(out/"sessions.json")
+    stats=summary(records)
+    if not verify:
+        write_once(out/"summary.json",stats)
+    if stats!=load_json(out/"summary.json"):
+        raise ValueError("Public totals changed")
+    write_table(out/"projects.zh-CN.csv",project_rows(records["rows"]),verify)
+    write_table(out/"reviews.zh-CN.csv",assessment_rows(records["rows"]),verify)
+    print("Verified",stats["projects"],"projects",stats["sessions"],"sessions")
+    for arm,row in stats["by_arm"].items():
+        print(arm,row["totals"])
+    print("Complete",stats["contrasts"]["complete"])
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("action",choices=("export","verify"))
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--review",type=Path)
+    parser.add_argument("--run",type=Path)
+    args=parser.parse_args()
+    if args.action=="export":
+        if not args.review or not args.run:
+            parser.error("Supply a run folder and a sealed blind assessment folder")
+        write_once(args.out/"sessions.json",expose(args.run,args.review))
+    check(args.out,args.action=="verify")
