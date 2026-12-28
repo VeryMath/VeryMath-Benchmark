@@ -15,7 +15,7 @@ from .agentic import check_sandbox, checked_record, save_record
 from .guided_runtime import GUIDANCE, VARIANT, design, pairs
 from .opencode_engine import OpenCode, file_hash, isolation, metadata, read_observations
 from .protocol import write_once
-from .research_judge import commitment
+from .research_judge import commitment, records
 from .research_runtime import (ENTRY, INDEX, INSTRUCTIONS, PILOT, PROJECTS, SECONDS, STEPS, TOOLS,
                                connection, question, target)
 from .research_snapshot import collect
@@ -152,6 +152,13 @@ def prepare(args):
             if item["receipt"]!=receipt:
                 raise ValueError("Original result changed")
             write_once(target(args.run,*job),item)
+            grade_path=records(args.paired,binding)
+            if grade_path.exists():
+                # 复用首次独立判题，不因重复运行的系统负载差异改变单例结果。
+                grade=load_json(grade_path)
+                if grade["receipt"]!=receipt:
+                    raise ValueError("Reference grade refers to a different submission")
+                write_once(records(args.run,binding),grade)
     return config,backend
 
 

@@ -26,10 +26,11 @@
 先完成[带进度提示的配对](research-guided.zh-CN.md)，保留原始目录。统一评审时不要事先揭示两组对应关系。追加会话的执行器逐个核对原有 16 个会话的摘要、版本和输入，在新目录按原样保留它们。八个新增问题按种子 37411 排列，每次同时运行两个不同项目。
 
 ```bash
+python -m vmbench.research_studies --run local-runs/guided-v1
 python -m vmbench.sequence_runtime --paired local-runs/guided-v1 --run local-runs/combined-v1 \
   --repos .work/repos --model "$OPENCODE_MODEL" --mcp-python "$MCP_PYTHON"
 python -m vmbench.research_studies --run local-runs/combined-v1
 python -m vmbench.research_review build --run local-runs/combined-v1 --out private/guided-review
 ```
 
-另开路径图试运行时，加 `--pilot` 并改用独立目录。其余评审与汇总命令见[复现规程](research.md)。
+另开路径图试运行时，加 `--pilot` 并改用独立目录。前 16 份的首次独立验收结果按提交摘要保留，新组不重复执行其验收。其余评审与汇总命令见[复现规程](research.md)。
