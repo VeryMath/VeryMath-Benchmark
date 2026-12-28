@@ -8,6 +8,8 @@ import unittest
 import sympy
 
 from vmbench.agent_files import build_library
+from vmbench.opencode_engine import native_paths
+from vmbench.reference_targets import REFERENCE
 from vmbench.agent_programs import plan
 from vmbench.agentic import schedule
 from vmbench.program_judge import arguments, expected
@@ -35,6 +37,12 @@ class AgentDesign(unittest.TestCase):
             for key,ref in lib.registry.items():
                 self.assertEqual((lib.native/key/"SKILL.md").read_bytes(),
                                  (lib.packages/ref["repo"]/ref["path"]).read_bytes())
+            mounts=native_paths(Path(folder).resolve(),lib.registry,"packages")
+            self.assertEqual({Path(p).name for p in mounts},set(lib.registry))
+            for key,(script,_) in REFERENCE.items():
+                package,=[Path(p) for p in mounts if Path(p).name==key]
+                self.assertTrue((package/script).is_file())
+                self.assertEqual((package/"SKILL.md").read_bytes(),(lib.native/key/"SKILL.md").read_bytes())
 
     def test_program_inputs(self):
         prompts,jobs,settings=plan()

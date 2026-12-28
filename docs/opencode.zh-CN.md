@@ -89,7 +89,15 @@ python -m vmbench.agent_programs verify --out local-runs/glm-results
 
 ```bash
 python -m vmbench.reference_trial run --repos .work/repos --model "$OPENCODE_MODEL" \
-  --mcp-python "$MCP_PYTHON" --run local-runs/glm-reference
-python -m vmbench.reference_trial export --run local-runs/glm-reference --out local-runs/glm-results
-python -m vmbench.reference_trial verify --out local-runs/glm-results
+  --mcp-python "$MCP_PYTHON" --layout packages --run local-runs/glm-reference-packages
+python -m vmbench.reference_trial export --run local-runs/glm-reference-packages --out local-runs/glm-results/packages
+python -m vmbench.reference_trial verify --out local-runs/glm-results/packages
 ```
+
+## 路径诊断
+
+主测试和第一批三组程序交付使用 `catalog` 布局。为避免把子模块列成额外技能，原生检索入口位于只含公开 SKILL.md 的目录，计算器在显式传入包名时读取完整包。两处的入口内容一致，但目录不同。在明确要求调用参考函数的第一次探索性运行中，GLM 曾按原生目录的绝对路径寻找脚本，引发文件不存在错误。模型不一定知道它需要改用以实际包为根的相对路径。
+
+修正方式是使用 `--layout packages`，向 OpenCode 传入 52 个完整入口的实际父目录，继续将原生调用权限限制在这 52 个名称。每个入口的 SHA-256 在模型运行前核对。路径修正后，在新会话里重复同一套七题、同一指令与同一验收代码。两种目录布局的结果均保存，第一轮受路径问题影响。若要重新运行原布局，将上面的参数改为 `--layout catalog`、运行目录改为 `local-runs/glm-reference-catalog`，输出目录改为 `local-runs/glm-results/catalog`。
+
+主测试的 468 个会话和原三组 21 个程序会话均无通过包目录参数访问附属程序的记录。它们描述原有配置下的可见目录与方法加载，不能用来估计修正路径后完整包的表现。

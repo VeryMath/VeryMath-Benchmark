@@ -89,13 +89,30 @@ def metadata(room, expected):
             "usage":usage,"tools":traces}
 
 
+def native_paths(library, registry, layout):
+    if layout=="catalog":
+        return [str(library/"catalog")]
+    if layout!="packages":
+        raise ValueError("Choose catalog or packages for native discovery")
+    locations=[]
+    for name,info in registry.items():
+        entry=library/"packages"/info["repo"]/info["path"]
+        if (not entry.is_file() or entry.parent.name!=name
+                or file_hash(entry)!=info["sha256"] or entry.resolve()!=entry):
+            raise ValueError(f"Incorrect package mount for {name}")
+        locations.append(str(entry.parent))
+    return locations
+
+
 class OpenCode:
-    def __init__(self,config:Path,model:str,library:Path,mcp_python:Path,math_python:Path,scratch:Path):
+    def __init__(self,config:Path,model:str,library:Path,mcp_python:Path,math_python:Path,scratch:Path,
+                 *,layout="catalog"):
         self.model=model
         self.provider_id,self.model_id=model.split("/",1)
         self.provider=load_json(config)["provider"][self.provider_id]
         self.library=library.resolve(strict=True)
         self.index=load_json(library/"registry.json")
+        self.native_dirs=native_paths(self.library,self.index,layout)
         self.mcp=str(mcp_python.absolute())
         self.math=str(math_python.absolute())
         self.scratch=scratch.resolve(strict=True)
@@ -110,6 +127,7 @@ class OpenCode:
         mcp_version=subprocess.check_output([self.mcp,"-I","-B","-c",
             "from importlib.metadata import version;print(version('mcp'))"],text=True).strip()
         self.public={"host":version,"model_id":self.model_id,"provider_adapter":file_hash(package),
+                     "layout":layout,
                      "configured_effort":options.get("options",{}).get("reasoningEffort","default"),
                      "mcp_version":mcp_version,"settings_sha":digest(INSTRUCTIONS),
                      "temperature_requested":0,"steps":STEPS,"timeout_seconds":SECONDS,
@@ -138,7 +156,7 @@ class OpenCode:
                     "agent":{"vmbench":{"mode":"primary","description":"Self-contained mathematical research",
                                          "prompt":INSTRUCTIONS,"temperature":0,"permission":policy,"steps":STEPS}}}
             if enabled:
-                config["skills"]={"paths":[str(self.library/"catalog")]}
+                config["skills"]={"paths":self.native_dirs}
             env["OPENCODE_CONFIG_CONTENT"]=json.dumps(config,ensure_ascii=False)
             message="Question\n"+case.task+"\n\nRequested answer fields\n"+case.fields
             if arm=="named":

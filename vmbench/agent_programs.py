@@ -51,7 +51,7 @@ def run(args):
     work=ROOT/".work"/"opencode-sessions"
     work.mkdir(exist_ok=True,parents=True,mode=0o700)
     check_sandbox(args.python,work)
-    engine=OpenCode(args.config,args.model,args.cache,args.mcp_python,args.python,work)
+    engine=OpenCode(args.config,args.model,args.cache,args.mcp_python,args.python,work,layout=args.layout)
     info={"protocol":"opencode-programs-v1","agent":engine.public,"plan":settings,"sources":source_lock(),
           "registry":digest(library.registry),"implementation":file_hash(Path(__file__)),
           "judge":file_hash(Path(__file__).with_name("program_judge.py"))}
@@ -138,6 +138,7 @@ if __name__=="__main__":
     cli.add_argument("--python",type=Path,default=Path(sys.executable))
     cli.add_argument("--run",type=Path)
     cli.add_argument("--out",type=Path)
+    cli.add_argument("--layout",choices=("catalog","packages"),default="catalog")
     args=cli.parse_args()
     if args.action=="prepare":
         print(plan()[2])

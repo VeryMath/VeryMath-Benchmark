@@ -87,7 +87,7 @@ def execute(args):
     scratch=ROOT/".work"/"opencode-sessions"
     scratch.mkdir(exist_ok=True,parents=True,mode=0o700)
     check_sandbox(args.python,scratch)
-    backend=OpenCode(args.config,args.model,args.cache,args.mcp_python,args.python,scratch)
+    backend=OpenCode(args.config,args.model,args.cache,args.mcp_python,args.python,scratch,layout=args.layout)
     settings={"protocol":"opencode-agentic-v1","suite":SUITE,"sources":source_lock(),
               "agent":backend.public,"engine_sha256":file_hash(Path(__file__)),
               "registry_sha256":digest(lib.registry),"schedule_sha256":digest(list(schedule(cases))),
@@ -134,6 +134,7 @@ if __name__=="__main__":
     cli.add_argument("--workers",type=int,choices=(1,2),default=1)
     cli.add_argument("--run",type=Path)
     cli.add_argument("--count",type=int,help="Maximum number of pending sessions to start")
+    cli.add_argument("--layout",choices=("catalog","packages"),default="catalog")
     args=cli.parse_args()
     if args.action=="run" and not all([args.model,args.run,args.mcp_python]):
         cli.error("run requires --model, --run and --mcp-python")
