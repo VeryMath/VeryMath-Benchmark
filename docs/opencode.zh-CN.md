@@ -37,3 +37,43 @@ python -m vmbench.agentic run --repos .work/repos --model "$OPENCODE_MODEL" \
 移除 `--count 3` 后使用相同设置继续剩余项。不要同时启动两个独立调度器。命令默认从 OpenCode 的 JSON 配置中只读取选中提供方。计算器在 macOS 独立进程内先应用限制，再读取模型代码。它只允许读取当前会话输入或已加载的一个包，写入限制在临时目录内，不向计算进程传递提供方环境变量。
 
 原始题集摘要为 `2f68a855e3fdfbf99591ed520d055cb8f027f77668ed3c576fd6fbca1143783a`。468 个会话的任务和条件顺序摘要为 `485abbb8736c9068c1a06cb780937ea9d273c977bf905515e53c02c610acfa46`。
+
+## 工具调用与复核
+
+- `bench_material` 读取任务文件。题目正文和字段说明也会随首条消息给出。
+- `bench_python` 允许模型自行编写计算程序，使用标准库、NumPy、SymPy、SciPy 或 NetworkX。在计算进程启动后、读取模型代码前应用 macOS 限制，标准输入只接收本次程序。工作区默认只有输入。指定包名时，必须先有当前会话的原生加载记录。仅挂载该包对应的只读目录。单次计算限 8 秒 CPU、15 秒墙钟时间和 8000 字节输出。变量不跨调用保存。
+- `bench_submit` 保存有序答案和简短依据，不告诉模型得分。最后一次成功提交作为评测对象。
+- `bench_inspect` 允许模型自行检查已交付的答案。
+
+所有组都可自行决定是否计算、查看或修订。成功启动工具只说明交互已发生，程序退出状态、数学判定和可复算性需分别检查。一个会话可能调用多次工具。界面耗时包含命令启动、服务请求和本地工具，不直接与单次本地模型推理时延比较。记账采用 OpenCode 报告的 token 数，推理强度是配置请求值，无法据此确认提供方内部的推理过程。
+
+```bash
+python -m vmbench.agent_report progress --run local-runs/glm-agent
+python -m vmbench.agent_report export --run local-runs/glm-agent --out local-runs/glm-results
+python -m vmbench.agent_report verify --out local-runs/glm-results
+```
+
+原始会话不公开。公开统计只保留方法 ID、动作次数、是否交付、得分、用量、时长和摘要，不包含会话内容、用户连接配置、程序原文和私有服务地址。复算公开记录可以核查分母与统计，不等于重新调用服务商或独立复审所有证明。
+
+## 可执行程序交付
+
+[七道额外的程序题](../extensions/agent_programs.json)使用同一原生 OpenCode 工具和三个条件。模型先在本地计算环境自行编写及试算，再用提交接口交出可多次调用的 Python 函数。每个条件各 7 个新会话。每项使用 20 组未提供给模型的数学输入。只有 20 组全部正确才认定该程序完整通过。每个程序在独立计算环境中一次批量调用，异常退出时不能交付整组结果，记零。单独保留通过的输入数，140 个输入不能视为 140 个独立项目。
+
+核验使用整数、分数、符号解、图枚举和直接复算等方法。数据和参考判定见 [验收代码](../vmbench/program_judge.py)。这些是公开诊断题。首次运行时输入与标准答案对模型隐藏，发布后不可再用作保密留题。
+
+| 项目 | 首次试验固定的 SHA-256 |
+|---|---|
+| 七道题 | `66c395b2abe60aeb7cf28aea7cb7fa98fb1be98f98c0d25d220b1109def165f0` |
+| 140 组输入 | `8202e07afb101e73dda71eca7b32345ce95d881a9e88d3c8ed5a57640cdfce17` |
+| 参考输出 | `d57b5d42c8eabf7205087cce8f6558657684304c690301df8c6d7300011798e3` |
+| 21 次交付的顺序 | `66e4c9406b66797d2a57ce123c3b24acbf3e38073e16df1b99487a72130448e0` |
+
+```bash
+python -m vmbench.agent_programs prepare
+python -m vmbench.agent_programs run --repos .work/repos --model "$OPENCODE_MODEL" \
+  --mcp-python "$MCP_PYTHON" --run local-runs/glm-programs
+python -m vmbench.agent_programs export --run local-runs/glm-programs --out local-runs/glm-results
+python -m vmbench.agent_programs verify --out local-runs/glm-results
+```
+
+执行和评分都需要支持相同权限限制的 macOS 环境。其他系统可以复查输入、参考答案及已经公开的统计。本实验不自动公开脚本、提交依据或本机运行日志。
