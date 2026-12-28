@@ -2,6 +2,8 @@
 
 [复现实验的命令与环境](research.md) · [独立数学核验笔记](research-math.zh-CN.md) · [六项评审标准](../research/rubric.json)
 
+另有[带进度提示的探索性对照](research-guided.zh-CN.md)。两次对照分别报告结果。
+
 在相同研究问题、时间、论文库和计算条件下，本研究比较同一 OpenCode Agent 无法使用 VeryMath 时与自行选择并加载 VeryMath 后的项目完成率。
 
 ## 项目与干预

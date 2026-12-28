@@ -11,10 +11,11 @@ from statistics import median
 import numpy as np
 
 from .protocol import write_once
-from .research_judge import KEYS, RUBRIC, artifacts, bindings, records
+from .research_judge import KEYS, RUBRIC, artifacts, records
 from .research_oracles import CHECKS, PROJECTS
 from .research_review import prepare_ids, saved_text
-from .research_runtime import ARMS, REPEATS, schedule, structure
+from .research_runtime import ARMS
+from .research_studies import PROTOCOL, bindings, registered
 from .suite import ROOT, digest, load_json
 
 
@@ -73,7 +74,8 @@ def expose(run,review):
 
 def verify_rows(data):
     cfg=data["configuration"]
-    if cfg["structure"]!=structure() or cfg["pilot"] or cfg["assessment"]["criteria"]!=digest(RUBRIC):
+    jobs=registered(cfg)
+    if cfg["assessment"]["criteria"]!=digest(RUBRIC):
         raise ValueError("Invalid study")
     if cfg["assessment"]["checks"]!=digest(CHECKS):
         raise ValueError("Changed verification inputs")
@@ -87,12 +89,13 @@ def verify_rows(data):
         if digest(revision)!=update["new_configuration"]:
             raise ValueError("Settings changed beyond the documented recorder files")
     rows=data["rows"]
-    cases=sorted(job for pair in schedule(PROJECTS) for job in pair)
+    cases=sorted(job for pair in jobs for job in pair)
     if sorted((r["project"],r["repeat"],r["arm"]) for r in rows)!=cases:
         raise ValueError("Incomplete paired projects")
     if len({r["receipt"] for r in rows})!=len(cases):
         raise ValueError("Repeated receipt")
-    if {r["label"] for r in rows}!={f"R{i:02}" for i in range(1,len(rows)+1)}:
+    prefix="G" if cfg["structure"]["protocol"]==PROTOCOL else "R"
+    if {r["label"] for r in rows}!={f"{prefix}{i:02}" for i in range(1,len(rows)+1)}:
         raise ValueError("Invalid blind identifiers")
     decisions={}
     for r in rows:
@@ -162,7 +165,7 @@ def summarize_group(rows):
 
 
 def contrast(matrix,coordinates,samples,signs):
-    # 两次重复先在同一研究项目内取平均，再重抽整个项目。
+    # 在同一研究项目内取平均，再重抽整个项目。
     diff=matrix[:,:,1]-matrix[:,:,0]
     changes=diff.mean(axis=1)
     mean=changes.mean()
@@ -182,10 +185,11 @@ def summary(data):
     signs=np.array(list(product((-1,1),repeat=n)))
     rows=data["rows"]
     by_key={(r["project"],r["repeat"],r["arm"]):r for r in rows}
+    repeats=data["configuration"]["structure"]["repeats"]
     differences={}
     for key in METRICS:
         matrix=np.array([[[value(by_key[p,i,arm],key) for arm in ARMS]
-                           for i in range(1,REPEATS+1)] for p in sorted(PROJECTS)])
+                           for i in range(1,repeats+1)] for p in sorted(PROJECTS)])
         differences[key]=contrast(matrix,settings["interval"],samples,signs)
     return {"projects":n,"sessions":len(rows),"pairs":len(rows)//2,
             "interruptions":len(data["interruptions"]),"by_arm":{

@@ -8,7 +8,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from .opencode_engine import file_hash
 from .protocol import write_once
-from .research_judge import bindings, records
+from .research_judge import records
+from .research_studies import bindings
 from .research_oracles import CHECKS, PROJECTS
 from .research_report import CRITERIA, LABELS, check
 from .research_review import saved_text

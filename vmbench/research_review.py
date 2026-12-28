@@ -7,9 +7,10 @@ import secrets
 
 from .opencode_engine import file_hash
 from .protocol import write_once
-from .research_judge import KEYS, RUBRIC, artifacts, bindings, records
+from .research_judge import KEYS, RUBRIC, artifacts, records
 from .research_oracles import CHECKS, PROJECTS
-from .research_runtime import INDEX, schedule
+from .research_runtime import INDEX
+from .research_studies import PROTOCOL, bindings, registered
 from .research_tools import Corpus, cite_ids
 from .suite import ROOT, digest, load_json
 
@@ -27,15 +28,17 @@ def saved_text(path,content):
 
 def prepare_ids(run,out):
     path=out/"private-key.json"
-    protocol=digest(load_json(run/"protocol.json"))
-    jobs=[list(job) for pair in schedule(PROJECTS) for job in pair]
+    config=load_json(run/"protocol.json")
+    protocol=digest(config)
+    jobs=[list(job) for pair in registered(config) for job in pair]
+    prefix="G" if config["structure"]["protocol"]==PROTOCOL else "R"
     if not path.exists():
         secrets.SystemRandom().shuffle(jobs)
-        write_once(path,{"protocol":protocol,"ids":{f"R{i:02}":j for i,j in enumerate(jobs,1)}})
+        write_once(path,{"protocol":protocol,"ids":{f"{prefix}{i:02}":j for i,j in enumerate(jobs,1)}})
         path.chmod(0o600)
     saved=load_json(path)
     if (saved["protocol"]!=protocol or sorted(saved["ids"].values())!=sorted(jobs)
-            or set(saved["ids"])!={f"R{i:02}" for i in range(1,len(jobs)+1)}):
+            or set(saved["ids"])!={f"{prefix}{i:02}" for i in range(1,len(jobs)+1)}):
         raise ValueError("Invalid assignment")
     return {tuple(job):key for key,job in saved["ids"].items()}
 
@@ -113,7 +116,7 @@ def build(run,out,partial):
         if grade["receipt"]!=receipt:
             raise ValueError("Unrelated trial record")
         entries[lookup[key]]=(binding["name"],result["trace"],grade)
-    # 每个项目四份材料齐全后再交给评阅者，消除先后次序提示。
+    # 每个项目两组材料齐全后再交给评阅者，消除先后次序提示。
     available={p for p in PROJECTS if all(label in entries for job,label in lookup.items() if job[0]==p)}
     checksum={}
     for key,(name,trace,grade) in sorted(entries.items()):
