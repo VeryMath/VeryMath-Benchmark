@@ -72,6 +72,16 @@ protocol. The optional `python -m vmbench.research_snapshot --run "$run"`
 records current tool activity and reported usage locally without recording
 the model's private reasoning. It does not submit an answer.
 
+For this study the first pair both reached the deadline while the final
+message still lacked token fields. The original local checkpoints retained
+the recorded work up to approximately three seconds before the limit. Both
+sessions count as timeouts. They were not repeated. Subsequent timeouts
+use the database counters available at termination, with an explicit flag
+for incomplete usage. The recorder update has a separate digest. It does
+not change the agent prompt, tools, requested budget or evaluator. The
+special continuation flag is intended only for the original study folder.
+New experiments use the current recorder directly.
+
 ### Independent assessment
 
 Run the original evaluator in the same isolated environment. Submitted source

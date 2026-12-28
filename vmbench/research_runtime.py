@@ -98,7 +98,7 @@ def connection(backend,room,env,enabled,corpus):
     env["OPENCODE_CONFIG_CONTENT"]=json.dumps(cfg,ensure_ascii=False)
 
 
-def launch(backend,task,arm,corpus):
+def launch(backend,task,arm,corpus,configuration):
     if arm not in ARMS:
         raise ValueError("Unknown experiment condition")
     with TemporaryDirectory(dir=backend.scratch) as space:
@@ -123,9 +123,24 @@ def launch(backend,task,arm,corpus):
         duration=round(time.monotonic()-begin,4)
         log=read_observations(room)
         result={"elapsed":duration,"input_sha":digest(message),"trace":log}
+        if timeout:
+            # 最后一步可能没有完成。只使用会话数据库已经实际报告的用量。
+            from .research_snapshot import collect
+            observation=collect(room,configuration)
+            if (observation["arm"]!=arm or observation["trace"]!=log
+                    or (not configuration["pilot"] and load_json(PROJECTS)[observation["project"]]!=task)):
+                raise ValueError("Incorrect session at deadline")
+            loads=[e["skill"] for e in observation["tools"] if "skill" in e]
+            if ((arm=="control" and loads) or (arm=="skills" and log and not loads)
+                    or any(s not in backend.index for s in loads)):
+                raise ValueError("Incorrect method exposure at deadline")
+            meta={k:observation[k] for k in ("session_hash","model","steps","usage","tools")}
+            return {**result,**meta,"status":"time_limit","loaded":loads,"finish":"deadline",
+                    "accounting":{"kind":"database_at_timeout","pending":observation["pending"],
+                                  "last_observed_seconds":duration,"observations":[digest(observation)]}}
         events=[json.loads(line) for line in out.splitlines() if line.strip()]
         errors=[e for e in events if e["type"]=="error"]
-        if not timeout and (proc.returncode or errors):
+        if proc.returncode or errors:
             return {**result,"status":"interrupted","code":proc.returncode,
                     "diagnostic":digest([err.hex(),errors]),"error_types":[e.get("error",{}).get("name") for e in errors]}
         meta=metadata(room,(backend.provider_id,backend.model_id),steps=STEPS,tools=TOOLS)
@@ -140,7 +155,29 @@ def launch(backend,task,arm,corpus):
         if any(e.get("package") and e["package"] not in loads for e in log):
             raise ValueError("Package without successful method call")
         paper=any(e.get("section")=="paper" and e["action"]=="save" for e in log)
-        return {**result,**meta,"loaded":loads,"status":"time_limit" if timeout else ("paper" if paper else "no_paper")}
+        return {**result,**meta,"loaded":loads,"status":"paper" if paper else "no_paper"}
+
+
+def register(folder,configuration,update):
+    path=folder/"protocol.json"
+    if not update:
+        write_once(path,configuration)
+        return digest(configuration),None
+    prior=load_json(path)
+    previous="5e3c78698016fb41dd64971e76a35718aa36a7e458bdf3bf4749a6ce71bc6252"
+    if prior["agent"]["runner"]["research_runtime.py"]!=previous:
+        raise ValueError("Accounting update is only for the initial deadline reader")
+    candidate=json.loads(json.dumps(configuration))
+    runner=candidate["agent"]["runner"]
+    runner["research_runtime.py"]=previous
+    del runner["research_snapshot.py"]
+    if prior!=candidate or prior["pilot"]:
+        raise ValueError("Changes beyond the deadline recorder require a new experiment")
+    patch={"study":digest(prior),"new_configuration":digest(configuration),
+           "original_recorder":previous,"files":{k:configuration["agent"]["runner"][k] for k in
+               ("research_runtime.py","research_snapshot.py")},"scope":"deadline accounting only"}
+    write_once(folder/"accounting-update.json",patch)
+    return digest(prior),digest(patch)
 
 
 def target(run,name,repeat,arm):
@@ -160,7 +197,8 @@ def run(args):
     agent={**backend.public,"steps":STEPS,"timeout_seconds":SECONDS,"temperature_requested":0.25,
            "output_request_per_step":LIMIT,"settings_sha":digest(INSTRUCTIONS)}
     agent["runner"].update({p.name:file_hash(p) for p in [Path(__file__),ROOT/"vmbench/research_mcp.py",
-                                                          ROOT/"vmbench/research_tools.py"]})
+                                                          ROOT/"vmbench/research_tools.py",
+                                                          ROOT/"vmbench/research_snapshot.py"]})
     configuration={"structure":structure(),"agent":agent,"methods":digest(lib.registry),"pilot":args.pilot}
     projects=load_json(PROJECTS)
     groups=list(schedule(projects))
@@ -171,18 +209,20 @@ def run(args):
     else:
         from .research_judge import commitment
         configuration["assessment"]=commitment()
-    write_once(args.run/"protocol.json",configuration)
-    print("Protocol",digest(configuration),agent["model_id"],"groups",len(groups),"methods",len(lib.registry),flush=True)
+    study,patch=register(args.run,configuration,args.accounting_update)
+    print("Protocol",study,"recorder",patch,agent["model_id"],"groups",len(groups),"methods",len(lib.registry),flush=True)
 
     def process(job):
         name,repeat,arm=job
         path=target(args.run,*job)
-        binding={"name":name,"repeat":repeat,"arm":arm,"protocol":digest(configuration)}
+        binding={"name":name,"repeat":repeat,"arm":arm,"protocol":study}
         if path.exists():
             checked_record(path,binding)
             return
         started=timestamp()
-        answer=launch(backend,projects[name],arm,args.corpus)
+        answer=launch(backend,projects[name],arm,args.corpus,configuration)
+        if patch:
+            answer["accounting_update"]=patch
         record={"binding":binding,"started":started,"result":answer}
         if answer["status"]=="interrupted":
             path=args.run/"interrupted"/name/f"{repeat}-{arm}-{time.time_ns()}.json"
@@ -214,4 +254,6 @@ if __name__=="__main__":
     cli.add_argument("--corpus",type=Path,default=ROOT/".work/research-papers/pages.sqlite")
     cli.add_argument("--pairs",type=int)
     cli.add_argument("--pilot",action="store_true")
+    cli.add_argument("--accounting-update",action="store_true",
+                     help="Explicit continuation with the deadline recorder change only")
     run(cli.parse_args())

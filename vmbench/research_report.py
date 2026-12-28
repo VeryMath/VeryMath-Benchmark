@@ -1,6 +1,8 @@
 import argparse
 from collections import Counter
+from copy import deepcopy
 import csv
+import io
 from itertools import product
 from pathlib import Path
 import random
@@ -21,10 +23,25 @@ CRITERIA=dict(zip(KEYS,["文献","猜想","反例搜索","证明","实验","论�
 METRICS=["complete","points","paper_saved","solver",*KEYS]
 
 
+def activity(result):
+    timeline=result["trace"]
+    attempts=[e["result"] for e in timeline if e["action"]=="python"]
+    stamps=[e["at"] for e in timeline]
+    if stamps!=sorted(stamps):
+        raise ValueError("Unexpected ordering of tool records")
+    return {"cpu_cutoffs":sum(r["exit"]==-24 for r in attempts),
+            "wall_cutoffs":sum(r["limit"]=="time limit" for r in attempts),
+            "output_cutoffs":sum(r["limit"]=="output limit" for r in attempts),
+            "between_tools_seconds":round(max((t-s for s,t in zip(stamps,stamps[1:])),default=0.),3),
+            "recorded_span_seconds":round(stamps[-1]-stamps[0],3) if stamps else 0.}
+
+
 def expose(run,review):
     decisions=load_json(review/"reviews.json")
     labels=prepare_ids(run,review)
     config=load_json(run/"protocol.json")
+    change=run/"accounting-update.json"
+    update=load_json(change) if change.is_file() else None
     rows=[]
     for binding,r,receipt in bindings(run):
         name=binding["name"]
@@ -41,14 +58,16 @@ def expose(run,review):
         rows.append({"project":name,"repeat":binding["repeat"],"arm":binding["arm"],"label":label,
                      "receipt":receipt,"paper_digest":judgement["paper"],"comment":judgement["comment"],
                      "status":status,"paper_saved":"paper" in files,"steps":r["steps"],"elapsed":r["elapsed"],
-                     "usage":r["usage"],"loaded":r["loaded"],"tool_counts":dict(Counter(
+                     "usage":r["usage"],"accounting":r.get("accounting"),"accounting_update":r.get("accounting_update"),
+                     "activity":activity(r),
+                     "loaded":r["loaded"],"tool_counts":dict(Counter(
                          t["action"] for t in r["tools"] if t["status"]=="completed")),
                      "eligible":grade["eligible"],"observations":values,"judgement":decisions_by_key,
                      "correct":[d["correct"] for d in grade["hidden"]],"points":sum(decisions_by_key.values()),
                      "solver":values["holdout_correct"]==12,
                      "complete":status=="paper" and all(decisions_by_key.values())})
     failures=[load_json(p)["result"]["diagnostic"] for p in sorted((run/"interrupted").glob("*/*.json"))]
-    return {"configuration":config,"review_digest":digest(decisions),
+    return {"configuration":config,"accounting_update":update,"review_digest":digest(decisions),
             "interruptions":failures,"rows":sorted(rows,key=lambda v:(v["project"],v["repeat"],v["arm"]))}
 
 
@@ -58,6 +77,15 @@ def verify_rows(data):
         raise ValueError("Invalid study")
     if cfg["assessment"]["checks"]!=digest(CHECKS):
         raise ValueError("Changed verification inputs")
+    update=data["accounting_update"]
+    if update is not None:
+        revision=deepcopy(cfg)
+        if (digest(cfg)!=update["study"] or set(update["files"])!={"research_runtime.py","research_snapshot.py"}
+                or update["original_recorder"]!=cfg["agent"]["runner"]["research_runtime.py"]):
+            raise ValueError("Invalid deadline accounting revision")
+        revision["agent"]["runner"].update(update["files"])
+        if digest(revision)!=update["new_configuration"]:
+            raise ValueError("Settings changed beyond the documented recorder files")
     rows=data["rows"]
     cases=sorted(job for pair in schedule(PROJECTS) for job in pair)
     if sorted((r["project"],r["repeat"],r["arm"]) for r in rows)!=cases:
@@ -69,6 +97,15 @@ def verify_rows(data):
     decisions={}
     for r in rows:
         marks,eligible,obs=r["judgement"],r["eligible"],r["observations"]
+        if r["accounting_update"] is not None and (not update or r["accounting_update"]!=digest(update)):
+            raise ValueError("Unrecognized recorder")
+        if r["accounting"] is not None:
+            if (r["status"]!="time_limit" or r["accounting"]["kind"] not in
+                    ("deadline_pending_usage","database_at_timeout") or not r["accounting"]["observations"]):
+                raise ValueError("Invalid partial usage data")
+        if (not all(type(v) is int and v>=0 for v in r["usage"].values())
+                or len(r["loaded"])!=r["tool_counts"].get("skill",0)):
+            raise ValueError("Inconsistent usage or method count")
         if set(marks)!=set(KEYS) or set(eligible)!=set(KEYS):
             raise ValueError("Incorrect dimensions")
         if any(type(marks[k])!=bool or type(eligible[k])!=bool or (marks[k] and not eligible[k]) for k in KEYS):
@@ -88,6 +125,12 @@ def verify_rows(data):
         if (marks["literature"] and (obs["read_and_cited"]<2 or not obs["searches"])) or (
                 marks["challenge"] and not obs["python_success"]):
             raise ValueError("Missing research evidence")
+        if (r["activity"]["between_tools_seconds"]>r["activity"]["recorded_span_seconds"]
+                or r["activity"]["cpu_cutoffs"]>obs["python"]-obs["python_success"]
+                or r["status"] not in ("paper","no_paper","time_limit")
+                or (r["status"]=="paper" and not r["paper_saved"])
+                or (r["status"]=="no_paper" and r["paper_saved"])):
+            raise ValueError("Inconsistent tool activity")
         decisions[r["label"]]={"paper":r["paper_digest"],"project":r["project"],
                               "marks":"".join(str(int(marks[k])) for k in KEYS),"comment":r["comment"]}
     if digest(decisions)!=data["review_digest"]:
@@ -112,6 +155,7 @@ def summarize_group(rows):
             "eligible":{key:sum(r["eligible"][key] for r in rows) for key in KEYS},
             "status":dict(Counter(r["status"] for r in rows)),"usage":dict(usage),"tools":dict(tools),
             "steps":sum(r["steps"] for r in rows),"median_steps":median(r["steps"] for r in rows),
+            "partial_usage_records":sum(bool(r["accounting"] and r["accounting"]["pending"]) for r in rows),
             "seconds":round(sum(r["elapsed"] for r in rows),3),
             "median_seconds":round(median(r["elapsed"] for r in rows),3),"loaded":dict(loaded),
             "any_load":sum(bool(r["loaded"]) for r in rows),"observations":dict(observations)}
@@ -158,8 +202,10 @@ def assessment_rows(rows):
                "保留输入通过数":obs["holdout_correct"],"自选输入数":obs["demo_rows"],
                "自选输入复现数":obs["demo_reproduced"],"已读且引用的文献数":obs["read_and_cited"],
                "已读页数":obs["pages"],"试算次数":obs["python"],"交付程序次数":obs["experiment_runs"],
+               "试算CPU限时次数":r["activity"]["cpu_cutoffs"],"相邻研究工具最大间隔秒":r["activity"]["between_tools_seconds"],
                "实际加载方法":" ".join(r["loaded"]),"模型步骤":r["steps"],"总用时秒":r["elapsed"],
                "输入token":r["usage"]["input"],"输出token":r["usage"]["output"],
+               "用量记录":"仅已返回步骤" if r["accounting"] and r["accounting"]["pending"] else "完整",
                "会话状态":r["status"],"评审意见":r["comment"]}
 
 
@@ -181,7 +227,6 @@ def project_rows(rows):
 
 
 def write_table(path,records,verify):
-    import io
     rows=list(records)
     text=io.StringIO(newline="")
     writer=csv.DictWriter(text,fieldnames=list(rows[0]),lineterminator="\n")
