@@ -80,3 +80,16 @@ python -m vmbench.agent_programs verify --out local-runs/glm-results
 ```
 
 执行和评分都需要支持相同权限限制的 macOS 环境。其他系统可以复查输入、参考答案及已经公开的统计。本实验不自动公开脚本、提交依据或本机运行日志。
+
+## 额外的参考程序检查
+
+三组程序交付结束后，所有模型会话均未使用包目录参数，点名组有两份程序未通过全部输入。基于这个观察，另做一次探索性复测。在全部七道题上保持相同模型、原始目标、评分函数和 20 组验收输入，额外要求调用指定的包内函数核对自选样例。预先指定的函数见 [reference_targets.py](../vmbench/reference_targets.py)。指令中不提供前一次失败的位置、回答或验收输入。
+
+本轮为七个新会话。执行追踪记录包内指定文件的目标函数是否被调用，以及调用所在的计算步骤是否正常结束。它不证明核对过程充分，也不替代独立验收。将它与前三组分开报告，不能把它算成另一套未见题。该轮计划摘要为 `a58f97a1872c713f2f5e1ac548255271428ee200204041b0bd9753968012d4c5`。
+
+```bash
+python -m vmbench.reference_trial run --repos .work/repos --model "$OPENCODE_MODEL" \
+  --mcp-python "$MCP_PYTHON" --run local-runs/glm-reference
+python -m vmbench.reference_trial export --run local-runs/glm-reference --out local-runs/glm-results
+python -m vmbench.reference_trial verify --out local-runs/glm-results
+```

@@ -13,6 +13,7 @@ from mcp.server.fastmcp import FastMCP
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from calculator import compute
+from reference_targets import REFERENCE
 
 
 def cli():
@@ -63,8 +64,13 @@ def main():
     @service.tool(description="Run your own Python for up to 8 CPU seconds in an isolated calculator. Available libraries include fractions, itertools, math, NumPy, NetworkX, SymPy and SciPy. Print the result. Default working directory contains input.json. To read examples or run a script from a previously loaded Skill, set package to its exact ID. Only the chosen input directory is readable. No network or shell. Variables do not persist.")
     def python(code:str,package:str="")->str:
         root=available_package(room,args.library,package)
-        trial=compute(code,args.python,root,room/"tmp")
+        watch=None
+        if package in REFERENCE:
+            name,fn=REFERENCE[package]
+            watch=(str((root/name).resolve(strict=True)),fn)
+        trial=compute(code,args.python,root,room/"tmp",watch=watch)
         log_event(room,{"action":"python","package":package,"exit":trial["exit"],"limit":trial["limit"],
+                        "reference_called":trial.get("reference_called",False),
                         "code_sha256":hashlib.sha256(code.encode()).hexdigest(),"at":time.time()})
         return json.dumps(trial,ensure_ascii=False)
 

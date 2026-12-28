@@ -29,12 +29,32 @@ args=(ctypes.c_char_p*(len(parameters)+1))(*parameters,None)
 if apply(sys.argv[2].encode(),0,args,ctypes.byref(error))!=0:
     print('calculator sandbox rejected')
     sys.exit(78)
+watch=sys.argv[3]
 del sys.argv[1:]
+if watch:
+    import atexit
+    target,fn=json.loads(watch)
+    called=[]
+    seen={}
+    def trace(frame,event,value):
+        if event=='call' and frame.f_code.co_name==fn:
+            file=frame.f_code.co_filename
+            if file not in seen:
+                seen[file]=os.path.realpath(file)==target
+            if seen[file]:
+                called.append(True)
+                sys.setprofile(None)
+    @atexit.register
+    def finish():
+        sys.setprofile(None)
+        with open(os.path.join(paths['SCRATCH'],'calls.json'),'w') as stream:
+            json.dump(bool(called),stream)
+    sys.setprofile(trace)
 exec(compile(sys.stdin.read(),'<math>', 'exec'),{'__name__':'__main__'})
 """
 
 
-def compute(source: str, interpreter: Path, materials: Path, scratch: Path):
+def compute(source: str, interpreter: Path, materials: Path, scratch: Path, watch=None):
     if sys.platform!="darwin" or not Path("/usr/bin/sandbox-exec").is_file():
         raise RuntimeError("The calculator requires the macOS sandbox. No unrestricted execution.")
     if not source.strip() or len(source.encode())>12000:
@@ -48,7 +68,8 @@ def compute(source: str, interpreter: Path, materials: Path, scratch: Path):
         params={"RUNTIME_LIB":str(Path(base).resolve()/"lib"),
                 "PACKAGES":str(Path(site).resolve()),"INPUT":str(materials.resolve(strict=True)),
                 "SCRATCH":str(work)}
-        command=[str(interpreter.resolve()),"-I","-S","-B","-c",BOOT,json.dumps(params),GUARD.read_text()]
+        command=[str(interpreter.resolve()),"-I","-S","-B","-c",BOOT,json.dumps(params),GUARD.read_text(),
+                 json.dumps(watch) if watch else ""]
         env={"PATH":"/usr/bin:/bin","HOME":str(work),"TMPDIR":str(work),"OPENBLAS_NUM_THREADS":"1",
              "OMP_NUM_THREADS":"1","VECLIB_MAXIMUM_THREADS":"1","LC_ALL":"en_US.UTF-8"}
         with subprocess.Popen(command,env=env,cwd=work,start_new_session=True,stdin=subprocess.PIPE,
@@ -80,4 +101,10 @@ def compute(source: str, interpreter: Path, materials: Path, scratch: Path):
             output=bytes(data[:8000]).decode("utf-8","replace")
             for label,location in params.items():
                 output=output.replace(location,"<"+label+">")
-            return {"exit":code,"output":output,"limit":reason}
+            result={"exit":code,"output":output,"limit":reason}
+            if watch:
+                trace=work/"calls.json"
+                if trace.is_symlink() or (trace.exists() and (not trace.is_file() or trace.stat().st_size>8)):
+                    raise ValueError("Invalid reference-call record")
+                result["reference_called"]=trace.is_file() and json.loads(trace.read_bytes()) is True
+            return result

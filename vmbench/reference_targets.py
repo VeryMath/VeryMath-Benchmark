@@ -1,0 +1,9 @@
+REFERENCE={
+    "research-primer":("scripts/powers.py","powers"),
+    "result-comparison":("scripts/endpoints.py","endpoint_checks"),
+    "example-lab":("scripts/graphs.py","describe"),
+    "model-formulation":("scripts/decay.py","design"),
+    "statistical-inference":("scripts/paired.py","analyze"),
+    "certified-computation":("scripts/enclose.py","enclose"),
+    "research-compendium":("examples/euler/replay.py","first_composite"),
+}
